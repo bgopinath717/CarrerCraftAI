@@ -30,10 +30,9 @@ apiClient.interceptors.response.use(
   (response) => response,
   (error) => {
     if (error.response?.status === 401) {
-      // If unauthorized on protected endpoint, do not redirect if it was a login attempt
-      if (!error.config.url.includes('/auth/login') && !error.config.url.includes('/auth/register')) {
-        // Token expired or invalid
-        // storageService.clearAuth();
+      const url = error.config?.url || '';
+      if (!url.includes('/auth/login') && !url.includes('/auth/register')) {
+        storageService.clearAuth();
       }
     }
     return Promise.reject(error);
@@ -46,7 +45,7 @@ export const apiService = {
     try {
       const res = await apiClient.post('/auth/login', { email, password, rememberMe });
       if (res.data?.token) {
-        storageService.setToken(res.data.token);
+        storageService.setToken(res.data.token, rememberMe);
         storageService.setUser(res.data.user);
       }
       return res.data;
@@ -62,7 +61,7 @@ export const apiService = {
     try {
       const res = await apiClient.post('/auth/register', { name, email, password });
       if (res.data?.token) {
-        storageService.setToken(res.data.token);
+        storageService.setToken(res.data.token, rememberMe);
         storageService.setUser(res.data.user);
       }
       return res.data;
@@ -95,6 +94,7 @@ export const apiService = {
     } catch (error) {
       return {
         success: false,
+        status: error.response?.status || 0,
         message: error.response?.data?.message || 'Failed to authenticate user.',
       };
     }
@@ -158,8 +158,11 @@ export const apiService = {
       storageService.saveProfile(saved);
       return { success: true, profile: saved };
     } catch (error) {
-      const saved = storageService.saveProfile(profile);
-      return { success: true, profile: saved };
+      return {
+        success: false,
+        status: error.response?.status || 0,
+        message: error.response?.data?.message || 'Failed to save profile.',
+      };
     }
   },
 
@@ -172,7 +175,12 @@ export const apiService = {
       }
       return res.data;
     } catch (error) {
-      return { success: true, resumes: storageService.getResumes() };
+      return {
+        success: false,
+        status: error.response?.status || 0,
+        resumes: storageService.getResumes(),
+        message: error.response?.data?.message || 'Failed to load resumes.',
+      };
     }
   },
 
@@ -198,20 +206,30 @@ export const apiService = {
       storageService.saveResume(saved);
       return { success: true, resume: saved };
     } catch (error) {
-      const saved = storageService.saveResume(resume);
-      return { success: true, resume: saved };
+      return {
+        success: false,
+        status: error.response?.status || 0,
+        message: error.response?.data?.message || 'Failed to save resume.',
+      };
     }
   },
 
   async deleteResume(id) {
     try {
       await apiClient.delete(`/resumes/${id}`);
-    } catch (e) {
-      // Ignore network errors
-    } finally {
       storageService.deleteResume(id);
+      return { success: true };
+    } catch (error) {
+      if (String(id).startsWith('res-')) {
+        storageService.deleteResume(id);
+        return { success: true };
+      }
+      return {
+        success: false,
+        status: error.response?.status || 0,
+        message: error.response?.data?.message || 'Failed to delete resume.',
+      };
     }
-    return { success: true };
   },
 
   async duplicateResume(id) {
@@ -222,8 +240,11 @@ export const apiService = {
       }
       return res.data;
     } catch (error) {
-      const copy = storageService.duplicateResume(id);
-      return { success: true, resume: copy };
+      return {
+        success: false,
+        status: error.response?.status || 0,
+        message: error.response?.data?.message || 'Failed to duplicate resume.',
+      };
     }
   },
 
@@ -248,7 +269,12 @@ export const apiService = {
       }
       return res.data;
     } catch (error) {
-      return { success: true, portfolioSettings: storageService.getPortfolioSettings() };
+      return {
+        success: false,
+        status: error.response?.status || 0,
+        portfolioSettings: storageService.getPortfolioSettings(),
+        message: error.response?.data?.message || 'Failed to load portfolio settings.',
+      };
     }
   },
 
@@ -259,8 +285,11 @@ export const apiService = {
       storageService.savePortfolioSettings(saved);
       return { success: true, portfolioSettings: saved };
     } catch (error) {
-      const saved = storageService.savePortfolioSettings(settings);
-      return { success: true, portfolioSettings: saved };
+      return {
+        success: false,
+        status: error.response?.status || 0,
+        message: error.response?.data?.message || 'Failed to update portfolio settings.',
+      };
     }
   },
 
@@ -282,7 +311,12 @@ export const apiService = {
       }
       return res.data;
     } catch (error) {
-      return { success: true, coverLetters: storageService.getCoverLetters() };
+      return {
+        success: false,
+        status: error.response?.status || 0,
+        coverLetters: storageService.getCoverLetters(),
+        message: error.response?.data?.message || 'Failed to load cover letters.',
+      };
     }
   },
 
@@ -299,20 +333,30 @@ export const apiService = {
       storageService.saveCoverLetter(saved);
       return { success: true, coverLetter: saved };
     } catch (error) {
-      const saved = storageService.saveCoverLetter(letter);
-      return { success: true, coverLetter: saved };
+      return {
+        success: false,
+        status: error.response?.status || 0,
+        message: error.response?.data?.message || 'Failed to save cover letter.',
+      };
     }
   },
 
   async deleteCoverLetter(id) {
     try {
       await apiClient.delete(`/cover-letters/${id}`);
-    } catch (e) {
-      // continue
-    } finally {
       storageService.deleteCoverLetter(id);
+      return { success: true };
+    } catch (error) {
+      if (String(id).startsWith('cl-')) {
+        storageService.deleteCoverLetter(id);
+        return { success: true };
+      }
+      return {
+        success: false,
+        status: error.response?.status || 0,
+        message: error.response?.data?.message || 'Failed to delete cover letter.',
+      };
     }
-    return { success: true };
   },
 
   // ATS Analysis Endpoints
@@ -424,6 +468,24 @@ export const apiService = {
       return res.data;
     } catch {
       return null;
+    }
+  },
+
+  async getCareerHistory() {
+    try {
+      const res = await apiClient.get('/career/history');
+      return res.data;
+    } catch (error) {
+      return { success: false, history: [], message: error.response?.data?.message || 'Failed to load career history.' };
+    }
+  },
+
+  async saveCareerGuidance(payload) {
+    try {
+      const res = await apiClient.post('/career/save', payload);
+      return res.data;
+    } catch (error) {
+      return { success: false, message: error.response?.data?.message || 'Failed to save career guidance.' };
     }
   },
 

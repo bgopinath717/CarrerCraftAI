@@ -57,7 +57,7 @@ export const DashboardPage = () => {
   const draftResumes = dashboardData?.counts?.draftResumes ?? (totalResumes - completedResumes);
   const coverLettersCount = dashboardData?.counts?.coverLetters ?? storageService.getCoverLetters().length;
   const latestAtsScore = dashboardData?.latestAtsScore;
-  const userPortfolio = dashboardData?.portfolio || storageService.getPortfolioSettings();
+  const userPortfolio = dashboardData ? dashboardData.portfolio : storageService.getPortfolioSettings();
 
   const quickActions = [
     {

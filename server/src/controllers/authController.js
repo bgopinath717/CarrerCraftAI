@@ -3,48 +3,54 @@ import jwt from 'jsonwebtoken';
 import { User } from '../models/User.js';
 import { Profile } from '../models/Profile.js';
 import { UserSettings } from '../models/UserSettings.js';
+import { getJwtSecret } from '../middleware/auth.js';
 
-const JWT_SECRET = process.env.JWT_SECRET || 'careercraft_production_jwt_secret_key_2026';
+const EMAIL_REGEX = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
 
 const generateToken = (id, rememberMe = true) => {
-  return jwt.sign({ id }, JWT_SECRET, {
+  return jwt.sign({ id }, getJwtSecret(), {
     expiresIn: rememberMe ? '30d' : '1d',
   });
 };
 
 const setAuthCookie = (res, token, rememberMe = true) => {
   const isProduction = process.env.NODE_ENV === 'production';
-  res.cookie('token', token, {
+  const cookieOpts = {
     httpOnly: true,
     secure: isProduction,
     sameSite: isProduction ? 'none' : 'lax',
-    maxAge: (rememberMe ? 30 : 1) * 24 * 60 * 60 * 1000,
-  });
+  };
+  if (rememberMe) {
+    cookieOpts.maxAge = 30 * 24 * 60 * 60 * 1000;
+  }
+  res.cookie('token', token, cookieOpts);
+};
+
+const safeErrorMessage = (error, fallback) => {
+  if (process.env.NODE_ENV === 'production') return fallback;
+  return error?.message || fallback;
 };
 
 export const register = async (req, res) => {
   try {
-    const { name, email, password } = req.body;
+    const { name, email, password } = req.body || {};
 
-    // Validate inputs
-    if (!name || !name.trim()) {
-      return res.status(400).json({ success: false, message: 'Please provide your full name' });
+    if (typeof name !== 'string' || !name.trim() || name.trim().length < 2) {
+      return res.status(400).json({ success: false, message: 'Please provide your full name (at least 2 characters)' });
     }
-    if (!email || !email.trim()) {
+    if (typeof email !== 'string' || !email.trim()) {
       return res.status(400).json({ success: false, message: 'Please provide a valid email address' });
     }
-    const emailRegex = /^\w+([.-]?\w+)*@\w+([.-]?\w+)*(\.\w{2,3})+$/;
-    if (!emailRegex.test(email.trim())) {
+    if (!EMAIL_REGEX.test(email.trim())) {
       return res.status(400).json({ success: false, message: 'Please provide a valid email format' });
     }
-    if (!password || password.length < 6) {
+    if (typeof password !== 'string' || password.length < 6) {
       return res.status(400).json({ success: false, message: 'Password must be at least 6 characters long' });
     }
 
     const cleanEmail = email.trim().toLowerCase();
     const cleanName = name.trim();
 
-    // Check if user already exists
     const existingUser = await User.findOne({ email: cleanEmail });
     if (existingUser) {
       return res.status(400).json({
@@ -53,15 +59,13 @@ export const register = async (req, res) => {
       });
     }
 
-    // Create user in MongoDB (bcrypt pre-save hook handles hashing)
     const user = await User.create({
       name: cleanName,
       email: cleanEmail,
       password,
-      role: 'Software Developer',
+      role: 'user',
     });
 
-    // Create empty profile with user's actual registered details
     await Profile.create({
       userId: user._id,
       personalInfo: {
@@ -77,7 +81,6 @@ export const register = async (req, res) => {
       },
     });
 
-    // Initialize user settings
     await UserSettings.create({
       userId: user._id,
       darkMode: false,
@@ -101,15 +104,15 @@ export const register = async (req, res) => {
     });
   } catch (error) {
     console.error('[Register Error]:', error);
-    res.status(500).json({ success: false, message: error.message || 'Server error during registration' });
+    res.status(500).json({ success: false, message: safeErrorMessage(error, 'Unable to register account right now.') });
   }
 };
 
 export const login = async (req, res) => {
   try {
-    const { email, password, rememberMe = true } = req.body;
+    const { email, password, rememberMe = true } = req.body || {};
 
-    if (!email || !password) {
+    if (typeof email !== 'string' || typeof password !== 'string' || !email.trim() || !password) {
       return res.status(400).json({ success: false, message: 'Please enter both email and password' });
     }
 
@@ -124,8 +127,9 @@ export const login = async (req, res) => {
       return res.status(401).json({ success: false, message: 'Invalid email or password' });
     }
 
-    const token = generateToken(user._id, rememberMe);
-    setAuthCookie(res, token, rememberMe);
+    const remember = Boolean(rememberMe);
+    const token = generateToken(user._id, remember);
+    setAuthCookie(res, token, remember);
 
     res.json({
       success: true,
@@ -139,7 +143,7 @@ export const login = async (req, res) => {
     });
   } catch (error) {
     console.error('[Login Error]:', error);
-    res.status(500).json({ success: false, message: error.message || 'Server error during login' });
+    res.status(500).json({ success: false, message: safeErrorMessage(error, 'Unable to sign in right now.') });
   }
 };
 
@@ -153,7 +157,7 @@ export const logout = async (req, res) => {
     });
     res.json({ success: true, message: 'Logged out successfully' });
   } catch (error) {
-    res.status(500).json({ success: false, message: error.message });
+    res.status(500).json({ success: false, message: safeErrorMessage(error, 'Logout failed.') });
   }
 };
 
@@ -174,21 +178,28 @@ export const getMe = async (req, res) => {
       },
     });
   } catch (error) {
-    res.status(500).json({ success: false, message: error.message });
+    res.status(500).json({ success: false, message: safeErrorMessage(error, 'Unable to load user profile.') });
   }
 };
 
 export const forgotPassword = async (req, res) => {
   try {
-    const { email } = req.body;
-    if (!email) {
+    const { email } = req.body || {};
+    if (typeof email !== 'string' || !email.trim()) {
       return res.status(400).json({ success: false, message: 'Please provide your registered email address' });
+    }
+
+    const emailConfigured = Boolean(process.env.EMAIL_HOST && process.env.EMAIL_USER && process.env.EMAIL_PASSWORD);
+    if (process.env.NODE_ENV === 'production' && !emailConfigured) {
+      return res.status(503).json({
+        success: false,
+        message: 'Password reset email service is not configured yet. Please contact the administrator.',
+      });
     }
 
     const cleanEmail = email.trim().toLowerCase();
     const user = await User.findOne({ email: cleanEmail });
 
-    // For security reasons, do not leak whether user exists
     if (!user) {
       return res.json({
         success: true,
@@ -196,37 +207,34 @@ export const forgotPassword = async (req, res) => {
       });
     }
 
-    // Generate random unhashed reset token
     const resetToken = crypto.randomBytes(32).toString('hex');
-
-    // Hash token and store in user document
     user.resetPasswordToken = crypto.createHash('sha256').update(resetToken).digest('hex');
-    user.resetPasswordExpires = Date.now() + 60 * 60 * 1000; // 1 hour
+    user.resetPasswordExpires = Date.now() + 60 * 60 * 1000;
     await user.save({ validateBeforeSave: false });
 
-    const clientUrl = process.env.CLIENT_URL || 'http://localhost:5173';
+    const clientUrl = (process.env.CLIENT_URL || 'http://localhost:5173').replace(/\/$/, '');
     const resetUrl = `${clientUrl}/reset-password/${resetToken}`;
 
-    console.log(`[Auth Password Reset]: Reset Link generated for ${cleanEmail}: ${resetUrl}`);
+    if (process.env.NODE_ENV !== 'production') {
+      console.log(`[Auth Password Reset]: Dev reset link generated for ${cleanEmail}: ${resetUrl}`);
+    }
 
-    // If email service configured, could send email here. In development or without credentials:
     res.json({
       success: true,
       message: 'If that email address is registered, password reset instructions will be sent.',
-      // In dev environment, return resetToken for convenient integration testing
       ...(process.env.NODE_ENV !== 'production' ? { resetToken, resetUrl } : {}),
     });
   } catch (error) {
     console.error('[Forgot Password Error]:', error);
-    res.status(500).json({ success: false, message: error.message });
+    res.status(500).json({ success: false, message: safeErrorMessage(error, 'Unable to process password reset request.') });
   }
 };
 
 export const resetPassword = async (req, res) => {
   try {
-    const { token, newPassword } = req.body;
+    const { token, newPassword } = req.body || {};
 
-    if (!token || !newPassword) {
+    if (typeof token !== 'string' || typeof newPassword !== 'string' || !token.trim() || !newPassword) {
       return res.status(400).json({ success: false, message: 'Please provide both reset token and new password' });
     }
 
@@ -234,8 +242,7 @@ export const resetPassword = async (req, res) => {
       return res.status(400).json({ success: false, message: 'Password must be at least 6 characters long' });
     }
 
-    // Hash token to compare with database
-    const hashedToken = crypto.createHash('sha256').update(token).digest('hex');
+    const hashedToken = crypto.createHash('sha256').update(token.trim()).digest('hex');
 
     const user = await User.findOne({
       resetPasswordToken: hashedToken,
@@ -249,7 +256,6 @@ export const resetPassword = async (req, res) => {
       });
     }
 
-    // Set new password (pre-save hook will hash)
     user.password = newPassword;
     user.resetPasswordToken = null;
     user.resetPasswordExpires = null;
@@ -257,10 +263,10 @@ export const resetPassword = async (req, res) => {
 
     res.json({
       success: true,
-      message: 'Password reset successful! You can now log in with your new password.',
+      message: 'Password reset successful. You can now log in with your new password.',
     });
   } catch (error) {
     console.error('[Reset Password Error]:', error);
-    res.status(500).json({ success: false, message: error.message });
+    res.status(500).json({ success: false, message: safeErrorMessage(error, 'Unable to reset password.') });
   }
 };

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   User,
   Briefcase,
@@ -26,6 +26,10 @@ export const ProfilePage = () => {
   const [activeTab, setActiveTab] = useState('personal');
   const { addToast } = useToast();
 
+  useEffect(() => {
+    if (profile) setFormData(profile);
+  }, [profile]);
+
   const tabs = [
     { id: 'personal', label: 'Personal & Career', icon: User },
     { id: 'skills', label: 'Skills & Tech', icon: Wrench },
@@ -35,9 +39,13 @@ export const ProfilePage = () => {
     { id: 'certifications', label: 'Certifications & Honors', icon: Award }
   ];
 
-  const handleSave = () => {
-    updateProfile(formData);
-    addToast('Profile saved', 'success');
+  const handleSave = async () => {
+    const res = await updateProfile(formData);
+    if (res?.success === false) {
+      addToast(res.message || 'Failed to save profile', 'danger');
+    } else {
+      addToast('Profile saved', 'success');
+    }
   };
 
   const handleReset = () => {

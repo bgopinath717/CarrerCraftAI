@@ -1,20 +1,63 @@
 import jwt from 'jsonwebtoken';
 import { User } from '../models/User.js';
 
-// Helper to extract token from headers or cookies
+export const getJwtSecret = () => {
+  const secret = process.env.JWT_SECRET;
+  if (!secret || secret.trim().length < 16) {
+    if (process.env.NODE_ENV === 'production') {
+      throw new Error('JWT_SECRET environment variable must be set (min 16 characters) in production.');
+    }
+    return 'dev_only_careercraft_ephemeral_secret_change_in_env';
+  }
+  return secret;
+};
+
+// Simple in-memory sliding-window rate limiter (zero extra dependencies)
+export const createRateLimiter = ({ windowMs = 15 * 60 * 1000, max = 20, message = 'Too many requests. Please try again later.' } = {}) => {
+  const hits = new Map();
+
+  // Periodic cleanup to avoid unbounded memory growth
+  const interval = setInterval(() => {
+    const now = Date.now();
+    for (const [key, entry] of hits.entries()) {
+      if (now > entry.resetAt) hits.delete(key);
+    }
+  }, Math.min(windowMs, 5 * 60 * 1000));
+  if (interval.unref) interval.unref();
+
+  return (req, res, next) => {
+    if (process.env.NODE_ENV === 'test' && req.headers['x-test-rate-limit'] !== '1') {
+      return next();
+    }
+    const key = `${req.ip || req.socket?.remoteAddress || 'unknown'}:${req.baseUrl}${req.path}`;
+    const now = Date.now();
+    let entry = hits.get(key);
+    if (!entry || now > entry.resetAt) {
+      entry = { count: 0, resetAt: now + windowMs };
+      hits.set(key, entry);
+    }
+    entry.count += 1;
+    if (entry.count > max) {
+      const retryAfter = Math.ceil((entry.resetAt - now) / 1000);
+      res.setHeader('Retry-After', String(retryAfter));
+      return res.status(429).json({ success: false, message });
+    }
+    next();
+  };
+};
+
+// Helper to extract token from Authorization header or Cookie header
 const extractToken = (req) => {
-  // 1. Check Authorization Bearer header
   if (req.headers.authorization && req.headers.authorization.startsWith('Bearer ')) {
     return req.headers.authorization.split(' ')[1];
   }
-  // 2. Check Cookie header (e.g. token=...)
   if (req.headers.cookie) {
     const match = req.headers.cookie
       .split(';')
       .map((c) => c.trim())
       .find((c) => c.startsWith('token='));
     if (match) {
-      return match.split('=')[1];
+      return decodeURIComponent(match.slice('token='.length));
     }
   }
   return null;
@@ -31,9 +74,7 @@ export const protect = async (req, res, next) => {
   }
 
   try {
-    const jwtSecret = process.env.JWT_SECRET || 'careercraft_production_jwt_secret_key_2026';
-    const decoded = jwt.verify(token, jwtSecret);
-
+    const decoded = jwt.verify(token, getJwtSecret());
     const user = await User.findById(decoded.id).select('-password');
     if (!user) {
       return res.status(401).json({
@@ -44,7 +85,7 @@ export const protect = async (req, res, next) => {
 
     req.user = user;
     next();
-  } catch (error) {
+  } catch {
     return res.status(401).json({
       success: false,
       message: 'Authentication session expired or invalid. Please sign in again.',
@@ -52,8 +93,7 @@ export const protect = async (req, res, next) => {
   }
 };
 
-// Optional authentication middleware for endpoints like ATS Checker
-// that can be used by public visitors but also track history if logged in
+// Optional authentication middleware for public-capable endpoints (ATS Checker, Portfolio generator)
 export const optionalProtect = async (req, res, next) => {
   const token = extractToken(req);
   if (!token) {
@@ -61,13 +101,12 @@ export const optionalProtect = async (req, res, next) => {
   }
 
   try {
-    const jwtSecret = process.env.JWT_SECRET || 'careercraft_production_jwt_secret_key_2026';
-    const decoded = jwt.verify(token, jwtSecret);
+    const decoded = jwt.verify(token, getJwtSecret());
     const user = await User.findById(decoded.id).select('-password');
     if (user) {
       req.user = user;
     }
-  } catch (error) {
+  } catch {
     // Ignore invalid token for optional auth
   }
   next();

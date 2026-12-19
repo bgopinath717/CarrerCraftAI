@@ -58,9 +58,7 @@ export const updateResume = async (req, res) => {
     delete updateData.userId; // Enforce user isolation - user cannot reassign ownership
 
     if (!mongoose.Types.ObjectId.isValid(id)) {
-      // If client sent a new temporary ID, create a new resume
-      const newResume = await Resume.create({ ...updateData, userId: req.user._id });
-      return res.status(201).json({ success: true, resume: newResume });
+      return res.status(400).json({ success: false, message: 'Invalid resume ID format' });
     }
 
     const resume = await Resume.findOneAndUpdate(

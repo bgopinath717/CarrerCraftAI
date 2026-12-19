@@ -81,9 +81,13 @@ export const analyzeJobMatch = async (req, res) => {
             message: 'Unable to parse Word document. The file may be corrupted.'
           });
         }
-      } else {
-        // Plain text, markdown, or other text upload
+      } else if (originalName.endsWith('.txt') || originalName.endsWith('.md') || mime === 'text/plain' || mime === 'text/markdown') {
         actualResumeData = file.buffer.toString('utf-8');
+      } else {
+        return res.status(400).json({
+          success: false,
+          message: 'Unsupported file type. Please upload a PDF, DOCX, TXT, or MD resume.'
+        });
       }
 
       if (!actualResumeData || actualResumeData.trim().length < 20) {

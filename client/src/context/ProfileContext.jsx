@@ -98,6 +98,12 @@ export const ProfileProvider = ({ children }) => {
     return clean;
   };
 
+  const clearLocalProfile = () => {
+    const clean = storageService.resetProfileToEmpty();
+    setProfile(clean);
+    return clean;
+  };
+
   return (
     <ProfileContext.Provider
       value={{
@@ -106,6 +112,7 @@ export const ProfileProvider = ({ children }) => {
         missingSections,
         updateProfile,
         resetToEmpty,
+        clearLocalProfile,
       }}
     >
       {children}

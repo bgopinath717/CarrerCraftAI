@@ -1,11 +1,22 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { Menu, Search } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 
 export const Topbar = ({ onOpenSidebar }) => {
   const { user } = useAuth();
+  const navigate = useNavigate();
   const [searchQuery, setSearchQuery] = useState('');
+
+  const handleSearchSubmit = (e) => {
+    e.preventDefault();
+    const q = searchQuery.trim();
+    if (q) {
+      navigate(`/documents?q=${encodeURIComponent(q)}`);
+    } else {
+      navigate('/documents');
+    }
+  };
 
   return (
     <header
@@ -23,7 +34,7 @@ export const Topbar = ({ onOpenSidebar }) => {
         zIndex: 30
       }}
     >
-      {/* Left: Mobile Toggle & Compact Search */}
+      {/* Left: Mobile Toggle & Working Workspace Search */}
       <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flex: 1, maxWidth: '360px' }}>
         <button
           onClick={onOpenSidebar}
@@ -45,7 +56,7 @@ export const Topbar = ({ onOpenSidebar }) => {
           <Menu size={18} strokeWidth={1.5} />
         </button>
 
-        <div style={{ position: 'relative', width: '100%', display: 'flex', alignItems: 'center' }}>
+        <form onSubmit={handleSearchSubmit} style={{ position: 'relative', width: '100%', display: 'flex', alignItems: 'center' }}>
           <Search
             size={16}
             strokeWidth={1.5}
@@ -55,7 +66,7 @@ export const Topbar = ({ onOpenSidebar }) => {
           <input
             type="search"
             placeholder="Search"
-            aria-label="Search workspace"
+            aria-label="Search workspace documents"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             className="input-field"
@@ -69,7 +80,7 @@ export const Topbar = ({ onOpenSidebar }) => {
               borderRadius: 'var(--radius-md)'
             }}
           />
-        </div>
+        </form>
       </div>
 
       {/* Right: User avatar link */}

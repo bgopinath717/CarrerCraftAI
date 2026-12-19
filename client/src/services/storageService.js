@@ -26,9 +26,10 @@ const getUserKey = (prefix) => {
 export const storageService = {
   // Initialize minimal global settings
   initialize() {
-    if (!localStorage.getItem(BASE_KEYS.SETTINGS)) {
+    const key = getUserKey('settings');
+    if (!localStorage.getItem(key)) {
       localStorage.setItem(
-        BASE_KEYS.SETTINGS,
+        key,
         JSON.stringify({
           darkMode: false,
           emailNotifications: true,
@@ -59,20 +60,25 @@ export const storageService = {
   },
 
   getToken() {
-    return localStorage.getItem(BASE_KEYS.TOKEN) || null;
+    return localStorage.getItem(BASE_KEYS.TOKEN) || sessionStorage.getItem(BASE_KEYS.TOKEN) || null;
   },
 
-  setToken(token) {
+  setToken(token, rememberMe = true) {
+    localStorage.removeItem(BASE_KEYS.TOKEN);
+    sessionStorage.removeItem(BASE_KEYS.TOKEN);
     if (token) {
-      localStorage.setItem(BASE_KEYS.TOKEN, token);
-    } else {
-      localStorage.removeItem(BASE_KEYS.TOKEN);
+      if (rememberMe) {
+        localStorage.setItem(BASE_KEYS.TOKEN, token);
+      } else {
+        sessionStorage.setItem(BASE_KEYS.TOKEN, token);
+      }
     }
   },
 
   clearAuth() {
     localStorage.removeItem(BASE_KEYS.USER);
     localStorage.removeItem(BASE_KEYS.TOKEN);
+    sessionStorage.removeItem(BASE_KEYS.TOKEN);
   },
 
   // User Profile
@@ -277,6 +283,11 @@ export const storageService = {
     return true;
   },
 
+  deleteAllCoverLetters() {
+    this.saveCoverLetters([]);
+    return true;
+  },
+
   // Portfolio Settings
   getPortfolioSettings() {
     const key = getUserKey('portfolio');
@@ -299,19 +310,26 @@ export const storageService = {
   getJobMatches() {
     const key = getUserKey('job_matches');
     const data = localStorage.getItem(key);
-    return data ? JSON.parse(data) : [];
+    if (!data) return [];
+    try {
+      const parsed = JSON.parse(data);
+      return Array.isArray(parsed) ? parsed : [];
+    } catch {
+      return [];
+    }
   },
 
   saveJobMatch(match) {
     const matches = this.getJobMatches();
-    matches.unshift({
+    const record = {
       ...match,
       id: match.id || `jm-${Date.now()}`,
       createdAt: new Date().toISOString(),
-    });
+    };
+    matches.unshift(record);
     const key = getUserKey('job_matches');
     localStorage.setItem(key, JSON.stringify(matches));
-    return match;
+    return record;
   },
 
   deleteJobMatch(id) {
@@ -321,21 +339,33 @@ export const storageService = {
     return true;
   },
 
-  // Settings
+  deleteAllJobMatches() {
+    const key = getUserKey('job_matches');
+    localStorage.setItem(key, JSON.stringify([]));
+    return true;
+  },
+
+  // Settings (scoped per user)
   getSettings() {
-    const data = localStorage.getItem(BASE_KEYS.SETTINGS);
-    return data
-      ? JSON.parse(data)
-      : {
-          darkMode: false,
-          emailNotifications: true,
-          publicPortfolio: true,
-          profileVisibility: 'public',
-        };
+    const key = getUserKey('settings');
+    const data = localStorage.getItem(key);
+    const defaults = {
+      darkMode: false,
+      emailNotifications: true,
+      publicPortfolio: true,
+      profileVisibility: 'public',
+    };
+    if (!data) return defaults;
+    try {
+      return { ...defaults, ...JSON.parse(data) };
+    } catch {
+      return defaults;
+    }
   },
 
   saveSettings(settings) {
-    localStorage.setItem(BASE_KEYS.SETTINGS, JSON.stringify(settings));
+    const key = getUserKey('settings');
+    localStorage.setItem(key, JSON.stringify(settings));
     return settings;
   },
 };

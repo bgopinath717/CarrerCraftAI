@@ -40,7 +40,7 @@ export const RegisterPage = () => {
       addToast('Please enter your email address', 'warning');
       return;
     }
-    const emailRegex = /^\w+([.-]?\w+)*@\w+([.-]?\w+)*(\.\w{2,3})+$/;
+    const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
     if (!emailRegex.test(email.trim())) {
       addToast('Please enter a valid email address', 'warning');
       return;

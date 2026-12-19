@@ -108,12 +108,13 @@ export const analyzeUploadedATS = async (req, res) => {
     if (req.user) {
       let resolvedResumeId = null;
       if (resumeId && mongoose.Types.ObjectId.isValid(resumeId)) {
-        resolvedResumeId = resumeId;
-        // Optionally update the resume's atsScore
-        await Resume.findOneAndUpdate(
+        const ownedResume = await Resume.findOneAndUpdate(
           { _id: resumeId, userId: req.user._id },
           { $set: { atsScore: result.score } }
         );
+        if (ownedResume) {
+          resolvedResumeId = ownedResume._id;
+        }
       }
 
       savedAnalysis = await ATSAnalysis.create({

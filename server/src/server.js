@@ -1,6 +1,6 @@
+import 'dotenv/config';
 import express from 'express';
 import cors from 'cors';
-import dotenv from 'dotenv';
 import { connectDB } from './config/db.js';
 
 // Route Imports
@@ -15,36 +15,47 @@ import settingsRoutes from './routes/settingsRoutes.js';
 import careerRoutes from './routes/careerRoutes.js';
 import aiRoutes from './routes/aiRoutes.js';
 
-// Load environment variables
-dotenv.config();
-
 // Connect to MongoDB
 connectDB();
 
 const app = express();
 
-// CORS Configuration with Credentials support
-const allowedOrigins = [
-  process.env.CLIENT_URL,
+// Minimal security headers (no extra dependency required)
+app.use((req, res, next) => {
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('X-Frame-Options', 'DENY');
+  res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+  next();
+});
+
+// Strict CORS Configuration with Credentials support
+const rawClientUrls = (process.env.CLIENT_URL || '')
+  .split(',')
+  .map((u) => u.trim().replace(/\/$/, ''))
+  .filter(Boolean);
+
+const allowedOrigins = new Set([
+  ...rawClientUrls,
+  'https://carrer-craft-ai-henna.vercel.app',
   'http://localhost:5173',
-  'http://localhost:5001',
+  'http://localhost:4173',
   'http://localhost:3000',
-  'https://careercraft-ai.dev',
-].filter(Boolean);
+  'http://127.0.0.1:5173',
+  'http://127.0.0.1:4173',
+]);
 
 app.use(
   cors({
     origin: (origin, callback) => {
       if (!origin) return callback(null, true);
-      if (
-        allowedOrigins.includes(origin) ||
-        /\.vercel\.app$/.test(origin) ||
-        /^http:\/\/localhost:\d+$/.test(origin) ||
-        /^http:\/\/127\.0\.0\.1:\d+$/.test(origin)
-      ) {
+      const cleanOrigin = origin.replace(/\/$/, '');
+      if (allowedOrigins.has(cleanOrigin)) {
         return callback(null, true);
       }
-      return callback(null, true);
+      if (process.env.NODE_ENV !== 'production' && /^http:\/\/(localhost|127\.0\.0\.1):\d+$/.test(cleanOrigin)) {
+        return callback(null, true);
+      }
+      return callback(null, false);
     },
     credentials: true,
   })
@@ -103,12 +114,14 @@ app.use((req, res) => {
   });
 });
 
-// Global Error Handler
+// Global Error Handler (never leak internals in production)
 app.use((err, req, res, next) => {
   console.error('[Server Error]:', err);
-  res.status(err.status || 500).json({
+  const status = err.status || 500;
+  const isProd = process.env.NODE_ENV === 'production';
+  res.status(status).json({
     success: false,
-    message: err.message || 'Internal Server Error',
+    message: isProd && status >= 500 ? 'Internal Server Error' : (err.message || 'Internal Server Error'),
     stack: process.env.NODE_ENV === 'development' ? err.stack : undefined,
   });
 });

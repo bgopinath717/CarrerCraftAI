@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import {
   Copy,
   Download,
@@ -20,6 +21,8 @@ import { useToast } from '../components/common/Toast';
 export const CoverLetterPage = () => {
   const { user } = useAuth();
   const { profile } = useProfile();
+  const [searchParams] = useSearchParams();
+  const requestedId = searchParams.get('id');
   const [jobTitle, setJobTitle] = useState('');
   const [companyName, setCompanyName] = useState('');
   const [jobDescription, setJobDescription] = useState('');
@@ -29,9 +32,30 @@ export const CoverLetterPage = () => {
   const [copied, setCopied] = useState(false);
   const { addToast } = useToast();
 
-  const savedLetters = storageService.getCoverLetters();
-  const [activeLetter, setActiveLetter] = useState(savedLetters[0] || null);
-  const [editableContent, setEditableContent] = useState(savedLetters[0]?.content || '');
+  const [activeLetter, setActiveLetter] = useState(null);
+  const [editableContent, setEditableContent] = useState('');
+
+  useEffect(() => {
+    let mounted = true;
+    apiService.getCoverLetters().then((res) => {
+      if (!mounted) return;
+      const list = Array.isArray(res?.coverLetters) ? res.coverLetters : storageService.getCoverLetters();
+      const chosen = requestedId
+        ? list.find((l) => l.id === requestedId || l._id === requestedId) || list[0]
+        : list[0];
+      if (chosen) {
+        setActiveLetter(chosen);
+        setEditableContent(chosen.content || '');
+        if (chosen.jobTitle) setJobTitle(chosen.jobTitle);
+        if (chosen.companyName) setCompanyName(chosen.companyName);
+        if (chosen.jobDescription) setJobDescription(chosen.jobDescription);
+        if (chosen.tone) setTone(chosen.tone);
+      }
+    }).catch(() => {});
+    return () => {
+      mounted = false;
+    };
+  }, [requestedId]);
 
   const tones = ['Professional', 'Confident', 'Friendly', 'Formal'];
 
@@ -80,7 +104,8 @@ export const CoverLetterPage = () => {
     }
 
     const toSave = {
-      id: activeLetter?.id || `cl-${Date.now()}`,
+      id: activeLetter?._id || activeLetter?.id || `cl-${Date.now()}`,
+      _id: activeLetter?._id,
       title: `${jobTitle || 'Untitled'} Cover Letter${companyName ? ` (${companyName})` : ''}`,
       jobTitle,
       companyName,
@@ -89,14 +114,13 @@ export const CoverLetterPage = () => {
       content: editableContent
     };
 
-    storageService.saveCoverLetter(toSave);
-    try {
-      await apiService.saveCoverLetter(toSave);
-    } catch {
-      // keep local copy
+    const res = await apiService.saveCoverLetter(toSave);
+    if (res?.success && res?.coverLetter) {
+      setActiveLetter(res.coverLetter);
+      addToast('Saved to My Documents', 'success');
+    } else {
+      addToast(res?.message || 'Failed to save cover letter', 'danger');
     }
-    setActiveLetter(toSave);
-    addToast('Saved to My Documents', 'success');
   };
 
   const handleCopy = () => {

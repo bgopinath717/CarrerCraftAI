@@ -27,12 +27,12 @@ export const AuthProvider = ({ children }) => {
           if (res?.success && res?.user) {
             setUser(res.user);
             setIsAuthenticated(true);
-          } else {
-            // Invalid session
+          } else if (res?.status === 401 || res?.status === 403) {
             storageService.clearAuth();
             setUser(null);
             setIsAuthenticated(false);
           }
+          // For transient 5xx/network errors (e.g. cold start), retain cached session until next check
         })
         .catch(() => {
           // If offline but savedUser exists, keep temporary session
@@ -91,6 +91,13 @@ export const AuthProvider = ({ children }) => {
     }
   };
 
+  const updateAuthUser = (nextUser) => {
+    if (nextUser) {
+      storageService.setUser(nextUser);
+      setUser(nextUser);
+    }
+  };
+
   const forgotPassword = async (email) => {
     return apiService.forgotPassword(email);
   };
@@ -110,6 +117,7 @@ export const AuthProvider = ({ children }) => {
         logout,
         forgotPassword,
         resetPassword,
+        updateAuthUser,
       }}
     >
       {children}
@@ -129,6 +137,7 @@ export const useAuth = () => {
       logout: () => {},
       forgotPassword: async () => {},
       resetPassword: async () => {},
+      updateAuthUser: () => {},
     };
   }
   return context;

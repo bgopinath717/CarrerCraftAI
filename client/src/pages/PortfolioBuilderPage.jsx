@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ExternalLink,
@@ -88,7 +88,37 @@ ACHIEVEMENTS
 export const PortfolioBuilderPage = () => {
   const { user } = useAuth();
   const { profile, updateProfile } = useProfile();
-  const [portfolioSettings, setPortfolioSettings] = useState(() => storageService.getPortfolioSettings());
+  const defaultPortfolioSettings = {
+    slug: '',
+    portfolioTitle: '',
+    theme: 'tech-blue',
+    tagline: '',
+    customBio: '',
+    showContactForm: true,
+    accentColor: '#146CA0',
+    isPublic: true,
+  };
+  const [portfolioSettings, setPortfolioSettings] = useState(() => ({
+    ...defaultPortfolioSettings,
+    ...(storageService.getPortfolioSettings() || {}),
+  }));
+
+  // Load real portfolio settings from MongoDB on mount
+  useEffect(() => {
+    let mounted = true;
+    apiService.getPortfolioSettings().then((res) => {
+      if (mounted && res?.portfolioSettings) {
+        setPortfolioSettings((prev) => ({
+          ...defaultPortfolioSettings,
+          ...prev,
+          ...res.portfolioSettings,
+        }));
+      }
+    }).catch(() => {});
+    return () => {
+      mounted = false;
+    };
+  }, []);
   const [copied, setCopied] = useState(false);
   const { addToast } = useToast();
 
@@ -190,10 +220,14 @@ export const PortfolioBuilderPage = () => {
     return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
   };
 
-  const handleSave = () => {
-    storageService.savePortfolioSettings(portfolioSettings);
-    apiService.updatePortfolioSettings(portfolioSettings).catch(() => {});
-    addToast('Portfolio updated and published', 'success');
+  const handleSave = async () => {
+    const res = await apiService.updatePortfolioSettings(portfolioSettings);
+    if (res?.success && res?.portfolioSettings) {
+      setPortfolioSettings((prev) => ({ ...prev, ...res.portfolioSettings }));
+      addToast('Portfolio updated and published', 'success');
+    } else {
+      addToast(res?.message || 'Failed to update portfolio', 'danger');
+    }
   };
 
   const handleCopyLink = () => {
@@ -223,7 +257,7 @@ export const PortfolioBuilderPage = () => {
   };
 
   // Generate Portfolio from Manual Entry
-  const handleGenerateFromManual = () => {
+  const handleGenerateFromManual = async () => {
     if (!manualData.personalInfo.fullName.trim()) {
       addToast('Please enter your full name.', 'warning');
       return;
@@ -245,17 +279,24 @@ export const PortfolioBuilderPage = () => {
       achievements: [...manualData.achievements]
     };
 
+    const suffix = (user?.id || '').slice(-4);
+    const rawBase = manualData.personalInfo.fullName.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'developer';
     const updatedSettings = {
       ...portfolioSettings,
       tagline: manualData.tagline,
       customBio: manualData.customBio,
-      slug: portfolioSettings.slug || manualData.personalInfo.fullName.toLowerCase().replace(/[^a-z0-9-_]/g, '') || 'developer'
+      slug: portfolioSettings.slug || (suffix ? `${rawBase}-${suffix}` : rawBase)
     };
 
-    // Update state and persistent storage
-    updateProfile(updatedProfile);
-    setPortfolioSettings(updatedSettings);
-    storageService.savePortfolioSettings(updatedSettings);
+    // Update state and persist to MongoDB
+    await updateProfile(updatedProfile);
+    const savedPf = await apiService.updatePortfolioSettings(updatedSettings);
+    if (savedPf?.success && savedPf?.portfolioSettings) {
+      setPortfolioSettings((prev) => ({ ...prev, ...savedPf.portfolioSettings }));
+    } else {
+      setPortfolioSettings(updatedSettings);
+      storageService.savePortfolioSettings(updatedSettings);
+    }
 
     const totalSkills = (manualData.skills.technical?.length || 0) +
                         (manualData.skills.frameworks?.length || 0) +

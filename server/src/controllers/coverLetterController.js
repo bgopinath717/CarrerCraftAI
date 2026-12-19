@@ -60,8 +60,7 @@ export const updateCoverLetter = async (req, res) => {
     delete updateData.userId; // Prevent transferring ownership
 
     if (!mongoose.Types.ObjectId.isValid(id)) {
-      const created = await CoverLetter.create({ ...updateData, userId: req.user._id });
-      return res.status(201).json({ success: true, coverLetter: created });
+      return res.status(400).json({ success: false, message: 'Invalid cover letter ID format' });
     }
 
     const updated = await CoverLetter.findOneAndUpdate(

@@ -1,19 +1,21 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { useResume } from '../context/ResumeContext';
-import { useProfile } from '../context/ProfileContext';
 import ResumeEditor from '../components/resume/ResumeEditor';
 import ResumePreview from '../components/resume/ResumePreview';
 import { useToast } from '../components/common/Toast';
 import { Eye, Edit3 } from 'lucide-react';
+import { LoadingSpinner } from '../components/common/Card';
 
 export const ResumeBuilderPage = () => {
-  const { resumes, saveResume, createNewResume } = useResume();
-  const { profile } = useProfile();
+  const { resumes, activeResume: contextActiveResume, setActiveResume: setContextActiveResume, saveResume, createNewResume, loading } = useResume();
   const { addToast } = useToast();
+  const [searchParams] = useSearchParams();
+  const requestedId = searchParams.get('id');
 
-  const [activeResume, setActiveResume] = useState(() => {
-    return resumes.length > 0 ? resumes[0] : null;
-  });
+  const [activeResume, setActiveResume] = useState(null);
+  const [saving, setSaving] = useState(false);
+  const initializedRef = useRef(false);
 
   const [mobileView, setMobileView] = useState(() => {
     return typeof window !== 'undefined' && window.innerWidth <= 1024 ? 'edit' : 'both';
@@ -23,99 +25,150 @@ export const ResumeBuilderPage = () => {
     const handleResize = () => {
       if (window.innerWidth > 1024) {
         setMobileView('both');
-      } else if (mobileView === 'both') {
-        setMobileView('edit');
+      } else {
+        setMobileView((prev) => (prev === 'both' ? 'edit' : prev));
       }
     };
     window.addEventListener('resize', handleResize);
     return () => window.removeEventListener('resize', handleResize);
-  }, [mobileView]);
+  }, []);
 
   useEffect(() => {
-    if (!activeResume && resumes.length > 0) {
-      setActiveResume(resumes[0]);
-    } else if (!activeResume) {
-      const created = createNewResume();
-      setActiveResume(created);
+    if (loading) return;
+
+    if (requestedId) {
+      const match = resumes.find((r) => r.id === requestedId || r._id === requestedId);
+      if (match) {
+        setActiveResume(match);
+        setContextActiveResume(match);
+        initializedRef.current = true;
+        return;
+      }
     }
-  }, [resumes]);
+
+    if (activeResume && activeResume.personalInfo) return;
+
+    if (contextActiveResume && contextActiveResume.personalInfo) {
+      setActiveResume(contextActiveResume);
+      initializedRef.current = true;
+      return;
+    }
+
+    if (resumes.length > 0) {
+      setActiveResume(resumes[0]);
+      setContextActiveResume(resumes[0]);
+      initializedRef.current = true;
+      return;
+    }
+
+    if (!initializedRef.current) {
+      initializedRef.current = true;
+      Promise.resolve(createNewResume())
+        .then((created) => {
+          if (created && created.personalInfo) {
+            setActiveResume(created);
+            setContextActiveResume(created);
+          }
+        })
+        .catch((err) => {
+          console.error('[ResumeBuilder Init Error]:', err);
+          addToast('Unable to initialize resume draft', 'danger');
+        });
+    }
+  }, [loading, resumes, requestedId, contextActiveResume, activeResume, createNewResume, setContextActiveResume, addToast]);
 
   const handleResumeChange = (updated) => {
     setActiveResume(updated);
   };
 
-  const handleSave = () => {
-    if (activeResume) {
-      const saved = saveResume(activeResume);
+  const handleSave = async (overrideResume = null) => {
+    const target = overrideResume && overrideResume.personalInfo ? overrideResume : activeResume;
+    if (!target || saving) return;
+    setSaving(true);
+    try {
+      const saved = await saveResume(target);
+      if (saved && saved.personalInfo) {
+        setActiveResume(saved);
+        setContextActiveResume(saved);
+        addToast('Resume saved', 'success');
+      } else {
+        addToast('Resume saved locally, backend sync failed', 'warning');
+      }
+    } catch {
+      addToast('Failed to save resume', 'danger');
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const handleTemplateChange = async (templateId) => {
+    if (!activeResume) return;
+    const updated = { ...activeResume, template: templateId };
+    setActiveResume(updated);
+    const saved = await saveResume(updated);
+    if (saved && saved.personalInfo) {
       setActiveResume(saved);
-      addToast('Resume saved', 'success');
+      setContextActiveResume(saved);
     }
+    addToast(`Switched template to ${templateId}`, 'info');
   };
 
-  const handleTemplateChange = (templateId) => {
-    if (activeResume) {
-      const updated = { ...activeResume, template: templateId };
-      setActiveResume(updated);
-      saveResume(updated);
-      addToast(`Switched template to ${templateId}`, 'info');
-    }
-  };
-
-  if (!activeResume) {
-    return <div style={{ padding: '2rem', textAlign: 'center' }}>Initializing Resume Builder...</div>;
+  if (!activeResume || !activeResume.personalInfo) {
+    return (
+      <div style={{ height: '60vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+        <LoadingSpinner size="lg" message="Loading Resume Builder" />
+      </div>
+    );
   }
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', height: 'calc(100vh - 7rem)', gap: '1rem' }}>
-      
-      {/* Mobile Switcher (Visible only on mobile/tablet) */}
-      <div className="lg:hidden" style={{ display: 'flex', background: 'var(--bg-surface)', padding: '0.25rem', borderRadius: 'var(--radius-md)', border: '1px solid var(--border-color)' }}>
+    <div style={{ display: 'flex', flexDirection: 'column', height: 'calc(100vh - 108px)', gap: '16px' }}>
+      {/* Mobile Switcher */}
+      <div className="lg:hidden" style={{ display: 'flex', background: 'var(--bg-surface)', padding: '4px', borderRadius: 'var(--radius-md)', border: '1px solid var(--border-color)' }}>
         <button
           onClick={() => setMobileView('edit')}
           style={{
             flex: 1,
-            padding: '0.5rem',
+            padding: '8px',
             border: 'none',
             borderRadius: 'var(--radius-sm)',
-            fontWeight: 600,
-            fontSize: '0.875rem',
-            background: mobileView === 'edit' ? 'var(--primary-600)' : 'transparent',
+            fontWeight: 500,
+            fontSize: '14px',
+            background: mobileView === 'edit' ? 'var(--color-primary)' : 'transparent',
             color: mobileView === 'edit' ? '#fff' : 'var(--text-secondary)',
             cursor: 'pointer',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            gap: '0.35rem'
+            gap: '6px'
           }}
         >
-          <Edit3 size={16} /> Edit Form
+          <Edit3 size={16} strokeWidth={1.5} /> Edit form
         </button>
         <button
           onClick={() => setMobileView('preview')}
           style={{
             flex: 1,
-            padding: '0.5rem',
+            padding: '8px',
             border: 'none',
             borderRadius: 'var(--radius-sm)',
-            fontWeight: 600,
-            fontSize: '0.875rem',
-            background: mobileView === 'preview' ? 'var(--primary-600)' : 'transparent',
+            fontWeight: 500,
+            fontSize: '14px',
+            background: mobileView === 'preview' ? 'var(--color-primary)' : 'transparent',
             color: mobileView === 'preview' ? '#fff' : 'var(--text-secondary)',
             cursor: 'pointer',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            gap: '0.35rem'
+            gap: '6px'
           }}
         >
-          <Eye size={16} /> Live Preview
+          <Eye size={16} strokeWidth={1.5} /> Live preview
         </button>
       </div>
 
       {/* Dual Pane Workstation */}
-      <div className="resume-builder-grid" style={{ flex: 1, display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1.25rem', minHeight: 0 }}>
-        
-        {/* Left Pane: Editor */}
+      <div className="resume-builder-grid" style={{ flex: 1, display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px', minHeight: 0 }}>
         <div className={`builder-pane-edit ${mobileView === 'preview' ? 'hidden-mobile' : ''}`} style={{ height: '100%', overflowY: 'hidden' }}>
           <ResumeEditor
             resume={activeResume}
@@ -124,14 +177,12 @@ export const ResumeBuilderPage = () => {
           />
         </div>
 
-        {/* Right Pane: Live Preview & ATS Controls */}
         <div className={`builder-pane-preview ${mobileView === 'edit' ? 'hidden-mobile' : ''}`} style={{ height: '100%', overflowY: 'hidden' }}>
           <ResumePreview
             resume={activeResume}
             onTemplateChange={handleTemplateChange}
           />
         </div>
-
       </div>
 
       <style>{`
