@@ -25,6 +25,7 @@ import {
   FileUp,
   FileCheck
 } from 'lucide-react';
+import { useAuth } from '../context/AuthContext';
 import { useResume } from '../context/ResumeContext';
 import { atsEngine } from '../services/atsEngine';
 import { apiService } from '../services/api';
@@ -37,6 +38,7 @@ import { useToast } from '../components/common/Toast';
 
 export const JobMatchPage = () => {
   const navigate = useNavigate();
+  const { user } = useAuth();
   const { resumes } = useResume();
   const fileInputRef = useRef(null);
 

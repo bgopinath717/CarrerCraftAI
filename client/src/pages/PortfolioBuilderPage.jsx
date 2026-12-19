@@ -27,6 +27,7 @@ import {
   Globe,
   FileText
 } from 'lucide-react';
+import { useAuth } from '../context/AuthContext';
 import { useProfile } from '../context/ProfileContext';
 import { storageService } from '../services/storageService';
 import { apiService } from '../services/api';
@@ -85,6 +86,7 @@ ACHIEVEMENTS
 `;
 
 export const PortfolioBuilderPage = () => {
+  const { user } = useAuth();
   const { profile, updateProfile } = useProfile();
   const [portfolioSettings, setPortfolioSettings] = useState(() => storageService.getPortfolioSettings());
   const [copied, setCopied] = useState(false);
