@@ -27,6 +27,7 @@ const setAuthCookie = (res, token, rememberMe = true) => {
 };
 
 const safeErrorMessage = (error, fallback) => {
+  if (error?.isConfigError) return error.message;
   if (process.env.NODE_ENV === 'production') return fallback;
   return error?.message || fallback;
 };

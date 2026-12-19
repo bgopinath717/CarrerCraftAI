@@ -2,12 +2,17 @@ import jwt from 'jsonwebtoken';
 import { User } from '../models/User.js';
 
 export const getJwtSecret = () => {
-  const secret = process.env.JWT_SECRET;
-  if (!secret || secret.trim().length < 16) {
+  const secret = process.env.JWT_SECRET?.trim();
+  if (!secret) {
     if (process.env.NODE_ENV === 'production') {
-      throw new Error('JWT_SECRET environment variable must be set (min 16 characters) in production.');
+      const err = new Error('Server configuration error: JWT_SECRET is not set on the backend.');
+      err.isConfigError = true;
+      throw err;
     }
     return 'dev_only_careercraft_ephemeral_secret_change_in_env';
+  }
+  if (secret.length < 16) {
+    console.warn('[Security Warning]: JWT_SECRET is shorter than 16 characters. Use a 32+ character random string in Render.');
   }
   return secret;
 };
