@@ -4,15 +4,12 @@ import {
   FileText,
   Globe,
   MailCheck,
-  Compass,
-  Sparkles,
   ArrowRight,
   Plus,
   CheckCircle2,
   AlertCircle,
   ExternalLink,
-  Target,
-  FileSearch,
+  FileSearch
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useProfile } from '../context/ProfileContext';
@@ -25,8 +22,8 @@ import { storageService } from '../services/storageService';
 
 export const DashboardPage = () => {
   const { user } = useAuth();
-  const { profile, completionPercentage, missingSections } = useProfile();
-  const { resumes, createNewResume } = useResume();
+  const { completionPercentage, missingSections } = useProfile();
+  const { resumes } = useResume();
 
   const [dashboardData, setDashboardData] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -65,348 +62,165 @@ export const DashboardPage = () => {
   const quickActions = [
     {
       title: 'Resume Builder',
-      desc: 'Build an ATS-optimized professional resume.',
+      desc: 'Draft or revise an ATS-readable resume',
       icon: FileText,
-      link: '/resumes/builder',
-      color: '#079FE8',
+      link: '/resumes/builder'
     },
     {
-      title: 'ATS Resume Analyzer',
-      desc: 'Check keyword matching and scoring.',
+      title: 'ATS Analyzer',
+      desc: 'Score keyword alignment and formatting',
       icon: FileSearch,
-      link: '/ats-checker',
-      color: '#16A34A',
+      link: '/ats-checker'
     },
     {
-      title: 'Cover Letter Generator',
-      desc: 'Generate tailored AI cover letters.',
+      title: 'Cover Letter',
+      desc: 'Draft a letter tailored to a job posting',
       icon: MailCheck,
-      link: '/cover-letter',
-      color: '#38C5F5',
+      link: '/cover-letter'
     },
     {
       title: 'Portfolio Builder',
-      desc: 'Publish your personal developer portfolio.',
+      desc: 'Publish projects at your own public URL',
       icon: Globe,
-      link: '/portfolio',
-      color: '#073B68',
-    },
+      link: '/portfolio'
+    }
   ];
 
   if (loading && !dashboardData && resumes.length === 0) {
     return (
       <div style={{ height: '60vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-        <LoadingSpinner size="lg" message="Loading your personal dashboard..." />
+        <LoadingSpinner size="lg" message="Loading workspace" />
       </div>
     );
   }
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
-      {/* Welcome Banner */}
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '32px' }}>
+      {/* Page Header — dynamic user name preserved, calm typography, no gradient/badge/exclamation */}
       <div
-        className="card glass-panel"
         style={{
-          padding: '2rem',
-          borderRadius: 'var(--radius-xl)',
-          background: 'linear-gradient(135deg, rgba(7, 159, 232, 0.08) 0%, rgba(56, 197, 245, 0.05) 100%)',
-          border: '1px solid rgba(7, 159, 232, 0.2)',
           display: 'flex',
           flexWrap: 'wrap',
           justifyContent: 'space-between',
-          alignItems: 'center',
-          gap: '1.5rem',
+          alignItems: 'flex-end',
+          gap: '16px',
+          paddingBottom: '24px',
+          borderBottom: '1px solid var(--border-color)'
         }}
       >
-        <div style={{ maxWidth: '600px' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.5rem' }}>
-            <span className="badge badge-primary">Personal Workspace</span>
-            <span className="badge badge-success">Active Session</span>
-          </div>
+        <div>
           <h1
             style={{
-              fontSize: 'clamp(1.5rem, 3vw, 2.25rem)',
-              fontWeight: 800,
-              marginBottom: '0.5rem',
-              color: 'var(--color-dark-blue)',
+              fontSize: 'clamp(28px, 3vw, 32px)',
+              fontWeight: 500,
+              color: 'var(--text-primary)',
+              marginBottom: '6px'
             }}
           >
-            Welcome, {userName}!
+            Welcome, {userName}
           </h1>
-          <p style={{ fontSize: '1rem', color: 'var(--text-secondary)' }}>
-            Manage your ATS resumes, portfolio, cover letters, and career guidance.
+          <p style={{ fontSize: '14px', color: 'var(--text-secondary)', margin: 0 }}>
+            Your resumes, ATS evaluations, cover letters, and portfolio
           </p>
         </div>
 
-        <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
-          <Link to="/resumes/builder">
-            <Button variant="primary" icon={Plus}>
-              Create Resume
-            </Button>
-          </Link>
-          <Link to="/ats-checker">
-            <Button variant="secondary" icon={FileSearch}>
-              Analyze Resume
-            </Button>
-          </Link>
+        <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
+          <Button to="/ats-checker" variant="secondary" icon={FileSearch}>
+            Analyze Resume
+          </Button>
+          <Button to="/resumes/builder" variant="primary" icon={Plus}>
+            Create Resume
+          </Button>
         </div>
       </div>
 
-      {/* 4 Primary Statistics Cards (Real data only, no fake stats) */}
+      {/* 4 Compact Stat Cards — numbers only, tabular mono figures, no decorative icon boxes */}
       <div className="grid-4">
-        {/* Stat 1: Resumes */}
-        <Card style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-            <span style={{ fontSize: '0.8125rem', fontWeight: 600, color: 'var(--text-muted)' }}>My Resumes</span>
-            <div
-              style={{
-                width: '2rem',
-                height: '2rem',
-                borderRadius: 'var(--radius-sm)',
-                background: 'rgba(7, 159, 232, 0.1)',
-                color: '#079FE8',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-              }}
-            >
-              <FileText size={16} />
-            </div>
+        <Card style={{ padding: '20px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
+          <span style={{ fontSize: '13px', fontWeight: 400, color: 'var(--text-muted)' }}>Resumes</span>
+          <div className="mono-num" style={{ fontSize: '30px', fontWeight: 500, lineHeight: 1, color: 'var(--text-primary)' }}>
+            {totalResumes}
           </div>
-          <div style={{ display: 'flex', alignItems: 'baseline', gap: '0.75rem' }}>
-            <span style={{ fontSize: '1.75rem', fontWeight: 800, color: 'var(--color-dark-blue)' }}>{totalResumes}</span>
-            <span style={{ fontSize: '0.8125rem', color: 'var(--text-secondary)' }}>
-              ({completedResumes} Completed, {draftResumes} Draft)
-            </span>
-          </div>
-          <Link
-            to="/resumes/builder"
-            style={{
-              fontSize: '0.8125rem',
-              fontWeight: 600,
-              color: '#079FE8',
-              display: 'flex',
-              alignItems: 'center',
-              gap: '0.25rem',
-              marginTop: 'auto',
-            }}
-          >
-            <span>{totalResumes > 0 ? 'Manage in Builder' : 'Create My First Resume'}</span>
-            <ArrowRight size={14} />
-          </Link>
+          <span className="tabular" style={{ fontSize: '12px', color: 'var(--text-secondary)' }}>
+            {completedResumes} completed, {draftResumes} draft
+          </span>
         </Card>
 
-        {/* Stat 2: Portfolio */}
-        <Card style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-            <span style={{ fontSize: '0.8125rem', fontWeight: 600, color: 'var(--text-muted)' }}>Portfolio</span>
-            <div
-              style={{
-                width: '2rem',
-                height: '2rem',
-                borderRadius: 'var(--radius-sm)',
-                background: 'rgba(56, 197, 245, 0.1)',
-                color: '#073B68',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-              }}
-            >
-              <Globe size={16} />
-            </div>
-          </div>
-          <div>
-            {userPortfolio?.slug ? (
-              <>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                  <span className="badge badge-success">Published & Live</span>
-                </div>
-                <div style={{ fontSize: '0.8125rem', color: 'var(--text-muted)', marginTop: '0.25rem' }}>
-                  Slug: /portfolio/{userPortfolio.slug}
-                </div>
-              </>
-            ) : (
-              <div>
-                <span className="badge badge-warning">Not Created Yet</span>
-                <div style={{ fontSize: '0.8125rem', color: 'var(--text-muted)', marginTop: '0.25rem' }}>
-                  Your site is waiting to be built
-                </div>
+        <Card style={{ padding: '20px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
+          <span style={{ fontSize: '13px', fontWeight: 400, color: 'var(--text-muted)' }}>Latest ATS score</span>
+          {latestAtsScore !== null && latestAtsScore !== undefined && latestAtsScore > 0 ? (
+            <>
+              <div style={{ display: 'flex', alignItems: 'baseline', gap: '4px' }}>
+                <span
+                  className="mono-num"
+                  style={{
+                    fontSize: '30px',
+                    fontWeight: 500,
+                    lineHeight: 1,
+                    color: latestAtsScore >= 80 ? 'var(--color-success)' : latestAtsScore >= 60 ? 'var(--color-warning)' : 'var(--color-danger)'
+                  }}
+                >
+                  {latestAtsScore}
+                </span>
+                <span className="mono-num" style={{ fontSize: '13px', color: 'var(--text-muted)' }}>/ 100</span>
               </div>
-            )}
+              <span style={{ fontSize: '12px', color: 'var(--text-secondary)' }}>
+                {latestAtsScore >= 80 ? 'ATS ready' : latestAtsScore >= 60 ? 'Moderate match' : 'Needs revision'}
+              </span>
+            </>
+          ) : (
+            <>
+              <div className="mono-num" style={{ fontSize: '30px', fontWeight: 500, lineHeight: 1, color: 'var(--text-muted)' }}>
+                —
+              </div>
+              <span style={{ fontSize: '12px', color: 'var(--text-secondary)' }}>No scan yet</span>
+            </>
+          )}
+        </Card>
+
+        <Card style={{ padding: '20px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
+          <span style={{ fontSize: '13px', fontWeight: 400, color: 'var(--text-muted)' }}>Cover letters</span>
+          <div className="mono-num" style={{ fontSize: '30px', fontWeight: 500, lineHeight: 1, color: 'var(--text-primary)' }}>
+            {coverLettersCount}
+          </div>
+          <span style={{ fontSize: '12px', color: 'var(--text-secondary)' }}>
+            Saved to your account
+          </span>
+        </Card>
+
+        <Card style={{ padding: '20px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
+          <span style={{ fontSize: '13px', fontWeight: 400, color: 'var(--text-muted)' }}>Portfolio</span>
+          <div style={{ fontSize: '20px', fontWeight: 500, lineHeight: 1.4, color: userPortfolio?.slug ? 'var(--color-success)' : 'var(--text-primary)' }}>
+            {userPortfolio?.slug ? 'Published' : 'Unpublished'}
           </div>
           {userPortfolio?.slug ? (
             <Link
               to={`/portfolio/${userPortfolio.slug}`}
               target="_blank"
-              style={{
-                fontSize: '0.8125rem',
-                fontWeight: 600,
-                color: '#079FE8',
-                display: 'flex',
-                alignItems: 'center',
-                gap: '0.25rem',
-                marginTop: 'auto',
-              }}
+              style={{ fontSize: '12px', color: 'var(--color-primary)', display: 'inline-flex', alignItems: 'center', gap: '4px' }}
             >
-              <span>View Public Site</span>
-              <ExternalLink size={14} />
+              <span>Open public site</span>
+              <ExternalLink size={12} strokeWidth={1.5} />
             </Link>
           ) : (
-            <Link
-              to="/portfolio"
-              style={{
-                fontSize: '0.8125rem',
-                fontWeight: 600,
-                color: '#079FE8',
-                display: 'flex',
-                alignItems: 'center',
-                gap: '0.25rem',
-                marginTop: 'auto',
-              }}
-            >
-              <span>Build My Portfolio</span>
-              <ArrowRight size={14} />
+            <Link to="/portfolio" style={{ fontSize: '12px', color: 'var(--color-primary)' }}>
+              Build my portfolio
             </Link>
           )}
         </Card>
-
-        {/* Stat 3: Latest ATS Score */}
-        <Card style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-            <span style={{ fontSize: '0.8125rem', fontWeight: 600, color: 'var(--text-muted)' }}>Latest ATS Score</span>
-            <div
-              style={{
-                width: '2rem',
-                height: '2rem',
-                borderRadius: 'var(--radius-sm)',
-                background: 'rgba(22, 163, 74, 0.1)',
-                color: '#16A34A',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-              }}
-            >
-              <Sparkles size={16} />
-            </div>
-          </div>
-          {latestAtsScore !== null && latestAtsScore !== undefined && latestAtsScore > 0 ? (
-            <div style={{ display: 'flex', alignItems: 'baseline', gap: '0.5rem' }}>
-              <span style={{ fontSize: '1.75rem', fontWeight: 800, color: '#16A34A' }}>{latestAtsScore}</span>
-              <span style={{ fontSize: '0.875rem', color: 'var(--text-muted)', fontWeight: 600 }}>/ 100</span>
-            </div>
-          ) : (
-            <div>
-              <span style={{ fontSize: '1.25rem', fontWeight: 700, color: 'var(--text-muted)' }}>No Score Yet</span>
-              <div style={{ fontSize: '0.75rem', color: 'var(--text-secondary)' }}>Upload a resume to evaluate</div>
-            </div>
-          )}
-          <Link
-            to="/ats-checker"
-            style={{
-              fontSize: '0.8125rem',
-              fontWeight: 600,
-              color: '#16A34A',
-              display: 'flex',
-              alignItems: 'center',
-              gap: '0.25rem',
-              marginTop: 'auto',
-            }}
-          >
-            <span>{latestAtsScore ? 'Run Deep Audit' : 'Analyze My Resume'}</span>
-            <ArrowRight size={14} />
-          </Link>
-        </Card>
-
-        {/* Stat 4: Cover Letters */}
-        <Card style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-            <span style={{ fontSize: '0.8125rem', fontWeight: 600, color: 'var(--text-muted)' }}>Cover Letters</span>
-            <div
-              style={{
-                width: '2rem',
-                height: '2rem',
-                borderRadius: 'var(--radius-sm)',
-                background: 'rgba(56, 197, 245, 0.1)',
-                color: '#38C5F5',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-              }}
-            >
-              <MailCheck size={16} />
-            </div>
-          </div>
-          <div style={{ display: 'flex', alignItems: 'baseline', gap: '0.75rem' }}>
-            <span style={{ fontSize: '1.75rem', fontWeight: 800, color: 'var(--color-dark-blue)' }}>{coverLettersCount}</span>
-            <span style={{ fontSize: '0.8125rem', color: 'var(--text-secondary)' }}>Generated</span>
-          </div>
-          <Link
-            to="/cover-letter"
-            style={{
-              fontSize: '0.8125rem',
-              fontWeight: 600,
-              color: '#38C5F5',
-              display: 'flex',
-              alignItems: 'center',
-              gap: '0.25rem',
-              marginTop: 'auto',
-            }}
-          >
-            <span>{coverLettersCount > 0 ? 'View Letters' : 'Generate Cover Letter'}</span>
-            <ArrowRight size={14} />
-          </Link>
-        </Card>
       </div>
 
-      {/* QUICK ACTIONS SECTION */}
-      <div>
-        <h2 style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--color-dark-blue)', marginBottom: '1rem' }}>
-          Quick Actions
-        </h2>
-        <div className="grid-4">
-          {quickActions.map((action, idx) => {
-            const Icon = action.icon;
-            return (
-              <Link to={action.link} key={idx} style={{ textDecoration: 'none' }}>
-                <Card style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', height: '100%', transition: 'all 0.2s' }}>
-                  <div
-                    style={{
-                      width: '2.5rem',
-                      height: '2.5rem',
-                      borderRadius: 'var(--radius-md)',
-                      background: `${action.color}15`,
-                      color: action.color,
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                    }}
-                  >
-                    <Icon size={20} />
-                  </div>
-                  <h3 style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--color-dark-blue)', margin: 0 }}>
-                    {action.title}
-                  </h3>
-                  <p style={{ fontSize: '0.8125rem', color: 'var(--text-secondary)', margin: 0 }}>
-                    {action.desc}
-                  </p>
-                </Card>
-              </Link>
-            );
-          })}
-        </div>
-      </div>
-
-      {/* MAIN SECTIONS WITH CLEAN EMPTY STATES */}
-      <div className="grid-2" style={{ gap: '1.5rem' }}>
-        {/* Section 1: My Saved Resumes */}
-        <Card style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-            <h3 style={{ fontSize: '1.0625rem', fontWeight: 700, color: 'var(--color-dark-blue)', margin: 0 }}>
-              My Saved Resumes
-            </h3>
+      {/* Main Content — Asymmetric 2:1 Split (Resumes List + Profile Strength) */}
+      <div className="dashboard-split-grid" style={{ display: 'grid', gridTemplateColumns: '1.6fr 1fr', gap: '24px', alignItems: 'start' }}>
+        {/* Left: Saved Resumes */}
+        <Card style={{ padding: '24px', display: 'flex', flexDirection: 'column', gap: '16px' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '12px' }}>
+            <h2 style={{ fontSize: '16px', fontWeight: 500, color: 'var(--text-primary)', margin: 0 }}>
+              My saved resumes
+            </h2>
             {resumes.length > 0 && (
-              <Link to="/documents" style={{ fontSize: '0.8125rem', color: 'var(--primary-600)', fontWeight: 600 }}>
-                View All
+              <Link to="/documents" style={{ fontSize: '13px', color: 'var(--color-primary)', fontWeight: 500 }}>
+                View all
               </Link>
             )}
           </div>
@@ -414,80 +228,65 @@ export const DashboardPage = () => {
           {resumes.length === 0 ? (
             <div
               style={{
-                padding: '2.5rem 1.5rem',
+                padding: '40px 24px',
                 textAlign: 'center',
-                backgroundColor: 'var(--bg-surface-subtle)',
+                backgroundColor: 'var(--bg-main)',
+                border: '1px dashed var(--border-strong)',
                 borderRadius: 'var(--radius-md)',
                 display: 'flex',
                 flexDirection: 'column',
                 alignItems: 'center',
-                gap: '0.875rem',
+                gap: '12px'
               }}
             >
-              <div
-                style={{
-                  width: '3rem',
-                  height: '3rem',
-                  borderRadius: '50%',
-                  background: 'rgba(7, 159, 232, 0.1)',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  color: '#079FE8',
-                }}
-              >
-                <FileText size={24} />
-              </div>
+              <FileText size={20} strokeWidth={1.5} color="var(--text-muted)" />
               <div>
-                <h4 style={{ fontSize: '0.9375rem', fontWeight: 700, marginBottom: '0.25rem' }}>
-                  You haven't created any resumes yet.
-                </h4>
-                <p style={{ fontSize: '0.8125rem', color: 'var(--text-secondary)', margin: 0 }}>
-                  Build your first ATS-optimized resume with guided templates.
+                <h3 style={{ fontSize: '15px', fontWeight: 500, marginBottom: '4px', color: 'var(--text-primary)' }}>
+                  You haven't created any resumes yet
+                </h3>
+                <p style={{ fontSize: '13px', color: 'var(--text-secondary)', margin: 0 }}>
+                  Start with an ATS-readable template and export to PDF anytime
                 </p>
               </div>
-              <Link to="/resumes/builder">
-                <Button variant="primary" size="sm" icon={Plus}>
-                  Create My First Resume
-                </Button>
-              </Link>
+              <Button to="/resumes/builder" variant="primary" size="sm" icon={Plus} style={{ marginTop: '4px' }}>
+                Create My First Resume
+              </Button>
             </div>
           ) : (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-              {resumes.slice(0, 3).map((res) => (
+            <div style={{ display: 'flex', flexDirection: 'column' }}>
+              {resumes.slice(0, 5).map((res, idx) => (
                 <div
                   key={res.id || res._id}
                   style={{
-                    padding: '0.875rem 1rem',
-                    background: 'var(--bg-surface-subtle)',
-                    borderRadius: 'var(--radius-md)',
+                    padding: '12px 0',
+                    borderTop: idx === 0 ? 'none' : '1px solid var(--border-subtle)',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'space-between',
                     flexWrap: 'wrap',
-                    gap: '0.5rem',
+                    gap: '12px'
                   }}
                 >
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-                    <FileText size={18} color="var(--primary-600)" />
-                    <div>
-                      <div style={{ fontSize: '0.875rem', fontWeight: 700 }}>{res.title}</div>
-                      <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
-                        Updated: {new Date(res.updatedAt || Date.now()).toLocaleDateString()}
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '12px', minWidth: 0 }}>
+                    <FileText size={16} strokeWidth={1.5} color="var(--text-muted)" style={{ flexShrink: 0 }} />
+                    <div style={{ minWidth: 0 }}>
+                      <div style={{ fontSize: '14px', fontWeight: 500, color: 'var(--text-primary)' }}>
+                        {res.title}
+                      </div>
+                      <div className="mono-num" style={{ fontSize: '12px', color: 'var(--text-muted)' }}>
+                        Updated {new Date(res.updatedAt || Date.now()).toLocaleDateString()}
                       </div>
                     </div>
                   </div>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
                     {res.atsScore > 0 && (
-                      <span className="badge badge-success" style={{ fontSize: '0.7rem' }}>
-                        ATS {res.atsScore}
+                      <span className="badge badge-success mono-num">
+                        {res.atsScore} / 100
                       </span>
                     )}
-                    <Link to="/resumes/builder">
-                      <Button variant="outline" size="sm">
-                        Edit
-                      </Button>
-                    </Link>
+                    <Button to="/resumes/builder" variant="secondary" size="sm">
+                      Edit
+                    </Button>
                   </div>
                 </div>
               ))}
@@ -495,66 +294,152 @@ export const DashboardPage = () => {
           )}
         </Card>
 
-        {/* Section 2: Profile Strength & Guidance */}
-        <Card style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-            <h3 style={{ fontSize: '1.0625rem', fontWeight: 700, color: 'var(--color-dark-blue)', margin: 0 }}>
-              Career Profile Strength
-            </h3>
-            <span className="badge badge-primary">{completionPercentage}% Completed</span>
+        {/* Right: Profile Strength */}
+        <Card style={{ padding: '24px', display: 'flex', flexDirection: 'column', gap: '16px' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
+            <h2 style={{ fontSize: '16px', fontWeight: 500, color: 'var(--text-primary)', margin: 0 }}>
+              Profile completeness
+            </h2>
+            <span className="mono-num" style={{ fontSize: '13px', fontWeight: 500, color: 'var(--text-primary)' }}>
+              {completionPercentage}%
+            </span>
           </div>
 
-          <div>
-            <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.8125rem', fontWeight: 600, marginBottom: '0.35rem' }}>
-              <span>Profile Completeness</span>
-              <span>{completionPercentage}%</span>
-            </div>
-            <ProgressBar value={completionPercentage} variant={completionPercentage >= 80 ? 'success' : 'warning'} />
-          </div>
+          <ProgressBar
+            value={completionPercentage}
+            variant={completionPercentage >= 80 ? 'success' : 'primary'}
+          />
 
           {missingSections.length === 0 ? (
             <div
               style={{
-                padding: '1rem',
-                background: '#F0FDF4',
-                border: '1px solid rgba(22, 163, 74, 0.3)',
+                padding: '12px',
+                background: 'var(--color-bg-success)',
+                border: '1px solid rgba(21, 128, 61, 0.18)',
                 borderRadius: 'var(--radius-md)',
                 display: 'flex',
-                alignItems: 'center',
-                gap: '0.75rem',
+                alignItems: 'flex-start',
+                gap: '10px'
               }}
             >
-              <CheckCircle2 size={24} color="#16A34A" />
+              <CheckCircle2 size={16} strokeWidth={1.5} color="var(--color-success)" style={{ flexShrink: 0, marginTop: '2px' }} />
               <div>
-                <div style={{ fontWeight: 700, fontSize: '0.875rem', color: '#16A34A' }}>Profile Complete!</div>
-                <div style={{ fontSize: '0.75rem', color: 'var(--text-secondary)' }}>
-                  All key sections including skills, education, projects, and work experience are in place.
+                <div style={{ fontWeight: 500, fontSize: '13px', color: 'var(--color-success)' }}>Profile complete</div>
+                <div style={{ fontSize: '12px', color: 'var(--text-secondary)', marginTop: '2px' }}>
+                  Skills, education, projects, and experience are filled in
                 </div>
               </div>
             </div>
           ) : (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-              <p style={{ fontSize: '0.8125rem', color: 'var(--text-secondary)', margin: 0 }}>
-                Complete the following sections to maximize your ATS match score:
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+              <p style={{ fontSize: '13px', color: 'var(--text-secondary)', margin: 0 }}>
+                Add the remaining sections to improve ATS accuracy:
               </p>
-              {missingSections.slice(0, 3).map((sec, idx) => (
-                <div
-                  key={idx}
-                  style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.8125rem', color: 'var(--text-primary)' }}
-                >
-                  <AlertCircle size={14} color="#f59e0b" />
-                  <span>{sec}</span>
-                </div>
-              ))}
-              <Link to="/profile" style={{ marginTop: '0.5rem' }}>
-                <Button variant="primary" size="sm" style={{ width: '100%' }}>
-                  Update Profile Details
-                </Button>
-              </Link>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', marginTop: '4px' }}>
+                {missingSections.slice(0, 4).map((sec, idx) => (
+                  <div
+                    key={idx}
+                    style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '13px', color: 'var(--text-primary)' }}
+                  >
+                    <AlertCircle size={14} strokeWidth={1.5} color="var(--color-warning)" style={{ flexShrink: 0 }} />
+                    <span>{sec}</span>
+                  </div>
+                ))}
+              </div>
+              <Button to="/profile" variant="secondary" size="sm" style={{ width: '100%', marginTop: '8px' }}>
+                Update profile
+              </Button>
             </div>
           )}
         </Card>
       </div>
+
+      {/* Tools Section (quiet hairline row, monochrome icons) */}
+      <div>
+        <h2 style={{ fontSize: '16px', fontWeight: 500, color: 'var(--text-primary)', marginBottom: '12px' }}>
+          Workspace tools
+        </h2>
+        <div className="grid-4">
+          {quickActions.map((action) => {
+            const Icon = action.icon;
+            return (
+              <Link
+                to={action.link}
+                key={action.title}
+                className="card card-interactive"
+                style={{
+                  padding: '20px',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '8px',
+                  textDecoration: 'none'
+                }}
+              >
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', color: 'var(--text-secondary)' }}>
+                  <Icon size={18} strokeWidth={1.5} />
+                  <ArrowRight size={14} strokeWidth={1.5} color="var(--text-muted)" />
+                </div>
+                <div style={{ fontSize: '15px', fontWeight: 500, color: 'var(--text-primary)', marginTop: '4px' }}>
+                  {action.title}
+                </div>
+                <p style={{ fontSize: '13px', color: 'var(--text-secondary)', margin: 0, lineHeight: 1.45 }}>
+                  {action.desc}
+                </p>
+              </Link>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Empty States Directory for Secondary Sections */}
+      {(latestAtsScore === null || latestAtsScore === undefined || latestAtsScore === 0) || coverLettersCount === 0 || !userPortfolio?.slug ? (
+        <div className="grid-3">
+          {(latestAtsScore === null || latestAtsScore === undefined || latestAtsScore === 0) && (
+            <Card style={{ padding: '20px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
+              <span style={{ fontSize: '14px', fontWeight: 500, color: 'var(--text-primary)' }}>ATS Analyzer</span>
+              <p style={{ fontSize: '13px', color: 'var(--text-secondary)', margin: 0 }}>
+                No resume analysis available yet
+              </p>
+              <Link to="/ats-checker" style={{ fontSize: '13px', fontWeight: 500, color: 'var(--color-primary)', display: 'inline-flex', alignItems: 'center', gap: '4px', marginTop: '4px' }}>
+                <span>Analyze My Resume</span>
+                <ArrowRight size={14} strokeWidth={1.5} />
+              </Link>
+            </Card>
+          )}
+          {coverLettersCount === 0 && (
+            <Card style={{ padding: '20px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
+              <span style={{ fontSize: '14px', fontWeight: 500, color: 'var(--text-primary)' }}>Cover Letter Generator</span>
+              <p style={{ fontSize: '13px', color: 'var(--text-secondary)', margin: 0 }}>
+                You haven't generated any cover letters yet
+              </p>
+              <Link to="/cover-letter" style={{ fontSize: '13px', fontWeight: 500, color: 'var(--color-primary)', display: 'inline-flex', alignItems: 'center', gap: '4px', marginTop: '4px' }}>
+                <span>Generate Cover Letter</span>
+                <ArrowRight size={14} strokeWidth={1.5} />
+              </Link>
+            </Card>
+          )}
+          {!userPortfolio?.slug && (
+            <Card style={{ padding: '20px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
+              <span style={{ fontSize: '14px', fontWeight: 500, color: 'var(--text-primary)' }}>Portfolio Builder</span>
+              <p style={{ fontSize: '13px', color: 'var(--text-secondary)', margin: 0 }}>
+                Your professional portfolio is waiting to be created
+              </p>
+              <Link to="/portfolio" style={{ fontSize: '13px', fontWeight: 500, color: 'var(--color-primary)', display: 'inline-flex', alignItems: 'center', gap: '4px', marginTop: '4px' }}>
+                <span>Build My Portfolio</span>
+                <ArrowRight size={14} strokeWidth={1.5} />
+              </Link>
+            </Card>
+          )}
+        </div>
+      ) : null}
+
+      <style>{`
+        @media (max-width: 960px) {
+          .dashboard-split-grid {
+            grid-template-columns: 1fr !important;
+          }
+        }
+      `}</style>
     </div>
   );
 };

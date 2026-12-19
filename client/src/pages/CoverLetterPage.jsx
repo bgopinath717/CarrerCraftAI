@@ -1,16 +1,13 @@
 import React, { useState } from 'react';
 import {
-  MailCheck,
-  Sparkles,
   Copy,
   Download,
   Save,
-  RotateCcw,
   Check,
-  Printer,
   FileText,
-  SlidersHorizontal
+  PenLine
 } from 'lucide-react';
+import { useAuth } from '../context/AuthContext';
 import { useProfile } from '../context/ProfileContext';
 import { storageService } from '../services/storageService';
 import { aiService } from '../services/aiService';
@@ -21,10 +18,11 @@ import { Card } from '../components/common/Card';
 import { useToast } from '../components/common/Toast';
 
 export const CoverLetterPage = () => {
+  const { user } = useAuth();
   const { profile } = useProfile();
-  const [jobTitle, setJobTitle] = useState('MERN Stack Developer');
-  const [companyName, setCompanyName] = useState('Apex Cloud Technologies');
-  const [jobDescription, setJobDescription] = useState('Looking for a Full Stack MERN Developer proficient in React.js, Node.js, Express.js, MongoDB and building RESTful APIs.');
+  const [jobTitle, setJobTitle] = useState('');
+  const [companyName, setCompanyName] = useState('');
+  const [jobDescription, setJobDescription] = useState('');
   const [tone, setTone] = useState('Professional');
   const [generating, setGenerating] = useState(false);
   const [isAiGenerated, setIsAiGenerated] = useState(false);
@@ -38,8 +36,8 @@ export const CoverLetterPage = () => {
   const tones = ['Professional', 'Confident', 'Friendly', 'Formal'];
 
   const handleGenerate = async () => {
-    if (!jobTitle || !companyName) {
-      addToast('Please specify Job Title and Company Name', 'warning');
+    if (!jobTitle.trim() || !companyName.trim()) {
+      addToast('Please enter a job title and company name', 'warning');
       return;
     }
 
@@ -66,7 +64,7 @@ export const CoverLetterPage = () => {
       setActiveLetter(letterObj);
       setEditableContent(contentText);
       setIsAiGenerated(true);
-      addToast('AI Cover Letter generated successfully!', 'success');
+      addToast('Cover letter drafted', 'success');
     } catch (err) {
       console.error('Cover letter generation error:', err);
       addToast('Cover letter generation failed. Please try again.', 'danger');
@@ -83,7 +81,7 @@ export const CoverLetterPage = () => {
 
     const toSave = {
       id: activeLetter?.id || `cl-${Date.now()}`,
-      title: `${jobTitle} Cover Letter (${companyName})`,
+      title: `${jobTitle || 'Untitled'} Cover Letter${companyName ? ` (${companyName})` : ''}`,
       jobTitle,
       companyName,
       jobDescription,
@@ -94,15 +92,17 @@ export const CoverLetterPage = () => {
     storageService.saveCoverLetter(toSave);
     try {
       await apiService.saveCoverLetter(toSave);
-    } catch {}
+    } catch {
+      // keep local copy
+    }
     setActiveLetter(toSave);
-    addToast('Cover letter saved to My Documents!', 'success');
+    addToast('Saved to My Documents', 'success');
   };
 
   const handleCopy = () => {
     navigator.clipboard.writeText(editableContent);
     setCopied(true);
-    addToast('Cover letter copied to clipboard!', 'success');
+    addToast('Copied to clipboard', 'success');
     setTimeout(() => setCopied(false), 2000);
   };
 
@@ -111,10 +111,10 @@ export const CoverLetterPage = () => {
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = `Cover_Letter_${companyName.replace(/\s+/g, '_')}.txt`;
+    link.download = `Cover_Letter_${(companyName || 'Draft').replace(/\s+/g, '_')}.txt`;
     link.click();
     URL.revokeObjectURL(url);
-    addToast('Cover letter downloaded as text file', 'success');
+    addToast('Downloaded as text file', 'success');
   };
 
   const handleDownloadPdf = () => {
@@ -128,79 +128,77 @@ export const CoverLetterPage = () => {
         jobTitle,
         companyName,
         content: editableContent,
-        email: profile?.personalInfo?.email || '',
+        email: profile?.personalInfo?.email || user?.email || '',
         phone: profile?.personalInfo?.phone || '',
         location: profile?.personalInfo?.location || ''
       });
-      addToast('Cover letter downloaded as PDF in Times New Roman!', 'success');
+      addToast('Downloaded as PDF', 'success');
     } catch (err) {
       console.error(err);
-      addToast('Failed to generate PDF. You can still download as .txt', 'danger');
+      addToast('Failed to generate PDF. Try downloading as .txt.', 'danger');
     }
   };
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
-      
-      {/* Header */}
-      <div>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.5rem' }}>
-          <span className="badge badge-primary">AI Writer Suite</span>
-        </div>
-        <h1 style={{ fontSize: '1.875rem', fontWeight: 800, marginBottom: '0.5rem' }}>
-          AI Cover Letter Generator
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
+      <div style={{ borderBottom: '1px solid var(--border-color)', paddingBottom: '20px' }}>
+        <h1 style={{ fontSize: '28px', fontWeight: 500, marginBottom: '6px', color: 'var(--text-primary)' }}>
+          Cover Letter Generator
         </h1>
-        <p style={{ fontSize: '0.9375rem', color: 'var(--text-secondary)' }}>
-          Create authentic, tailored cover letters matching your actual technical projects and target job specifications.
+        <p style={{ fontSize: '14px', color: 'var(--text-secondary)', margin: 0 }}>
+          Draft a role-specific cover letter from your profile and target job description
         </p>
       </div>
 
-      <div className="grid-2" style={{ gap: '1.5rem', alignItems: 'flex-start' }}>
-        
+      <div className="grid-2" style={{ gap: '24px', alignItems: 'flex-start' }}>
         {/* Left: Input Form */}
-        <Card elevated style={{ padding: '1.75rem', display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
-          <h3 style={{ fontSize: '1.125rem', fontWeight: 700 }}>Job & Tone Configuration</h3>
+        <Card style={{ padding: '24px', display: 'flex', flexDirection: 'column', gap: '16px' }}>
+          <h2 style={{ fontSize: '16px', fontWeight: 500, color: 'var(--text-primary)', margin: 0 }}>
+            Role details
+          </h2>
 
           <div>
-            <label className="input-label">Target Job Title</label>
+            <label className="input-label">Target job title</label>
             <input
               type="text"
               className="input-field"
               value={jobTitle}
               onChange={(e) => setJobTitle(e.target.value)}
-              placeholder="e.g. MERN Stack Developer"
+              placeholder="Software Developer"
             />
           </div>
 
           <div>
-            <label className="input-label">Company / Organization Name</label>
+            <label className="input-label">Company name</label>
             <input
               type="text"
               className="input-field"
               value={companyName}
               onChange={(e) => setCompanyName(e.target.value)}
-              placeholder="e.g. Apex Cloud Solutions"
+              placeholder="Company name"
             />
           </div>
 
           <div>
-            <label className="input-label">Select Voice Tone</label>
-            <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
-              {tones.map(t => (
+            <label className="input-label">Tone</label>
+            <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+              {tones.map((t) => (
                 <button
                   key={t}
                   type="button"
                   onClick={() => setTone(t)}
                   style={{
-                    padding: '0.45rem 0.85rem',
+                    height: '32px',
+                    padding: '0 12px',
                     borderRadius: 'var(--radius-sm)',
-                    fontSize: '0.8125rem',
-                    fontWeight: 600,
+                    fontSize: '13px',
+                    fontWeight: 500,
                     border: '1px solid',
-                    borderColor: tone === t ? 'var(--primary-600)' : 'var(--border-color)',
-                    background: tone === t ? 'var(--primary-600)' : 'var(--bg-surface-subtle)',
-                    color: tone === t ? '#fff' : 'var(--text-secondary)',
-                    cursor: 'pointer'
+                    borderColor: tone === t ? 'var(--color-primary)' : 'var(--border-strong)',
+                    backgroundColor: tone === t ? 'var(--color-primary-soft)' : 'var(--bg-surface)',
+                    color: tone === t ? 'var(--color-primary)' : 'var(--text-secondary)',
+                    cursor: 'pointer',
+                    transition: 'background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast)'
                   }}
                 >
                   {t}
@@ -210,24 +208,34 @@ export const CoverLetterPage = () => {
           </div>
 
           <div>
-            <label className="input-label">Job Description / Keywords (Optional)</label>
+            <label className="input-label">Job description (optional)</label>
             <textarea
-              rows={4}
+              rows={5}
               className="textarea-field"
               value={jobDescription}
               onChange={(e) => setJobDescription(e.target.value)}
-              placeholder="Paste job responsibilities to emphasize specific requirements..."
+              placeholder="Paste responsibilities or key requirements"
             />
           </div>
 
-          <div style={{ padding: '0.75rem 1rem', background: 'var(--bg-surface-subtle)', borderRadius: 'var(--radius-md)', fontSize: '0.8125rem', color: 'var(--text-muted)' }}>
-            Candidate Profile Active: <strong>{profile?.personalInfo?.fullName || user?.name || 'Applicant'}</strong> ({profile?.skills?.technical?.slice(0, 4).join(', ') || 'General Technical'})
+          <div
+            style={{
+              padding: '12px',
+              background: 'var(--bg-main)',
+              border: '1px solid var(--border-color)',
+              borderRadius: 'var(--radius-md)',
+              fontSize: '13px',
+              color: 'var(--text-secondary)'
+            }}
+          >
+            Profile: <span style={{ color: 'var(--text-primary)', fontWeight: 500 }}>{profile?.personalInfo?.fullName || user?.name || 'Applicant'}</span>
+            {profile?.skills?.technical?.length > 0 ? ` — ${profile.skills.technical.slice(0, 4).join(', ')}` : ''}
           </div>
 
           <Button
             variant="primary"
             size="lg"
-            icon={Sparkles}
+            icon={PenLine}
             loading={generating}
             onClick={handleGenerate}
           >
@@ -235,29 +243,29 @@ export const CoverLetterPage = () => {
           </Button>
         </Card>
 
-        {/* Right: Editable Output Editor */}
-        <Card style={{ padding: '1.75rem', display: 'flex', flexDirection: 'column', gap: '1rem', minHeight: '520px' }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
-              <h3 style={{ fontSize: '1.125rem', fontWeight: 700 }}>Generated Letter Editor</h3>
+        {/* Right: Editable Output */}
+        <Card style={{ padding: '24px', display: 'flex', flexDirection: 'column', gap: '16px', minHeight: '520px' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+              <h2 style={{ fontSize: '16px', fontWeight: 500, color: 'var(--text-primary)', margin: 0 }}>
+                Letter editor
+              </h2>
               {isAiGenerated && (
-                <span className="badge badge-primary" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', fontSize: '0.75rem', background: 'linear-gradient(135deg, #4f46e5, #06b6d4)', color: '#fff' }}>
-                  <Sparkles size={13} /> Generated with Gemini AI
-                </span>
+                <span className="badge badge-neutral">Draft generated</span>
               )}
             </div>
-            <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
-              <Button variant="outline" size="sm" icon={copied ? Check : Copy} onClick={handleCopy}>
+            <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+              <Button variant="secondary" size="sm" icon={copied ? Check : Copy} onClick={handleCopy}>
                 {copied ? 'Copied' : 'Copy'}
               </Button>
               <Button variant="secondary" size="sm" icon={Download} onClick={handleDownloadTxt}>
                 .txt
               </Button>
               <Button variant="secondary" size="sm" icon={FileText} onClick={handleDownloadPdf}>
-                Download PDF
+                PDF
               </Button>
               <Button variant="primary" size="sm" icon={Save} onClick={handleSave}>
-                Save Letter
+                Save
               </Button>
             </div>
           </div>
@@ -266,20 +274,19 @@ export const CoverLetterPage = () => {
             rows={18}
             className="textarea-field"
             style={{
+              flex: 1,
               fontFamily: 'var(--font-main)',
               lineHeight: 1.6,
-              fontSize: '0.9375rem',
-              padding: '1.25rem',
+              fontSize: '14px',
+              padding: '16px',
               resize: 'vertical'
             }}
             value={editableContent}
             onChange={(e) => setEditableContent(e.target.value)}
-            placeholder="Your generated cover letter will appear here..."
+            placeholder="Your drafted cover letter will appear here"
           />
         </Card>
-
       </div>
-
     </div>
   );
 };

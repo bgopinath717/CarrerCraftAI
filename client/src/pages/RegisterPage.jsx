@@ -18,7 +18,6 @@ export const RegisterPage = () => {
   const navigate = useNavigate();
   const { addToast } = useToast();
 
-  // Redirect to dashboard if already authenticated
   useEffect(() => {
     if (isAuthenticated) {
       navigate('/dashboard', { replace: true });
@@ -28,7 +27,6 @@ export const RegisterPage = () => {
   const handleRegister = async (e) => {
     e.preventDefault();
 
-    // Validation checks
     if (!fullName.trim()) {
       addToast('Please enter your full name', 'warning');
       return;
@@ -44,7 +42,7 @@ export const RegisterPage = () => {
     }
     const emailRegex = /^\w+([.-]?\w+)*@\w+([.-]?\w+)*(\.\w{2,3})+$/;
     if (!emailRegex.test(email.trim())) {
-      addToast('Please enter a valid email address (e.g. name@example.com)', 'warning');
+      addToast('Please enter a valid email address', 'warning');
       return;
     }
 
@@ -58,7 +56,7 @@ export const RegisterPage = () => {
     }
 
     if (password !== confirmPassword) {
-      addToast('Passwords do not match. Please verify your password.', 'danger');
+      addToast('Passwords do not match', 'danger');
       return;
     }
 
@@ -72,7 +70,7 @@ export const RegisterPage = () => {
     setLoading(false);
 
     if (res.success) {
-      addToast(`Account created successfully! Welcome to CareerCraft AI, ${fullName.trim()}.`, 'success');
+      addToast(`Account created for ${fullName.trim()}`, 'success');
       navigate('/dashboard');
     } else {
       addToast(res.message || 'Registration failed. Email may already be registered.', 'danger');
@@ -82,53 +80,52 @@ export const RegisterPage = () => {
   return (
     <div
       style={{
-        minHeight: '85vh',
+        minHeight: 'calc(100vh - 64px)',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        padding: '2.5rem 1rem',
+        padding: '48px 16px',
+        backgroundColor: 'var(--bg-main)'
       }}
     >
-      <div style={{ width: '100%', maxWidth: '480px' }}>
-        {/* Header */}
-        <div style={{ textAlign: 'center', marginBottom: '2rem' }}>
+      <div style={{ width: '100%', maxWidth: '440px' }}>
+        <div style={{ textAlign: 'center', marginBottom: '24px' }}>
           <img
             src="/logo.png"
-            alt="CareerCraft AI Logo"
+            alt="CareerCraft AI"
             style={{
-              width: '3.5rem',
-              height: '3.5rem',
+              width: '44px',
+              height: '44px',
               objectFit: 'contain',
-              marginBottom: '1rem',
+              marginBottom: '16px'
             }}
           />
           <h1
             style={{
-              fontSize: '1.75rem',
-              fontWeight: 800,
-              marginBottom: '0.5rem',
-              color: 'var(--color-dark-blue)',
+              fontSize: '28px',
+              fontWeight: 500,
+              marginBottom: '8px',
+              color: 'var(--color-dark-blue)'
             }}
           >
             Create Your Account
           </h1>
-          <p style={{ fontSize: '0.875rem', color: 'var(--text-secondary)' }}>
-            Start building your ATS-friendly career documents in seconds
+          <p style={{ fontSize: '14px', color: 'var(--text-secondary)', margin: 0 }}>
+            Start building ATS-readable resumes in your own workspace
           </p>
         </div>
 
-        {/* Form Card */}
-        <Card elevated style={{ padding: '2rem' }}>
-          <form onSubmit={handleRegister} style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
+        <Card elevated style={{ padding: '28px', borderRadius: 'var(--radius-xl)' }}>
+          <form onSubmit={handleRegister} style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
             <div>
               <label className="input-label">Full Name</label>
               <div style={{ position: 'relative', display: 'flex', alignItems: 'center' }}>
-                <User size={16} color="var(--text-muted)" style={{ position: 'absolute', left: '0.875rem' }} />
+                <User size={16} strokeWidth={1.5} color="var(--text-muted)" style={{ position: 'absolute', left: '12px', pointerEvents: 'none' }} />
                 <input
                   type="text"
                   className="input-field"
-                  style={{ paddingLeft: '2.5rem' }}
-                  placeholder="e.g. John Doe"
+                  style={{ paddingLeft: '36px' }}
+                  placeholder="Full name"
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
                   autoComplete="name"
@@ -140,12 +137,12 @@ export const RegisterPage = () => {
             <div>
               <label className="input-label">Email Address</label>
               <div style={{ position: 'relative', display: 'flex', alignItems: 'center' }}>
-                <Mail size={16} color="var(--text-muted)" style={{ position: 'absolute', left: '0.875rem' }} />
+                <Mail size={16} strokeWidth={1.5} color="var(--text-muted)" style={{ position: 'absolute', left: '12px', pointerEvents: 'none' }} />
                 <input
                   type="email"
                   className="input-field"
-                  style={{ paddingLeft: '2.5rem' }}
-                  placeholder="e.g. john@example.com"
+                  style={{ paddingLeft: '36px' }}
+                  placeholder="name@example.com"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   autoComplete="email"
@@ -157,11 +154,11 @@ export const RegisterPage = () => {
             <div>
               <label className="input-label">Password</label>
               <div style={{ position: 'relative', display: 'flex', alignItems: 'center' }}>
-                <Lock size={16} color="var(--text-muted)" style={{ position: 'absolute', left: '0.875rem' }} />
+                <Lock size={16} strokeWidth={1.5} color="var(--text-muted)" style={{ position: 'absolute', left: '12px', pointerEvents: 'none' }} />
                 <input
                   type="password"
                   className="input-field"
-                  style={{ paddingLeft: '2.5rem' }}
+                  style={{ paddingLeft: '36px' }}
                   placeholder="Minimum 6 characters"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
@@ -174,11 +171,11 @@ export const RegisterPage = () => {
             <div>
               <label className="input-label">Confirm Password</label>
               <div style={{ position: 'relative', display: 'flex', alignItems: 'center' }}>
-                <Lock size={16} color="var(--text-muted)" style={{ position: 'absolute', left: '0.875rem' }} />
+                <Lock size={16} strokeWidth={1.5} color="var(--text-muted)" style={{ position: 'absolute', left: '12px', pointerEvents: 'none' }} />
                 <input
                   type="password"
                   className="input-field"
-                  style={{ paddingLeft: '2.5rem' }}
+                  style={{ paddingLeft: '36px' }}
                   placeholder="Re-enter password"
                   value={confirmPassword}
                   onChange={(e) => setConfirmPassword(e.target.value)}
@@ -188,13 +185,13 @@ export const RegisterPage = () => {
               </div>
             </div>
 
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.8125rem' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '13px' }}>
               <input
                 type="checkbox"
                 id="terms"
                 checked={agreeTerms}
                 onChange={(e) => setAgreeTerms(e.target.checked)}
-                style={{ cursor: 'pointer' }}
+                style={{ cursor: 'pointer', accentColor: 'var(--color-primary)' }}
               />
               <label htmlFor="terms" style={{ cursor: 'pointer', color: 'var(--text-secondary)' }}>
                 I agree to the Terms of Service & Privacy Policy
@@ -207,7 +204,7 @@ export const RegisterPage = () => {
               size="lg"
               loading={loading}
               icon={ArrowRight}
-              style={{ width: '100%', marginTop: '0.5rem' }}
+              style={{ width: '100%', marginTop: '8px' }}
             >
               Create Account
             </Button>
@@ -216,14 +213,16 @@ export const RegisterPage = () => {
           <div
             style={{
               textAlign: 'center',
-              marginTop: '1.5rem',
-              fontSize: '0.875rem',
-              color: 'var(--text-secondary)',
+              marginTop: '20px',
+              paddingTop: '16px',
+              borderTop: '1px solid var(--border-subtle)',
+              fontSize: '14px',
+              color: 'var(--text-secondary)'
             }}
           >
             Already have an account?{' '}
-            <Link to="/login" style={{ color: 'var(--primary-600)', fontWeight: 700 }}>
-              Sign In
+            <Link to="/login" style={{ color: 'var(--color-primary)', fontWeight: 500 }}>
+              Login
             </Link>
           </div>
         </Card>

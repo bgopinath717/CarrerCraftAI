@@ -13,7 +13,7 @@ import {
   HelpCircle,
   Briefcase,
   Layers,
-  Sparkles,
+  Search,
   Info,
   Check,
   XCircle,
@@ -124,7 +124,7 @@ export const ATSCheckerPage = () => {
 
       if (res && res.success) {
         setAnalysisResult(res);
-        addToast(`ATS Analysis complete! Overall Score: ${res.score}/100`, 'success');
+        addToast(`ATS analysis complete: ${res.score}/100`, 'success');
         return;
       } else {
         throw new Error(res?.message || 'ATS analysis could not process the document.');
@@ -147,7 +147,7 @@ export const ATSCheckerPage = () => {
           const localResult = atsEngine.analyzeResume(extractedText, selectedRole, jobDescription);
           if (localResult && localResult.success) {
             setAnalysisResult(localResult);
-            addToast(`ATS Analysis complete! Overall Score: ${localResult.score}/100`, 'success');
+            addToast(`ATS analysis complete: ${localResult.score}/100`, 'success');
             return;
           }
         }
@@ -212,7 +212,7 @@ export const ATSCheckerPage = () => {
             Transparent 100-Point Algorithmic Audit
           </span>
         </div>
-        <h1 style={{ fontSize: '1.875rem', fontWeight: 800, color: 'var(--text-primary)', marginBottom: '0.5rem' }}>
+        <h1 style={{ fontSize: '1.875rem', fontWeight: 500, color: 'var(--text-primary)', marginBottom: '0.5rem' }}>
           Check Your Resume Before You Apply
         </h1>
         <p style={{ fontSize: '0.9375rem', color: 'var(--text-secondary)', maxWidth: '850px' }}>
@@ -227,7 +227,7 @@ export const ATSCheckerPage = () => {
           {/* Section 1: Upload Your Resume */}
           <div>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.25rem' }}>
-              <h2 style={{ fontSize: '1.1875rem', fontWeight: 700, color: 'var(--text-primary)' }}>
+              <h2 style={{ fontSize: '1.1875rem', fontWeight: 500, color: 'var(--text-primary)' }}>
                 Upload Your Resume
               </h2>
               <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)' }}>
@@ -262,7 +262,7 @@ export const ATSCheckerPage = () => {
                   padding: '2.5rem 1.5rem',
                   textAlign: 'center',
                   cursor: 'pointer',
-                  transition: 'all 0.2s ease',
+                  transition: 'border-color var(--transition-fast), background-color var(--transition-fast)',
                   display: 'flex',
                   flexDirection: 'column',
                   alignItems: 'center',
@@ -329,16 +329,15 @@ export const ATSCheckerPage = () => {
                     <FileCheck size={26} />
                   </div>
                   <div>
-                    <div style={{ fontSize: '0.9375rem', fontWeight: 700, color: 'var(--text-primary)', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                    <div style={{ fontSize: '0.9375rem', fontWeight: 500, color: 'var(--text-primary)', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                       {file.name}
                       <span style={{
                         fontSize: '0.6875rem',
-                        fontWeight: 700,
+                        fontWeight: 500,
                         padding: '0.15rem 0.5rem',
-                        borderRadius: 'var(--radius-full)',
-                        backgroundColor: 'var(--primary-600)',
-                        color: '#fff',
-                        textTransform: 'uppercase'
+                        borderRadius: 'var(--radius-sm)',
+                        backgroundColor: 'var(--color-primary)',
+                        color: '#fff'
                       }}>
                         {file.name.endsWith('.pdf') ? 'PDF' : 'DOCX'}
                       </span>
@@ -391,7 +390,7 @@ export const ATSCheckerPage = () => {
           <div>
             <label
               htmlFor="target-job-role-select"
-              style={{ display: 'block', fontSize: '0.9375rem', fontWeight: 700, color: 'var(--text-primary)', marginBottom: '0.4rem' }}
+              style={{ display: 'block', fontSize: '0.9375rem', fontWeight: 500, color: 'var(--text-primary)', marginBottom: '0.4rem' }}
             >
               Select Target Job Role
             </label>
@@ -436,7 +435,7 @@ export const ATSCheckerPage = () => {
                 gap: '0.5rem',
                 alignItems: 'center'
               }}>
-                <span style={{ fontWeight: 700, color: 'var(--text-primary)' }}>
+                <span style={{ fontWeight: 500, color: 'var(--text-primary)' }}>
                   {activeRoleProfile.id === 'general' ? 'Universal Evaluation Focus:' : 'Core Tech Requirements:'}
                 </span>
                 {activeRoleProfile.requiredSkills.slice(0, 6).map((skill, idx) => (
@@ -490,7 +489,7 @@ export const ATSCheckerPage = () => {
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.4rem' }}>
               <label
                 htmlFor="job-description-textarea"
-                style={{ fontSize: '0.9375rem', fontWeight: 700, color: 'var(--text-primary)' }}
+                style={{ fontSize: '0.9375rem', fontWeight: 500, color: 'var(--text-primary)' }}
               >
                 Paste Job Description (Optional)
               </label>
@@ -540,7 +539,7 @@ export const ATSCheckerPage = () => {
             }}>
               <AlertTriangle size={20} style={{ flexShrink: 0, marginTop: '2px' }} />
               <div>
-                <div style={{ fontWeight: 700, marginBottom: '0.2rem' }}>Analysis Error</div>
+                <div style={{ fontWeight: 500, marginBottom: '0.2rem' }}>Analysis Error</div>
                 <div>{analysisError}</div>
               </div>
             </div>
@@ -557,7 +556,7 @@ export const ATSCheckerPage = () => {
               disabled={!file || analyzing}
               loading={analyzing}
               onClick={handleAnalyze}
-              icon={<Sparkles size={18} />}
+              icon={<Search size={16} strokeWidth={1.5} />}
               id="analyze-ats-button"
             >
               {analyzing ? 'Analyzing ATS Score...' : 'Analyze ATS Score'}
@@ -581,7 +580,7 @@ export const ATSCheckerPage = () => {
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.35rem' }}>
                     <span style={{
                       fontSize: '0.75rem',
-                      fontWeight: 700,
+                      fontWeight: 500,
                       padding: '0.2rem 0.6rem',
                       borderRadius: 'var(--radius-full)',
                       backgroundColor: analysisResult.score >= 80 ? '#F0FDF4' : analysisResult.score >= 60 ? '#FFFBEB' : '#FEF2F2',
@@ -594,7 +593,7 @@ export const ATSCheckerPage = () => {
                       Audited: {analysisResult.analysisDate}
                     </span>
                   </div>
-                  <h2 style={{ fontSize: '1.5rem', fontWeight: 800, color: 'var(--text-primary)', marginBottom: '0.3rem' }}>
+                  <h2 style={{ fontSize: '1.5rem', fontWeight: 500, color: 'var(--text-primary)', marginBottom: '0.3rem' }}>
                     Overall ATS Optimization Score: {analysisResult.score}/100
                   </h2>
                   <div style={{ fontSize: '0.9375rem', color: 'var(--text-secondary)', marginBottom: '0.5rem' }}>
@@ -657,7 +656,7 @@ export const ATSCheckerPage = () => {
           <Card elevated style={{ padding: '2rem' }}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.5rem' }}>
               <div>
-                <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--text-primary)' }}>
+                <h3 style={{ fontSize: '1.25rem', fontWeight: 500, color: 'var(--text-primary)' }}>
                   Category Breakdown
                 </h3>
                 <p style={{ fontSize: '0.8125rem', color: 'var(--text-muted)' }}>
@@ -689,10 +688,10 @@ export const ATSCheckerPage = () => {
                   >
                     <div>
                       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.5rem' }}>
-                        <span style={{ fontSize: '0.9375rem', fontWeight: 700, color: 'var(--text-primary)' }}>
+                        <span style={{ fontSize: '0.9375rem', fontWeight: 500, color: 'var(--text-primary)' }}>
                           {cat.name}
                         </span>
-                        <span style={{ fontSize: '0.875rem', fontWeight: 800, color: color }}>
+                        <span style={{ fontSize: '0.875rem', fontWeight: 500, color: color }}>
                           {cat.earned} / {cat.max} pts
                         </span>
                       </div>
@@ -729,7 +728,7 @@ export const ATSCheckerPage = () => {
                         borderRadius: 'var(--radius-sm)',
                         border: '1px solid rgba(220, 38, 38, 0.15)'
                       }}>
-                        <div style={{ fontSize: '0.6875rem', fontWeight: 700, color: '#DC2626', textTransform: 'uppercase', marginBottom: '0.25rem' }}>
+                        <div style={{ fontSize: '12px', fontWeight: 500, color: 'var(--color-danger)', marginBottom: '4px' }}>
                           Deduction Factors:
                         </div>
                         {cat.issues.map((iss, i) => (
@@ -749,7 +748,7 @@ export const ATSCheckerPage = () => {
           <Card elevated style={{ padding: '2rem' }}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.25rem' }}>
               <div>
-                <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--text-primary)' }}>
+                <h3 style={{ fontSize: '1.25rem', fontWeight: 500, color: 'var(--text-primary)' }}>
                   {analysisResult.targetRole?.includes('Without') || analysisResult.targetRole?.includes('General') ? 'Identified Skills & Core Competencies' : 'Matched Skills & Role Keywords'}
                 </h3>
                 <p style={{ fontSize: '0.8125rem', color: 'var(--text-muted)' }}>
@@ -765,7 +764,7 @@ export const ATSCheckerPage = () => {
                   borderRadius: 'var(--radius-full)',
                   border: '1px solid var(--primary-200)',
                   fontSize: '0.875rem',
-                  fontWeight: 700,
+                  fontWeight: 500,
                   color: 'var(--primary-700)'
                 }}>
                   {analysisResult.targetRole?.includes('Without') || analysisResult.targetRole?.includes('General') ? 'Skill Coverage Rate' : 'Keyword Match Rate'}: {analysisResult.matchPercentage}%
@@ -776,7 +775,7 @@ export const ATSCheckerPage = () => {
             <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
               {/* Detected Exact Keywords */}
               <div>
-                <div style={{ fontSize: '0.875rem', fontWeight: 700, color: '#16A34A', display: 'flex', alignItems: 'center', gap: '0.35rem', marginBottom: '0.6rem' }}>
+                <div style={{ fontSize: '0.875rem', fontWeight: 500, color: '#16A34A', display: 'flex', alignItems: 'center', gap: '0.35rem', marginBottom: '0.6rem' }}>
                   <CheckCircle2 size={16} /> Detected In Resume ({analysisResult.matchedKeywords?.length || 0})
                 </div>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
@@ -793,7 +792,7 @@ export const ATSCheckerPage = () => {
                         borderRadius: 'var(--radius-full)'
                       }}
                     >
-                      ✓ {kw}
+                      {kw}
                     </span>
                   ))}
                   {(!analysisResult.matchedKeywords || analysisResult.matchedKeywords.length === 0) && (
@@ -807,8 +806,8 @@ export const ATSCheckerPage = () => {
               {/* Semantic / Related Matches */}
               {analysisResult.semanticMatches && analysisResult.semanticMatches.length > 0 && (
                 <div>
-                  <div style={{ fontSize: '0.875rem', fontWeight: 700, color: 'var(--primary-600)', display: 'flex', alignItems: 'center', gap: '0.35rem', marginBottom: '0.6rem' }}>
-                    <Sparkles size={16} /> Semantic & Contextual Matches ({analysisResult.semanticMatches.length})
+                  <div style={{ fontSize: '0.875rem', fontWeight: 500, color: 'var(--primary-600)', display: 'flex', alignItems: 'center', gap: '0.35rem', marginBottom: '0.6rem' }}>
+                    <Check size={16} strokeWidth={1.5} /> Semantic & Contextual Matches ({analysisResult.semanticMatches.length})
                   </div>
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
                     {analysisResult.semanticMatches.map((kw, i) => (
@@ -834,7 +833,7 @@ export const ATSCheckerPage = () => {
               {/* Missing Recommended Keywords */}
               {analysisResult.missingKeywords && analysisResult.missingKeywords.length > 0 && (
                 <div>
-                  <div style={{ fontSize: '0.875rem', fontWeight: 700, color: '#D97706', display: 'flex', alignItems: 'center', gap: '0.35rem', marginBottom: '0.6rem' }}>
+                  <div style={{ fontSize: '0.875rem', fontWeight: 500, color: '#D97706', display: 'flex', alignItems: 'center', gap: '0.35rem', marginBottom: '0.6rem' }}>
                     <AlertTriangle size={16} /> {analysisResult.targetRole?.includes('Without') || analysisResult.targetRole?.includes('General') ? 'Recommended High-Value Competencies to Highlight' : 'Important Recommended Keywords Not Found'} ({analysisResult.missingKeywords.length})
                   </div>
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
@@ -882,7 +881,7 @@ export const ATSCheckerPage = () => {
                 }}>
                   <CheckCircle2 size={18} />
                 </div>
-                <h3 style={{ fontSize: '1.125rem', fontWeight: 800, color: 'var(--text-primary)' }}>
+                <h3 style={{ fontSize: '1.125rem', fontWeight: 500, color: 'var(--text-primary)' }}>
                   Resume Strengths
                 </h3>
               </div>
@@ -925,7 +924,7 @@ export const ATSCheckerPage = () => {
                 }}>
                   <AlertTriangle size={18} />
                 </div>
-                <h3 style={{ fontSize: '1.125rem', fontWeight: 800, color: 'var(--text-primary)' }}>
+                <h3 style={{ fontSize: '1.125rem', fontWeight: 500, color: 'var(--text-primary)' }}>
                   Detected Issues & Deductions
                 </h3>
               </div>
@@ -965,7 +964,7 @@ export const ATSCheckerPage = () => {
             <Card elevated style={{ padding: '2rem' }}>
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.5rem' }}>
                 <div>
-                  <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--text-primary)' }}>
+                  <h3 style={{ fontSize: '1.25rem', fontWeight: 500, color: 'var(--text-primary)' }}>
                     Actionable Improvement Recommendations
                   </h3>
                   <p style={{ fontSize: '0.8125rem', color: 'var(--text-muted)' }}>
@@ -997,7 +996,7 @@ export const ATSCheckerPage = () => {
                     }}
                   >
                     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.5rem' }}>
-                      <div style={{ fontSize: '0.9375rem', fontWeight: 800, color: 'var(--text-primary)', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                      <div style={{ fontSize: '0.9375rem', fontWeight: 500, color: 'var(--text-primary)', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                         <span style={{
                           width: '24px',
                           height: '24px',
@@ -1008,7 +1007,7 @@ export const ATSCheckerPage = () => {
                           alignItems: 'center',
                           justifyContent: 'center',
                           fontSize: '0.75rem',
-                          fontWeight: 700
+                          fontWeight: 500
                         }}>
                           {idx + 1}
                         </span>

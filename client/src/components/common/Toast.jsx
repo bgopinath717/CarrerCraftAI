@@ -8,37 +8,46 @@ export const ToastProvider = ({ children }) => {
 
   const addToast = useCallback((message, type = 'success', duration = 3500) => {
     const id = Date.now() + Math.random().toString(36).substring(2, 5);
-    setToasts(prev => [...prev, { id, message, type }]);
+    setToasts((prev) => [...prev, { id, message, type }]);
 
     setTimeout(() => {
-      setToasts(prev => prev.filter(t => t.id !== id));
+      setToasts((prev) => prev.filter((t) => t.id !== id));
     }, duration);
   }, []);
 
   const removeToast = (id) => {
-    setToasts(prev => prev.filter(t => t.id !== id));
+    setToasts((prev) => prev.filter((t) => t.id !== id));
   };
 
   const icons = {
-    success: <CheckCircle2 size={18} color="#16A34A" />,
-    warning: <AlertTriangle size={18} color="#f59e0b" />,
-    danger: <AlertCircle size={18} color="#ef4444" />,
-    info: <Info size={18} color="#079FE8" />
+    success: <CheckCircle2 size={16} strokeWidth={1.5} color="var(--color-success)" />,
+    warning: <AlertTriangle size={16} strokeWidth={1.5} color="var(--color-warning)" />,
+    danger: <AlertCircle size={16} strokeWidth={1.5} color="var(--color-danger)" />,
+    info: <Info size={16} strokeWidth={1.5} color="var(--color-primary)" />
   };
 
   return (
     <ToastContext.Provider value={{ addToast }}>
       {children}
-      <div className="toast-container">
-        {toasts.map(toast => (
+      <div className="toast-container" aria-live="polite">
+        {toasts.map((toast) => (
           <div key={toast.id} className="toast">
             {icons[toast.type] || icons.info}
-            <span style={{ flex: 1, fontWeight: 500 }}>{toast.message}</span>
+            <span style={{ flex: 1, fontWeight: 400 }}>{toast.message}</span>
             <button
               onClick={() => removeToast(toast.id)}
-              style={{ background: 'transparent', border: 'none', cursor: 'pointer', color: 'var(--text-muted)' }}
+              aria-label="Dismiss notification"
+              style={{
+                background: 'transparent',
+                border: 'none',
+                cursor: 'pointer',
+                color: 'var(--text-muted)',
+                display: 'inline-flex',
+                alignItems: 'center',
+                padding: '2px'
+              }}
             >
-              <X size={14} />
+              <X size={14} strokeWidth={1.5} />
             </button>
           </div>
         ))}

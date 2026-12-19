@@ -2,7 +2,6 @@ import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
   Target,
-  Sparkles,
   CheckCircle2,
   AlertTriangle,
   XCircle,
@@ -181,7 +180,7 @@ Requirements:
           setIsAiPowered(false);
           setInputsChanged(false);
           setAnalyzing(false);
-          addToast(`Job Match Complete: ${result.matchScore}% Match Score for ${uploadedFile.name}!`, 'success');
+          addToast(`Job match complete: ${result.matchScore}% for ${uploadedFile.name}`, 'success');
           return;
         }
 
@@ -196,7 +195,7 @@ Requirements:
           setIsAiPowered(false);
           setInputsChanged(false);
           setAnalyzing(false);
-          addToast(`Job Match Complete: ${serverResult.matchScore}% Match Score for ${uploadedFile.name}!`, 'success');
+          addToast(`Job match complete: ${serverResult.matchScore}% for ${uploadedFile.name}`, 'success');
           return;
         }
       } else {
@@ -207,7 +206,7 @@ Requirements:
         setIsAiPowered(false);
         setInputsChanged(false);
         setAnalyzing(false);
-        addToast(`Job Match Complete: ${result.matchScore}% Match Score!`, 'success');
+        addToast(`Job match complete: ${result.matchScore}%`, 'success');
         return;
       }
     } catch (err) {
@@ -221,7 +220,7 @@ Requirements:
     setIsAiPowered(false);
     setInputsChanged(false);
     setAnalyzing(false);
-    addToast(`Job Match Complete: ${result.matchScore}% Match Score!`, 'success');
+    addToast(`Job match complete: ${result.matchScore}%`, 'success');
   };
 
   // 9. Available Actions
@@ -255,7 +254,7 @@ Requirements:
     };
     storageService.saveJobMatch(savePayload);
     setIsSaved(true);
-    addToast('Job Match Analysis saved to your Document Repository!', 'success');
+    addToast('Saved to My Documents', 'success');
   };
 
   const handleDownloadReport = () => {
@@ -327,7 +326,7 @@ Requirements:
             Hiring Criteria Fit & Qualification Checklist
           </span>
         </div>
-        <h1 style={{ fontSize: '1.875rem', fontWeight: 800, marginBottom: '0.5rem', color: 'var(--color-dark-blue)' }}>
+        <h1 style={{ fontSize: '1.875rem', fontWeight: 500, marginBottom: '0.5rem', color: 'var(--color-dark-blue)' }}>
           Match Your Resume With a Job
         </h1>
         <p style={{ fontSize: '0.9375rem', color: 'var(--text-secondary)' }}>
@@ -340,7 +339,7 @@ Requirements:
         {/* Resume Selection Mode Toggle */}
         <div>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.75rem', flexWrap: 'wrap', gap: '0.5rem' }}>
-            <span style={{ fontSize: '0.875rem', fontWeight: 700, color: 'var(--color-dark-blue)' }}>
+            <span style={{ fontSize: '0.875rem', fontWeight: 500, color: 'var(--color-dark-blue)' }}>
               Resume Source Selection
             </span>
             <div style={{ display: 'flex', gap: '0.375rem', background: 'var(--bg-surface-subtle)', padding: '0.25rem', borderRadius: 'var(--radius-md)', border: '1px solid var(--border-color)' }}>
@@ -359,7 +358,7 @@ Requirements:
                   cursor: 'pointer',
                   backgroundColor: resumeSourceMode === 'saved' ? 'var(--primary-600)' : 'transparent',
                   color: resumeSourceMode === 'saved' ? '#fff' : 'var(--text-secondary)',
-                  transition: 'all 0.2s ease'
+                  transition: 'border-color var(--transition-fast), background-color var(--transition-fast), color var(--transition-fast)'
                 }}
               >
                 <FolderOpen size={15} />
@@ -380,7 +379,7 @@ Requirements:
                   cursor: 'pointer',
                   backgroundColor: resumeSourceMode === 'upload' ? 'var(--primary-600)' : 'transparent',
                   color: resumeSourceMode === 'upload' ? '#fff' : 'var(--text-secondary)',
-                  transition: 'all 0.2s ease'
+                  transition: 'border-color var(--transition-fast), background-color var(--transition-fast), color var(--transition-fast)'
                 }}
               >
                 <Upload size={15} />
@@ -410,7 +409,7 @@ Requirements:
               <div style={{ padding: '0.75rem 1rem', background: 'var(--bg-surface-subtle)', borderRadius: 'var(--radius-md)', border: '1px solid var(--border-color)', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                 <div>
                   <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', fontWeight: 600 }}>Active Candidate</div>
-                  <div style={{ fontSize: '0.9375rem', fontWeight: 700, color: 'var(--color-dark-blue)' }}>
+                  <div style={{ fontSize: '0.9375rem', fontWeight: 500, color: 'var(--color-dark-blue)' }}>
                     {activeResume?.personalInfo?.fullName || user?.name || 'Candidate'}
                   </div>
                 </div>
@@ -445,7 +444,7 @@ Requirements:
                     textAlign: 'center',
                     backgroundColor: isDragging ? 'rgba(7, 159, 232, 0.05)' : 'var(--bg-surface-subtle)',
                     cursor: 'pointer',
-                    transition: 'all 0.2s ease',
+                    transition: 'border-color var(--transition-fast), background-color var(--transition-fast), color var(--transition-fast)',
                     display: 'flex',
                     flexDirection: 'column',
                     alignItems: 'center',
@@ -465,7 +464,7 @@ Requirements:
                     <FileUp size={24} />
                   </div>
                   <div>
-                    <div style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--color-dark-blue)', marginBottom: '0.25rem' }}>
+                    <div style={{ fontSize: '1rem', fontWeight: 500, color: 'var(--color-dark-blue)', marginBottom: '0.25rem' }}>
                       Click to Browse or Drag & Drop Resume File
                     </div>
                     <div style={{ fontSize: '0.8125rem', color: 'var(--text-muted)' }}>
@@ -504,7 +503,7 @@ Requirements:
                       <FileCheck size={22} />
                     </div>
                     <div>
-                      <div style={{ fontSize: '0.9375rem', fontWeight: 700, color: 'var(--color-dark-blue)' }}>
+                      <div style={{ fontSize: '0.9375rem', fontWeight: 500, color: 'var(--color-dark-blue)' }}>
                         {uploadedFile.name}
                       </div>
                       <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
@@ -607,7 +606,7 @@ Requirements:
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.4rem', flexWrap: 'wrap' }}>
                     <span style={{
                       fontSize: '0.75rem',
-                      fontWeight: 700,
+                      fontWeight: 500,
                       padding: '0.2rem 0.65rem',
                       borderRadius: 'var(--radius-full)',
                       backgroundColor: scoreTheme.bg,
@@ -621,7 +620,7 @@ Requirements:
                     </span>
                   </div>
 
-                  <h2 style={{ fontSize: '1.625rem', fontWeight: 800, color: 'var(--color-dark-blue)', marginBottom: '0.35rem' }}>
+                  <h2 style={{ fontSize: '1.625rem', fontWeight: 500, color: 'var(--color-dark-blue)', marginBottom: '0.35rem' }}>
                     Overall Job Match Score: {matchResult.matchScore}%
                   </h2>
 
@@ -681,7 +680,7 @@ Requirements:
             <Card elevated style={{ padding: '2rem' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '1rem', marginBottom: '1.25rem' }}>
                 <div>
-                  <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--color-dark-blue)' }}>
+                  <h3 style={{ fontSize: '1.25rem', fontWeight: 500, color: 'var(--color-dark-blue)' }}>
                     Hiring Evaluation Breakdown
                   </h3>
                   <p style={{ fontSize: '0.8125rem', color: 'var(--text-muted)' }}>
@@ -696,10 +695,10 @@ Requirements:
                 {/* Tech Skills 40% */}
                 <div style={{ padding: '1.25rem', background: 'var(--bg-surface-subtle)', borderRadius: 'var(--radius-md)', border: '1px solid var(--border-color)' }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.5rem' }}>
-                    <span style={{ fontSize: '0.875rem', fontWeight: 700, color: 'var(--color-dark-blue)' }}>Technical Skills</span>
+                    <span style={{ fontSize: '0.875rem', fontWeight: 500, color: 'var(--color-dark-blue)' }}>Technical Skills</span>
                     <span className="badge badge-primary">Weight: 40%</span>
                   </div>
-                  <div style={{ fontSize: '1.375rem', fontWeight: 800, color: '#079FE8', marginBottom: '0.5rem' }}>
+                  <div style={{ fontSize: '1.375rem', fontWeight: 500, color: '#079FE8', marginBottom: '0.5rem' }}>
                     {matchResult.scoringFormula.technicalSkills?.score || 0}<span style={{ fontSize: '0.875rem', color: 'var(--text-muted)' }}>/100</span>
                   </div>
                   <div style={{ width: '100%', height: '6px', background: 'var(--border-color)', borderRadius: 'var(--radius-full)', overflow: 'hidden' }}>
@@ -713,10 +712,10 @@ Requirements:
                 {/* Experience 25% */}
                 <div style={{ padding: '1.25rem', background: 'var(--bg-surface-subtle)', borderRadius: 'var(--radius-md)', border: '1px solid var(--border-color)' }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.5rem' }}>
-                    <span style={{ fontSize: '0.875rem', fontWeight: 700, color: 'var(--color-dark-blue)' }}>Experience & Duties</span>
+                    <span style={{ fontSize: '0.875rem', fontWeight: 500, color: 'var(--color-dark-blue)' }}>Experience & Duties</span>
                     <span className="badge badge-primary">Weight: 25%</span>
                   </div>
-                  <div style={{ fontSize: '1.375rem', fontWeight: 800, color: '#073B68', marginBottom: '0.5rem' }}>
+                  <div style={{ fontSize: '1.375rem', fontWeight: 500, color: '#073B68', marginBottom: '0.5rem' }}>
                     {matchResult.scoringFormula.experience?.score || 0}<span style={{ fontSize: '0.875rem', color: 'var(--text-muted)' }}>/100</span>
                   </div>
                   <div style={{ width: '100%', height: '6px', background: 'var(--border-color)', borderRadius: 'var(--radius-full)', overflow: 'hidden' }}>
@@ -730,10 +729,10 @@ Requirements:
                 {/* Projects 20% */}
                 <div style={{ padding: '1.25rem', background: 'var(--bg-surface-subtle)', borderRadius: 'var(--radius-md)', border: '1px solid var(--border-color)' }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.5rem' }}>
-                    <span style={{ fontSize: '0.875rem', fontWeight: 700, color: 'var(--color-dark-blue)' }}>Projects & Practice</span>
+                    <span style={{ fontSize: '0.875rem', fontWeight: 500, color: 'var(--color-dark-blue)' }}>Projects & Practice</span>
                     <span className="badge badge-primary">Weight: 20%</span>
                   </div>
-                  <div style={{ fontSize: '1.375rem', fontWeight: 800, color: '#38C5F5', marginBottom: '0.5rem' }}>
+                  <div style={{ fontSize: '1.375rem', fontWeight: 500, color: '#38C5F5', marginBottom: '0.5rem' }}>
                     {matchResult.scoringFormula.projects?.score || 0}<span style={{ fontSize: '0.875rem', color: 'var(--text-muted)' }}>/100</span>
                   </div>
                   <div style={{ width: '100%', height: '6px', background: 'var(--border-color)', borderRadius: 'var(--radius-full)', overflow: 'hidden' }}>
@@ -747,10 +746,10 @@ Requirements:
                 {/* Education 10% */}
                 <div style={{ padding: '1.25rem', background: 'var(--bg-surface-subtle)', borderRadius: 'var(--radius-md)', border: '1px solid var(--border-color)' }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.5rem' }}>
-                    <span style={{ fontSize: '0.875rem', fontWeight: 700, color: 'var(--color-dark-blue)' }}>Education & Certs</span>
+                    <span style={{ fontSize: '0.875rem', fontWeight: 500, color: 'var(--color-dark-blue)' }}>Education & Certs</span>
                     <span className="badge badge-primary">Weight: 10%</span>
                   </div>
-                  <div style={{ fontSize: '1.375rem', fontWeight: 800, color: '#16A34A', marginBottom: '0.5rem' }}>
+                  <div style={{ fontSize: '1.375rem', fontWeight: 500, color: '#16A34A', marginBottom: '0.5rem' }}>
                     {matchResult.scoringFormula.education?.score || 0}<span style={{ fontSize: '0.875rem', color: 'var(--text-muted)' }}>/100</span>
                   </div>
                   <div style={{ width: '100%', height: '6px', background: 'var(--border-color)', borderRadius: 'var(--radius-full)', overflow: 'hidden' }}>
@@ -764,10 +763,10 @@ Requirements:
                 {/* Keyword Coverage 5% */}
                 <div style={{ padding: '1.25rem', background: 'var(--bg-surface-subtle)', borderRadius: 'var(--radius-md)', border: '1px solid var(--border-color)' }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.5rem' }}>
-                    <span style={{ fontSize: '0.875rem', fontWeight: 700, color: 'var(--color-dark-blue)' }}>Keyword Coverage</span>
+                    <span style={{ fontSize: '0.875rem', fontWeight: 500, color: 'var(--color-dark-blue)' }}>Keyword Coverage</span>
                     <span className="badge badge-primary">Weight: 5%</span>
                   </div>
-                  <div style={{ fontSize: '1.375rem', fontWeight: 800, color: '#f59e0b', marginBottom: '0.5rem' }}>
+                  <div style={{ fontSize: '1.375rem', fontWeight: 500, color: '#f59e0b', marginBottom: '0.5rem' }}>
                     {matchResult.scoringFormula.keywordCoverage?.score || 0}<span style={{ fontSize: '0.875rem', color: 'var(--text-muted)' }}>/100</span>
                   </div>
                   <div style={{ width: '100%', height: '6px', background: 'var(--border-color)', borderRadius: 'var(--radius-full)', overflow: 'hidden' }}>
@@ -789,7 +788,7 @@ Requirements:
                 <CheckCircle2 size={18} />
               </div>
               <div>
-                <h3 style={{ fontSize: '1.1875rem', fontWeight: 800, color: 'var(--color-dark-blue)' }}>
+                <h3 style={{ fontSize: '1.1875rem', fontWeight: 500, color: 'var(--color-dark-blue)' }}>
                   Matched Skills ({matchResult.matchedSkills?.length || 0})
                 </h3>
                 <p style={{ fontSize: '0.8125rem', color: 'var(--text-muted)' }}>
@@ -817,10 +816,10 @@ Requirements:
                     }}
                   >
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                      <span style={{ fontWeight: 800, fontSize: '0.9375rem', color: '#16A34A', display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
+                      <span style={{ fontWeight: 500, fontSize: '0.9375rem', color: '#16A34A', display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
                         <Check size={16} /> {name}
                       </span>
-                      <span style={{ fontSize: '0.6875rem', fontWeight: 700, padding: '0.15rem 0.5rem', background: '#DCFCE7', color: '#15803D', borderRadius: 'var(--radius-sm)' }}>
+                      <span style={{ fontSize: '0.6875rem', fontWeight: 500, padding: '0.15rem 0.5rem', background: '#DCFCE7', color: '#15803D', borderRadius: 'var(--radius-sm)' }}>
                         {section}
                       </span>
                     </div>
@@ -848,7 +847,7 @@ Requirements:
                   <AlertTriangle size={18} />
                 </div>
                 <div>
-                  <h3 style={{ fontSize: '1.1875rem', fontWeight: 800, color: '#92400E' }}>
+                  <h3 style={{ fontSize: '1.1875rem', fontWeight: 500, color: '#92400E' }}>
                     Transferable & Adjacent Skills ({matchResult.partiallyMatchedSkills.length})
                   </h3>
                   <p style={{ fontSize: '0.8125rem', color: 'var(--text-muted)' }}>
@@ -872,10 +871,10 @@ Requirements:
                     }}
                   >
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                      <span style={{ fontWeight: 800, fontSize: '0.9375rem', color: '#B45309' }}>
+                      <span style={{ fontWeight: 500, fontSize: '0.9375rem', color: '#B45309' }}>
                         ≈ {sk.name}
                       </span>
-                      <span style={{ fontSize: '0.6875rem', fontWeight: 700, padding: '0.15rem 0.5rem', background: '#FEF3C7', color: '#92400E', borderRadius: 'var(--radius-sm)' }}>
+                      <span style={{ fontSize: '0.6875rem', fontWeight: 500, padding: '0.15rem 0.5rem', background: '#FEF3C7', color: '#92400E', borderRadius: 'var(--radius-sm)' }}>
                         Adjacent: {sk.adjacentSkillFound}
                       </span>
                     </div>
@@ -903,7 +902,7 @@ Requirements:
                   <XCircle size={18} />
                 </div>
                 <div>
-                  <h3 style={{ fontSize: '1.1875rem', fontWeight: 800, color: '#991B1B' }}>
+                  <h3 style={{ fontSize: '1.1875rem', fontWeight: 500, color: '#991B1B' }}>
                     Missing from Resume ({matchResult.missingSkills.length})
                   </h3>
                   <p style={{ fontSize: '0.8125rem', color: 'var(--text-muted)' }}>
@@ -930,10 +929,10 @@ Requirements:
                       }}
                     >
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                        <span style={{ fontWeight: 800, fontSize: '0.9375rem', color: '#DC2626' }}>
-                          ✗ {name}
+                        <span style={{ fontWeight: 500, fontSize: '0.9375rem', color: '#DC2626' }}>
+                          {name}
                         </span>
-                        <span style={{ fontSize: '0.6875rem', fontWeight: 700, padding: '0.15rem 0.5rem', background: '#FEE2E2', color: '#991B1B', borderRadius: 'var(--radius-sm)' }}>
+                        <span style={{ fontSize: '0.6875rem', fontWeight: 500, padding: '0.15rem 0.5rem', background: '#FEE2E2', color: '#991B1B', borderRadius: 'var(--radius-sm)' }}>
                           Not In Resume
                         </span>
                       </div>
@@ -951,7 +950,7 @@ Requirements:
           {matchResult.requirementAlignments && matchResult.requirementAlignments.length > 0 && (
             <Card elevated style={{ padding: '2rem' }}>
               <div style={{ marginBottom: '1.25rem' }}>
-                <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--color-dark-blue)' }}>
+                <h3 style={{ fontSize: '1.25rem', fontWeight: 500, color: 'var(--color-dark-blue)' }}>
                   Job Requirements vs. Resume Evidence Checklist
                 </h3>
                 <p style={{ fontSize: '0.8125rem', color: 'var(--text-muted)' }}>
@@ -963,10 +962,10 @@ Requirements:
                 <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', minWidth: '650px' }}>
                   <thead>
                     <tr style={{ borderBottom: '2px solid var(--border-color)', backgroundColor: 'var(--bg-surface-subtle)' }}>
-                      <th style={{ padding: '0.75rem 1rem', fontSize: '0.8125rem', fontWeight: 700, color: 'var(--color-dark-blue)' }}>Requirement</th>
-                      <th style={{ padding: '0.75rem 1rem', fontSize: '0.8125rem', fontWeight: 700, color: 'var(--color-dark-blue)' }}>Category</th>
-                      <th style={{ padding: '0.75rem 1rem', fontSize: '0.8125rem', fontWeight: 700, color: 'var(--color-dark-blue)' }}>Status</th>
-                      <th style={{ padding: '0.75rem 1rem', fontSize: '0.8125rem', fontWeight: 700, color: 'var(--color-dark-blue)' }}>Resume Evidence Found</th>
+                      <th style={{ padding: '0.75rem 1rem', fontSize: '0.8125rem', fontWeight: 500, color: 'var(--color-dark-blue)' }}>Requirement</th>
+                      <th style={{ padding: '0.75rem 1rem', fontSize: '0.8125rem', fontWeight: 500, color: 'var(--color-dark-blue)' }}>Category</th>
+                      <th style={{ padding: '0.75rem 1rem', fontSize: '0.8125rem', fontWeight: 500, color: 'var(--color-dark-blue)' }}>Status</th>
+                      <th style={{ padding: '0.75rem 1rem', fontSize: '0.8125rem', fontWeight: 500, color: 'var(--color-dark-blue)' }}>Resume Evidence Found</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -975,7 +974,7 @@ Requirements:
                       const isPartial = req.status === 'Partially Matched';
                       return (
                         <tr key={idx} style={{ borderBottom: '1px solid var(--border-color)' }}>
-                          <td style={{ padding: '0.75rem 1rem', fontWeight: 700, fontSize: '0.875rem' }}>
+                          <td style={{ padding: '0.75rem 1rem', fontWeight: 500, fontSize: '0.875rem' }}>
                             {req.requirement}
                           </td>
                           <td style={{ padding: '0.75rem 1rem', fontSize: '0.8125rem', color: 'var(--text-muted)' }}>
@@ -985,7 +984,7 @@ Requirements:
                             <span style={{
                               display: 'inline-block',
                               fontSize: '0.75rem',
-                              fontWeight: 700,
+                              fontWeight: 500,
                               padding: '0.2rem 0.55rem',
                               borderRadius: 'var(--radius-full)',
                               backgroundColor: isMatched ? '#F0FDF4' : isPartial ? '#FFFBEB' : '#FEF2F2',
@@ -1011,7 +1010,7 @@ Requirements:
           {matchResult.sectionAlignments && (
             <Card elevated style={{ padding: '2rem' }}>
               <div style={{ marginBottom: '1.25rem' }}>
-                <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--color-dark-blue)' }}>
+                <h3 style={{ fontSize: '1.25rem', fontWeight: 500, color: 'var(--color-dark-blue)' }}>
                   Experience, Projects & Education Overview
                 </h3>
                 <p style={{ fontSize: '0.8125rem', color: 'var(--text-muted)' }}>
@@ -1025,13 +1024,13 @@ Requirements:
                 <div style={{ padding: '1.25rem', background: 'var(--bg-surface-subtle)', borderRadius: 'var(--radius-md)', border: '1px solid var(--border-color)', display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                     <Code2 size={18} color="#079FE8" />
-                    <span style={{ fontWeight: 800, fontSize: '0.9375rem', color: 'var(--color-dark-blue)' }}>Project Alignment</span>
+                    <span style={{ fontWeight: 500, fontSize: '0.9375rem', color: 'var(--color-dark-blue)' }}>Project Alignment</span>
                   </div>
                   {(matchResult.sectionAlignments.projects || []).slice(0, 2).map((proj, idx) => (
                     <div key={idx} style={{ padding: '0.625rem', background: '#fff', borderRadius: 'var(--radius-sm)', border: '1px solid var(--border-color)' }}>
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                         <strong style={{ fontSize: '0.8125rem' }}>{proj.name}</strong>
-                        <span style={{ fontSize: '0.6875rem', color: '#079FE8', fontWeight: 700 }}>{proj.alignmentLevel}</span>
+                        <span style={{ fontSize: '0.6875rem', color: '#079FE8', fontWeight: 500 }}>{proj.alignmentLevel}</span>
                       </div>
                       <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', marginTop: '0.25rem' }}>
                         Overlap: {proj.overlappingTech?.join(', ') || 'Demonstrates full stack design'}
@@ -1044,7 +1043,7 @@ Requirements:
                 <div style={{ padding: '1.25rem', background: 'var(--bg-surface-subtle)', borderRadius: 'var(--radius-md)', border: '1px solid var(--border-color)', display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                     <Briefcase size={18} color="#073B68" />
-                    <span style={{ fontWeight: 800, fontSize: '0.9375rem', color: 'var(--color-dark-blue)' }}>Role Experience</span>
+                    <span style={{ fontWeight: 500, fontSize: '0.9375rem', color: 'var(--color-dark-blue)' }}>Role Experience</span>
                   </div>
                   <div style={{ fontSize: '0.8125rem', color: 'var(--text-secondary)' }}>
                     {matchResult.sectionAlignments.experience?.rolesSummary || 'Work history reviewed against duty expectations.'}
@@ -1063,7 +1062,7 @@ Requirements:
                 <div style={{ padding: '1.25rem', background: 'var(--bg-surface-subtle)', borderRadius: 'var(--radius-md)', border: '1px solid var(--border-color)', display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                     <GraduationCap size={18} color="#16A34A" />
-                    <span style={{ fontWeight: 800, fontSize: '0.9375rem', color: 'var(--color-dark-blue)' }}>Education & Credentials</span>
+                    <span style={{ fontWeight: 500, fontSize: '0.9375rem', color: 'var(--color-dark-blue)' }}>Education & Credentials</span>
                   </div>
                   <div style={{ fontSize: '0.8125rem', fontWeight: 600, color: '#16A34A' }}>
                     {matchResult.sectionAlignments.education?.status || 'Meets Technical Degree Requirements'}
@@ -1083,7 +1082,7 @@ Requirements:
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '1.5rem' }}>
                 <Lightbulb size={22} color="#D97706" />
                 <div>
-                  <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--color-dark-blue)' }}>
+                  <h3 style={{ fontSize: '1.25rem', fontWeight: 500, color: 'var(--color-dark-blue)' }}>
                     Recruiter Recommendations & Quick Wins
                   </h3>
                   <p style={{ fontSize: '0.8125rem', color: 'var(--text-muted)' }}>
@@ -1115,22 +1114,21 @@ Requirements:
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.5rem' }}>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                           <span style={{
-                            fontSize: '0.6875rem',
-                            fontWeight: 800,
-                            padding: '0.15rem 0.5rem',
-                            borderRadius: 'var(--radius-full)',
+                            fontSize: '12px',
+                            fontWeight: 500,
+                            padding: '2px 8px',
+                            borderRadius: 'var(--radius-sm)',
                             background: prioBg,
-                            color: prioColor,
-                            textTransform: 'uppercase'
+                            color: prioColor
                           }}>
-                            {rec.priority || 'Action'} Priority
+                            {rec.priority || 'Action'} priority
                           </span>
                           <strong style={{ fontSize: '0.9375rem', color: 'var(--color-dark-blue)' }}>
                             {rec.title}
                           </strong>
                         </div>
                         {rec.section && (
-                          <span style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--text-muted)' }}>
+                          <span style={{ fontSize: '0.75rem', fontWeight: 500, color: 'var(--text-muted)' }}>
                             Target: {rec.section}
                           </span>
                         )}

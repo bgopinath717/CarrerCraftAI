@@ -145,7 +145,7 @@ export const SavedDocumentsPage = () => {
             <span className="badge badge-primary">Document Repository</span>
             <span className="badge badge-neutral">{totalDocsCount} Total Items</span>
           </div>
-          <h1 style={{ fontSize: '1.875rem', fontWeight: 800, color: 'var(--color-dark-blue)' }}>My Saved Documents</h1>
+          <h1 style={{ fontSize: '1.875rem', fontWeight: 500, color: 'var(--color-dark-blue)' }}>My Saved Documents</h1>
           <p style={{ fontSize: '0.9375rem', color: 'var(--text-secondary)' }}>
             Access, edit, duplicate, download, and manage all your generated resumes, cover letters, and career assets.
           </p>
@@ -218,7 +218,7 @@ export const SavedDocumentsPage = () => {
                   color: activeFilter === f ? '#fff' : 'var(--text-muted)',
                   padding: '0.1rem 0.35rem',
                   borderRadius: '9999px',
-                  fontWeight: 700
+                  fontWeight: 500
                 }}>
                   {count}
                 </span>
@@ -245,7 +245,7 @@ export const SavedDocumentsPage = () => {
             <FolderArchive size={32} />
           </div>
           <div>
-            <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--color-dark-blue)', marginBottom: '0.35rem' }}>
+            <h3 style={{ fontSize: '1.25rem', fontWeight: 500, color: 'var(--color-dark-blue)', marginBottom: '0.35rem' }}>
               No Saved Documents in {getFilterLabel(activeFilter)}
             </h3>
             <p style={{ fontSize: '0.875rem', color: 'var(--text-secondary)', maxWidth: '420px', margin: '0 auto' }}>
@@ -279,7 +279,7 @@ export const SavedDocumentsPage = () => {
                       <FileText size={20} />
                     </div>
                     <div>
-                      <h3 style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--color-dark-blue)' }}>{res.title}</h3>
+                      <h3 style={{ fontSize: '1rem', fontWeight: 500, color: 'var(--color-dark-blue)' }}>{res.title}</h3>
                       <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
                         Resume • {res.template || 'classic-ats'}
                       </span>
@@ -317,7 +317,7 @@ export const SavedDocumentsPage = () => {
                       <MailCheck size={20} />
                     </div>
                     <div>
-                      <h3 style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--color-dark-blue)' }}>{cl.title || `${cl.jobTitle} Letter`}</h3>
+                      <h3 style={{ fontSize: '1rem', fontWeight: 500, color: 'var(--color-dark-blue)' }}>{cl.title || `${cl.jobTitle} Letter`}</h3>
                       <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
                         Cover Letter • {cl.tone || 'Professional'}
                       </span>
@@ -354,7 +354,7 @@ export const SavedDocumentsPage = () => {
                       <Target size={20} />
                     </div>
                     <div>
-                      <h3 style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--color-dark-blue)' }}>{jm.jobTitle || 'Job Match Analysis'}</h3>
+                      <h3 style={{ fontSize: '1rem', fontWeight: 500, color: 'var(--color-dark-blue)' }}>{jm.jobTitle || 'Job Match Analysis'}</h3>
                       <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
                         Analysis • {jm.resumeTitle || 'Resume'}
                       </span>
@@ -405,7 +405,7 @@ export const SavedDocumentsPage = () => {
                     <Globe size={20} />
                   </div>
                   <div>
-                    <h3 style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--color-dark-blue)' }}>Developer Portfolio</h3>
+                    <h3 style={{ fontSize: '1rem', fontWeight: 500, color: 'var(--color-dark-blue)' }}>Developer Portfolio</h3>
                     <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
                       Web Site • {portfolio.theme || 'tech-dark'}
                     </span>
@@ -445,7 +445,7 @@ export const SavedDocumentsPage = () => {
           position: 'fixed',
           inset: 0,
           backgroundColor: 'rgba(11, 58, 91, 0.45)',
-          backdropFilter: 'blur(3px)',
+          backgroundColor: 'rgba(17, 24, 39, 0.4)',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
@@ -470,7 +470,7 @@ export const SavedDocumentsPage = () => {
                   <Trash2 size={18} color="var(--color-primary)" />
                 </div>
                 <div>
-                  <h3 style={{ fontSize: '1.125rem', fontWeight: 800, color: 'var(--color-dark-blue)' }}>
+                  <h3 style={{ fontSize: '1.125rem', fontWeight: 500, color: 'var(--color-dark-blue)' }}>
                     Delete Saved Documents
                   </h3>
                   <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
@@ -505,7 +505,7 @@ export const SavedDocumentsPage = () => {
                     border: `2px solid ${deleteScope === 'current' ? 'var(--color-primary)' : 'var(--border-color)'}`,
                     background: deleteScope === 'current' ? 'rgba(33, 150, 211, 0.08)' : 'var(--bg-surface-subtle)',
                     cursor: 'pointer',
-                    transition: 'all 0.15s ease'
+                    transition: 'background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast)'
                   }}>
                     <input
                       type="radio"
@@ -515,7 +515,7 @@ export const SavedDocumentsPage = () => {
                       style={{ marginTop: '0.2rem', accentColor: 'var(--color-primary)' }}
                     />
                     <div>
-                      <div style={{ fontSize: '0.875rem', fontWeight: 700, color: 'var(--color-dark-blue)' }}>
+                      <div style={{ fontSize: '0.875rem', fontWeight: 500, color: 'var(--color-dark-blue)' }}>
                         Delete all in {getFilterLabel(activeFilter)} ({currentCategoryCount} items)
                       </div>
                       <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
@@ -534,7 +534,7 @@ export const SavedDocumentsPage = () => {
                   border: `2px solid ${deleteScope === 'all' ? 'var(--color-primary)' : 'var(--border-color)'}`,
                   background: deleteScope === 'all' ? 'rgba(33, 150, 211, 0.08)' : 'var(--bg-surface-subtle)',
                   cursor: 'pointer',
-                  transition: 'all 0.15s ease'
+                  transition: 'background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast)'
                 }}>
                   <input
                     type="radio"
@@ -544,7 +544,7 @@ export const SavedDocumentsPage = () => {
                     style={{ marginTop: '0.2rem', accentColor: 'var(--color-primary)' }}
                   />
                   <div>
-                    <div style={{ fontSize: '0.875rem', fontWeight: 700, color: 'var(--color-dark-blue)' }}>
+                    <div style={{ fontSize: '0.875rem', fontWeight: 500, color: 'var(--color-dark-blue)' }}>
                       Delete all documents ({totalDocsCount} items across all categories)
                     </div>
                     <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>

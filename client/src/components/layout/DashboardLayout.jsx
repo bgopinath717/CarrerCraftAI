@@ -11,8 +11,8 @@ export const DashboardLayout = () => {
 
   if (loading) {
     return (
-      <div style={{ height: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-        <LoadingSpinner size="lg" message="Loading CareerCraft AI..." />
+      <div style={{ height: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', backgroundColor: 'var(--bg-main)' }}>
+        <LoadingSpinner size="lg" message="Loading workspace" />
       </div>
     );
   }
@@ -23,26 +23,26 @@ export const DashboardLayout = () => {
 
   return (
     <div style={{ minHeight: '100vh', display: 'flex', backgroundColor: 'var(--bg-main)' }}>
-      {/* Sidebar */}
       <Sidebar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
 
-      {/* Main Content Area */}
       <div style={{ flex: 1, display: 'flex', flexDirection: 'column', minWidth: 0, marginLeft: 0 }} className="dashboard-main-content">
         <Topbar onOpenSidebar={() => setSidebarOpen(true)} />
-        <main style={{ flex: 1, padding: '1.75rem 2rem', overflowY: 'auto' }}>
-          <Outlet />
+        <main style={{ flex: 1, padding: '24px 32px', overflowY: 'auto' }} className="dashboard-main-pad">
+          <div style={{ maxWidth: '1440px', margin: '0 auto', width: '100%' }}>
+            <Outlet />
+          </div>
         </main>
       </div>
 
       <style>{`
         @media (min-width: 1024px) {
           .dashboard-main-content {
-            margin-left: 260px !important;
+            margin-left: 248px !important;
           }
         }
         @media (max-width: 640px) {
-          main {
-            padding: 1.25rem 1rem !important;
+          .dashboard-main-pad {
+            padding: 16px !important;
           }
         }
       `}</style>

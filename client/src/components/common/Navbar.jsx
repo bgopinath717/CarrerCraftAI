@@ -1,12 +1,12 @@
 import React, { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { Menu, X, ArrowRight, LayoutDashboard, LogOut, User } from 'lucide-react';
+import { Menu, X, LayoutDashboard, LogOut } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import Button from './Button';
 
 export const Navbar = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const { isAuthenticated, user, logout } = useAuth();
+  const { isAuthenticated, logout } = useAuth();
   const location = useLocation();
   const navigate = useNavigate();
 
@@ -34,110 +34,184 @@ export const Navbar = () => {
   };
 
   return (
-    <header className="sticky top-0 z-50 transition-all" style={{ backgroundColor: '#FFFFFF', borderBottom: '1px solid #E2E8F0' }}>
-      <div className="container-custom" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', height: '4.25rem' }}>
-        
+    <header
+      style={{
+        position: 'sticky',
+        top: 0,
+        zIndex: 50,
+        backgroundColor: 'var(--bg-surface)',
+        borderBottom: '1px solid var(--border-color)'
+      }}
+    >
+      <div
+        className="container-custom"
+        style={{
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          height: '64px',
+          gap: '24px'
+        }}
+      >
         {/* Logo */}
-        <Link to="/" style={{ display: 'flex', alignItems: 'center', gap: '0.625rem', textDecoration: 'none' }}>
+        <Link
+          to="/"
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: '8px',
+            textDecoration: 'none',
+            flexShrink: 0
+          }}
+        >
           <img
             src="/logo.png"
-            alt="CareerCraft AI Logo"
+            alt="CareerCraft AI"
             style={{
-              width: '2.25rem',
-              height: '2.25rem',
-              borderRadius: 'var(--radius-md)',
+              width: '28px',
+              height: '28px',
+              borderRadius: 'var(--radius-sm)',
               objectFit: 'contain'
             }}
           />
-          <div style={{ display: 'flex', flexDirection: 'column' }}>
-            <span style={{ fontSize: '1.2rem', fontWeight: 800, letterSpacing: '-0.02em', color: '#0B3A5B' }}>
-              CareerCraft<span style={{ color: '#2196D3' }}> AI</span>
-            </span>
-            <span style={{ fontSize: '0.65rem', fontWeight: 600, color: '#64748B', letterSpacing: '0.04em', textTransform: 'uppercase' }}>
-              ATS Resume & Career Platform
-            </span>
-          </div>
+          <span
+            style={{
+              fontSize: '16px',
+              fontWeight: 600,
+              letterSpacing: '-0.01em',
+              color: 'var(--color-dark-blue)',
+              lineHeight: 1
+            }}
+          >
+            CareerCraft AI
+          </span>
         </Link>
 
         {/* Desktop Navigation Links */}
-        <nav style={{ display: 'none', alignItems: 'center', gap: '1.75rem' }} className="desktop-links" aria-label="Main Navigation">
-          {navLinks.map((link) => (
-            <a
-              key={link.name}
-              href={link.path}
-              onClick={(e) => {
-                if (link.path.startsWith('/#')) {
-                  e.preventDefault();
-                  handleNavClick(link.path);
-                }
-              }}
-              style={{
-                fontSize: '0.9375rem',
-                fontWeight: 600,
-                color: location.pathname === link.path && !link.path.includes('#') ? '#2196D3' : '#1E293B',
-                transition: 'color var(--transition-fast)'
-              }}
-              onMouseEnter={(e) => (e.target.style.color = '#2196D3')}
-              onMouseLeave={(e) => (e.target.style.color = location.pathname === link.path && !link.path.includes('#') ? '#2196D3' : '#1E293B')}
-            >
-              {link.name}
-            </a>
-          ))}
+        <nav
+          style={{ display: 'none', alignItems: 'center', gap: '24px' }}
+          className="desktop-links"
+          aria-label="Main Navigation"
+        >
+          {navLinks.map((link) => {
+            const isActive = location.pathname === link.path && !link.path.includes('#');
+            return (
+              <a
+                key={link.name}
+                href={link.path}
+                onClick={(e) => {
+                  if (link.path.startsWith('/#')) {
+                    e.preventDefault();
+                    if (location.pathname !== '/') {
+                      navigate('/');
+                      setTimeout(() => handleNavClick(link.path), 100);
+                    } else {
+                      handleNavClick(link.path);
+                    }
+                  }
+                }}
+                style={{
+                  fontSize: '14px',
+                  fontWeight: 500,
+                  color: isActive ? 'var(--text-primary)' : 'var(--text-secondary)',
+                  transition: 'color var(--transition-fast)'
+                }}
+                onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--text-primary)')}
+                onMouseLeave={(e) => (e.currentTarget.style.color = isActive ? 'var(--text-primary)' : 'var(--text-secondary)')}
+              >
+                {link.name}
+              </a>
+            );
+          })}
         </nav>
 
         {/* Desktop Actions */}
-        <div style={{ display: 'none', alignItems: 'center', gap: '0.75rem' }} className="desktop-actions">
+        <div
+          style={{ display: 'none', alignItems: 'center', gap: '16px', flexShrink: 0 }}
+          className="desktop-actions"
+        >
           {isAuthenticated ? (
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.625rem' }}>
+            <>
+              <button
+                onClick={handleLogout}
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '6px',
+                  fontSize: '14px',
+                  fontWeight: 500,
+                  color: 'var(--text-secondary)',
+                  background: 'none',
+                  border: 'none',
+                  cursor: 'pointer',
+                  padding: '4px 0',
+                  transition: 'color var(--transition-fast)'
+                }}
+                onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--text-primary)')}
+                onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--text-secondary)')}
+              >
+                <LogOut size={16} strokeWidth={1.5} />
+                <span>Log out</span>
+              </button>
               <Button to="/dashboard" variant="primary" size="md" icon={LayoutDashboard}>
                 Dashboard
               </Button>
-              <button
-                onClick={handleLogout}
-                className="btn btn-ghost btn-sm"
-                title="Log Out"
-                style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', color: '#64748B' }}
-              >
-                <LogOut size={16} />
-                <span>Log Out</span>
-              </button>
-            </div>
+            </>
           ) : (
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.625rem' }}>
-              <Button to="/login" variant="ghost" size="md">
-                Log In
-              </Button>
-              <Button to="/register" variant="primary" size="md" icon={ArrowRight}>
+            <>
+              <Link
+                to="/login"
+                style={{
+                  fontSize: '14px',
+                  fontWeight: 500,
+                  color: 'var(--text-secondary)',
+                  transition: 'color var(--transition-fast)',
+                  whiteSpace: 'nowrap'
+                }}
+                onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--text-primary)')}
+                onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--text-secondary)')}
+              >
+                Log in
+              </Link>
+              <Button to="/register" variant="primary" size="md">
                 Create My Resume
               </Button>
-            </div>
+            </>
           )}
         </div>
 
-        {/* Mobile menu button */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }} className="mobile-toggle">
+        {/* Mobile Menu Button */}
+        <div style={{ display: 'flex', alignItems: 'center' }} className="mobile-toggle">
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="btn-ghost"
             aria-label="Toggle navigation menu"
-            style={{ padding: '0.5rem', borderRadius: 'var(--radius-md)', border: 'none', color: '#0B3A5B' }}
+            style={{
+              padding: '8px',
+              borderRadius: 'var(--radius-md)',
+              border: '1px solid var(--border-color)',
+              backgroundColor: 'var(--bg-surface)',
+              color: 'var(--text-primary)',
+              display: 'inline-flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              cursor: 'pointer'
+            }}
           >
-            {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+            {mobileMenuOpen ? <X size={18} strokeWidth={1.5} /> : <Menu size={18} strokeWidth={1.5} />}
           </button>
         </div>
-
       </div>
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
         <div
           style={{
-            backgroundColor: '#FFFFFF',
-            borderTop: '1px solid #E2E8F0',
-            padding: '1.25rem 1.5rem',
+            backgroundColor: 'var(--bg-surface)',
+            borderTop: '1px solid var(--border-color)',
+            padding: '16px 24px 24px',
             display: 'flex',
             flexDirection: 'column',
-            gap: '0.875rem'
+            gap: '4px'
           }}
         >
           {navLinks.map((link) => (
@@ -153,24 +227,23 @@ export const Navbar = () => {
                 }
               }}
               style={{
-                fontSize: '0.9375rem',
-                fontWeight: 600,
-                color: '#1E293B',
-                padding: '0.5rem 0',
-                borderBottom: '1px solid #F1F5F9'
+                fontSize: '15px',
+                fontWeight: 500,
+                color: 'var(--text-primary)',
+                padding: '10px 0',
+                borderBottom: '1px solid var(--border-subtle)'
               }}
             >
               {link.name}
             </a>
           ))}
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.625rem', marginTop: '0.5rem' }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', marginTop: '16px' }}>
             {isAuthenticated ? (
               <>
                 <Button
                   to="/dashboard"
                   variant="primary"
                   style={{ width: '100%' }}
-                  icon={LayoutDashboard}
                   onClick={() => setMobileMenuOpen(false)}
                 >
                   Dashboard
@@ -178,13 +251,12 @@ export const Navbar = () => {
                 <Button
                   variant="secondary"
                   style={{ width: '100%' }}
-                  icon={LogOut}
                   onClick={() => {
                     handleLogout();
                     setMobileMenuOpen(false);
                   }}
                 >
-                  Log Out
+                  Log out
                 </Button>
               </>
             ) : (
@@ -195,7 +267,7 @@ export const Navbar = () => {
                   style={{ width: '100%' }}
                   onClick={() => setMobileMenuOpen(false)}
                 >
-                  Log In
+                  Log in
                 </Button>
                 <Button
                   to="/register"

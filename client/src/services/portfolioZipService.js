@@ -97,8 +97,8 @@ export const buildPortfolioHtml = (profile, settings = {}) => {
 
       <div class="nav-actions">
         <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark/light mode" title="Toggle theme">
-          <span class="theme-icon sun-icon">☀️</span>
-          <span class="theme-icon moon-icon">🌙</span>
+          <span class="theme-icon sun-icon">Light</span>
+          <span class="theme-icon moon-icon">Dark</span>
         </button>
         ${email ? `<a href="mailto:${escapeHtml(email)}" class="btn btn-primary btn-sm nav-cta">Get In Touch</a>` : ''}
         <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Open navigation menu">
@@ -223,7 +223,7 @@ export const buildPortfolioHtml = (profile, settings = {}) => {
           ${techSkills.length > 0 ? `
           <div class="skill-category-card">
             <div class="skill-cat-header">
-              <span class="skill-cat-icon">⚡</span>
+              <span class="skill-cat-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>
               <h3>Languages & Core Technologies</h3>
             </div>
             <div class="skill-tags">
@@ -234,7 +234,7 @@ export const buildPortfolioHtml = (profile, settings = {}) => {
           ${frameworkSkills.length > 0 ? `
           <div class="skill-category-card">
             <div class="skill-cat-header">
-              <span class="skill-cat-icon">⚛️</span>
+              <span class="skill-cat-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></span>
               <h3>Frameworks & Libraries</h3>
             </div>
             <div class="skill-tags">
@@ -245,7 +245,7 @@ export const buildPortfolioHtml = (profile, settings = {}) => {
           ${databaseSkills.length > 0 ? `
           <div class="skill-category-card">
             <div class="skill-cat-header">
-              <span class="skill-cat-icon">🗄️</span>
+              <span class="skill-cat-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg></span>
               <h3>Databases & Storage</h3>
             </div>
             <div class="skill-tags">
@@ -256,7 +256,7 @@ export const buildPortfolioHtml = (profile, settings = {}) => {
           ${toolSkills.length > 0 ? `
           <div class="skill-category-card">
             <div class="skill-cat-header">
-              <span class="skill-cat-icon">🛠️</span>
+              <span class="skill-cat-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span>
               <h3>DevOps, Cloud & Tools</h3>
             </div>
             <div class="skill-tags">
@@ -267,7 +267,7 @@ export const buildPortfolioHtml = (profile, settings = {}) => {
           ${softSkills.length > 0 ? `
           <div class="skill-category-card">
             <div class="skill-cat-header">
-              <span class="skill-cat-icon">🤝</span>
+              <span class="skill-cat-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></span>
               <h3>Professional & Soft Skills</h3>
             </div>
             <div class="skill-tags">
@@ -300,7 +300,7 @@ export const buildPortfolioHtml = (profile, settings = {}) => {
             return `
             <div class="project-card">
               <div class="project-card-header">
-                <div class="project-folder-icon">📁</div>
+                <div class="project-folder-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg></div>
                 <div class="project-links">
                   ${pGithub ? `<a href="${escapeHtml(pGithub)}" target="_blank" rel="noopener noreferrer" class="project-icon-btn" title="View Source Code">
                     <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
@@ -394,7 +394,7 @@ export const buildPortfolioHtml = (profile, settings = {}) => {
 
             return `
             <div class="education-card">
-              <div class="edu-icon">🎓</div>
+              <div class="edu-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div>
               <div class="edu-content">
                 <h3 class="edu-degree">${escapeHtml(degree)}</h3>
                 <div class="edu-institution">${escapeHtml(institution)}</div>
@@ -431,7 +431,7 @@ export const buildPortfolioHtml = (profile, settings = {}) => {
                 const cDate = typeof c === 'object' ? (c.date || c.year || '') : '';
                 return `
                 <div class="cert-item">
-                  <div class="cert-badge">🏅</div>
+                  <div class="cert-badge"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg></div>
                   <div>
                     <h4 class="cert-name">${escapeHtml(cName)}</h4>
                     ${cIssuer ? `<div class="cert-issuer">${escapeHtml(cIssuer)}${cDate ? ` • ${escapeHtml(cDate)}` : ''}</div>` : ''}
@@ -449,7 +449,7 @@ export const buildPortfolioHtml = (profile, settings = {}) => {
                 const aText = typeof a === 'string' ? a : (a.title || a.description || 'Achievement');
                 return `
                 <div class="cert-item">
-                  <div class="cert-badge">🏆</div>
+                  <div class="cert-badge"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg></div>
                   <div>
                     <p class="cert-name">${escapeHtml(aText)}</p>
                   </div>
@@ -478,7 +478,7 @@ export const buildPortfolioHtml = (profile, settings = {}) => {
             <div class="contact-methods">
               ${email ? `
               <div class="contact-method-item">
-                <span class="contact-icon">✉️</span>
+                <span class="contact-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></span>
                 <div>
                   <div class="contact-method-label">Email Address</div>
                   <a href="mailto:${escapeHtml(email)}" class="contact-method-link">${escapeHtml(email)}</a>
@@ -488,7 +488,7 @@ export const buildPortfolioHtml = (profile, settings = {}) => {
 
               ${phone ? `
               <div class="contact-method-item">
-                <span class="contact-icon">📞</span>
+                <span class="contact-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72"/></svg></span>
                 <div>
                   <div class="contact-method-label">Phone / WhatsApp</div>
                   <a href="tel:${escapeHtml(phone)}" class="contact-method-link">${escapeHtml(phone)}</a>
@@ -497,7 +497,7 @@ export const buildPortfolioHtml = (profile, settings = {}) => {
 
               ${location ? `
               <div class="contact-method-item">
-                <span class="contact-icon">📍</span>
+                <span class="contact-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>
                 <div>
                   <div class="contact-method-label">Current Location</div>
                   <span class="contact-method-link">${escapeHtml(location)}</span>
@@ -1758,7 +1758,7 @@ function handleContactSubmit(event, receiverEmail) {
 
   setTimeout(() => {
     if (statusEl) {
-      statusEl.innerHTML = '<span style="color:#16A34A;">✓ Message prepared! Your email app has been opened.</span>';
+      statusEl.innerHTML = '<span style="color:#15803D;">Message prepared. Your email app should open shortly.</span>';
     }
   }, 1000);
 }
@@ -1780,7 +1780,7 @@ This is a complete, self-contained, responsive website source code package. It d
 
 ---
 
-## 🚀 Quick Start (Local Viewing)
+## Quick Start (Local Viewing)
 
 ### Method 1: Direct File Open (Easiest)
 1. Extract the downloaded ZIP archive to a folder on your computer.
@@ -1802,7 +1802,7 @@ If you use VS Code or terminal tools:
 
 ---
 
-## 🌐 Free 1-Click Deployment
+## Free 1-Click Deployment
 
 You can publish this portfolio for free in less than 2 minutes on any hosting provider:
 
@@ -1824,7 +1824,7 @@ You can publish this portfolio for free in less than 2 minutes on any hosting pr
 
 ---
 
-## 📁 File Structure
+## File Structure
 
 \`\`\`
 portfolio-website/
@@ -1843,7 +1843,7 @@ portfolio-website/
 
 ---
 
-## ✏️ How to Customize Your Content
+## How to Customize Your Content
 - **Text & Links**: Open \`index.html\` in any text editor (VS Code, Notepad, etc.) to update your bio, social links, or project descriptions.
 - **Colors & Styles**: Modify \`css/style.css\` under the \`:root\` variables to adjust primary colors, background shades, or typography.
 

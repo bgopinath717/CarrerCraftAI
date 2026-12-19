@@ -6,15 +6,17 @@ export const Card = ({
   className = '',
   elevated = false,
   glass = false,
+  interactive = false,
   onClick,
   style = {},
   ...props
 }) => {
+  const isInteractive = interactive || Boolean(onClick);
   return (
     <div
       onClick={onClick}
-      className={`card ${elevated ? 'card-elevated' : ''} ${glass ? 'glass-panel' : ''} ${className}`}
-      style={{ ...style, cursor: onClick ? 'pointer' : 'default' }}
+      className={`card ${elevated ? 'card-elevated' : ''} ${isInteractive ? 'card-interactive' : ''} ${className}`.trim()}
+      style={{ ...style, cursor: onClick ? 'pointer' : undefined }}
       {...props}
     >
       {children}
@@ -27,7 +29,7 @@ export const Modal = ({
   onClose,
   title,
   children,
-  maxWidth = '550px'
+  maxWidth = '560px'
 }) => {
   if (!isOpen) return null;
 
@@ -38,23 +40,34 @@ export const Modal = ({
         style={{ maxWidth }}
         onClick={(e) => e.stopPropagation()}
       >
-        <div style={{
-          display: 'flex',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-          padding: '1.25rem 1.5rem',
-          borderBottom: '1px solid var(--border-color)'
-        }}>
-          <h3 style={{ fontSize: '1.125rem', fontWeight: 700 }}>{title}</h3>
+        <div
+          style={{
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            padding: '16px 24px',
+            borderBottom: '1px solid var(--border-color)'
+          }}
+        >
+          <h3 style={{ fontSize: '16px', fontWeight: 500, color: 'var(--text-primary)' }}>{title}</h3>
           <button
             onClick={onClose}
             className="btn-ghost"
-            style={{ padding: '0.25rem', borderRadius: 'var(--radius-sm)', cursor: 'pointer', border: 'none' }}
+            aria-label="Close modal"
+            style={{
+              padding: '6px',
+              borderRadius: 'var(--radius-sm)',
+              cursor: 'pointer',
+              border: 'none',
+              display: 'inline-flex',
+              alignItems: 'center',
+              justifyContent: 'center'
+            }}
           >
-            <X size={20} />
+            <X size={18} strokeWidth={1.5} />
           </button>
         </div>
-        <div style={{ padding: '1.5rem' }}>
+        <div style={{ padding: '24px' }}>
           {children}
         </div>
       </div>
@@ -65,23 +78,23 @@ export const Modal = ({
 export const LoadingSpinner = ({ size = 'md', message = '' }) => {
   const sizeMap = {
     sm: '20px',
-    md: '36px',
-    lg: '54px'
+    md: '32px',
+    lg: '44px'
   };
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '2rem', gap: '0.75rem' }}>
+    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '32px', gap: '12px' }}>
       <div
         style={{
-          width: sizeMap[size],
-          height: sizeMap[size],
-          border: '3px solid var(--border-color)',
-          borderTopColor: 'var(--primary-500)',
+          width: sizeMap[size] || sizeMap.md,
+          height: sizeMap[size] || sizeMap.md,
+          border: '2px solid var(--border-color)',
+          borderTopColor: 'var(--color-primary)',
           borderRadius: '50%',
           animation: 'spinSlow 0.8s linear infinite'
         }}
       />
-      {message && <p style={{ fontSize: '0.875rem', color: 'var(--text-secondary)' }}>{message}</p>}
+      {message && <p style={{ fontSize: '14px', color: 'var(--text-secondary)' }}>{message}</p>}
     </div>
   );
 };

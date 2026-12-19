@@ -33,7 +33,7 @@ export const ResetPasswordPage = () => {
     setLoading(false);
 
     if (res.success) {
-      addToast('Password updated successfully! Please log in.', 'success');
+      addToast('Password updated. Please sign in.', 'success');
       navigate('/login');
     } else {
       addToast(res.message || 'Failed to reset password. Link may have expired.', 'danger');
@@ -43,38 +43,39 @@ export const ResetPasswordPage = () => {
   return (
     <div
       style={{
-        minHeight: '80vh',
+        minHeight: 'calc(100vh - 64px)',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        padding: '2rem 1rem',
+        padding: '48px 16px',
+        backgroundColor: 'var(--bg-main)'
       }}
     >
-      <div style={{ width: '100%', maxWidth: '440px' }}>
-        <div style={{ textAlign: 'center', marginBottom: '2rem' }}>
+      <div style={{ width: '100%', maxWidth: '420px' }}>
+        <div style={{ textAlign: 'center', marginBottom: '24px' }}>
           <img
             src="/logo.png"
-            alt="CareerCraft AI Logo"
-            style={{ width: '3.5rem', height: '3.5rem', objectFit: 'contain', marginBottom: '1rem' }}
+            alt="CareerCraft AI"
+            style={{ width: '44px', height: '44px', objectFit: 'contain', marginBottom: '16px' }}
           />
-          <h1 style={{ fontSize: '1.75rem', fontWeight: 800, marginBottom: '0.5rem', color: 'var(--color-dark-blue)' }}>
-            Set New Password
+          <h1 style={{ fontSize: '28px', fontWeight: 500, marginBottom: '8px', color: 'var(--color-dark-blue)' }}>
+            Set new password
           </h1>
-          <p style={{ fontSize: '0.875rem', color: 'var(--text-secondary)' }}>
-            Please enter your new password to access your account
+          <p style={{ fontSize: '14px', color: 'var(--text-secondary)', margin: 0 }}>
+            Enter a new password for your account
           </p>
         </div>
 
-        <Card elevated style={{ padding: '2rem' }}>
-          <form onSubmit={handleReset} style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
+        <Card elevated style={{ padding: '28px', borderRadius: 'var(--radius-xl)' }}>
+          <form onSubmit={handleReset} style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
             <div>
               <label className="input-label">New Password</label>
               <div style={{ position: 'relative', display: 'flex', alignItems: 'center' }}>
-                <Lock size={16} color="var(--text-muted)" style={{ position: 'absolute', left: '0.875rem' }} />
+                <Lock size={16} strokeWidth={1.5} color="var(--text-muted)" style={{ position: 'absolute', left: '12px', pointerEvents: 'none' }} />
                 <input
                   type="password"
                   className="input-field"
-                  style={{ paddingLeft: '2.5rem' }}
+                  style={{ paddingLeft: '36px' }}
                   placeholder="Minimum 6 characters"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
@@ -86,11 +87,11 @@ export const ResetPasswordPage = () => {
             <div>
               <label className="input-label">Confirm New Password</label>
               <div style={{ position: 'relative', display: 'flex', alignItems: 'center' }}>
-                <Lock size={16} color="var(--text-muted)" style={{ position: 'absolute', left: '0.875rem' }} />
+                <Lock size={16} strokeWidth={1.5} color="var(--text-muted)" style={{ position: 'absolute', left: '12px', pointerEvents: 'none' }} />
                 <input
                   type="password"
                   className="input-field"
-                  style={{ paddingLeft: '2.5rem' }}
+                  style={{ paddingLeft: '36px' }}
                   placeholder="Re-enter password"
                   value={confirmPassword}
                   onChange={(e) => setConfirmPassword(e.target.value)}
@@ -105,16 +106,25 @@ export const ResetPasswordPage = () => {
               size="lg"
               loading={loading}
               icon={ArrowRight}
-              style={{ width: '100%', marginTop: '0.5rem' }}
+              style={{ width: '100%', marginTop: '8px' }}
             >
-              Update Password
+              Update password
             </Button>
           </form>
 
-          <div style={{ textAlign: 'center', marginTop: '1.5rem', fontSize: '0.875rem', color: 'var(--text-secondary)' }}>
+          <div
+            style={{
+              textAlign: 'center',
+              marginTop: '20px',
+              paddingTop: '16px',
+              borderTop: '1px solid var(--border-subtle)',
+              fontSize: '14px',
+              color: 'var(--text-secondary)'
+            }}
+          >
             Back to{' '}
-            <Link to="/login" style={{ color: 'var(--primary-600)', fontWeight: 700 }}>
-              Sign In
+            <Link to="/login" style={{ color: 'var(--color-primary)', fontWeight: 500 }}>
+              Login
             </Link>
           </div>
         </Card>
@@ -124,4 +134,3 @@ export const ResetPasswordPage = () => {
 };
 
 export default ResetPasswordPage;
-

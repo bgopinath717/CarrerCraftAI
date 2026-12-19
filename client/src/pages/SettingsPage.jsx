@@ -42,7 +42,7 @@ export const SettingsPage = () => {
 
       const res = await apiService.updateSettings(payload);
       if (res.success) {
-        addToast('Preferences and account profile saved to database!', 'success');
+        addToast('Preferences saved', 'success');
       } else {
         addToast(res.message || 'Failed to update settings', 'danger');
       }
@@ -69,7 +69,7 @@ export const SettingsPage = () => {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem', maxWidth: '800px' }}>
       <div>
-        <h1 style={{ fontSize: '1.75rem', fontWeight: 800, color: 'var(--color-dark-blue)', marginBottom: '0.5rem' }}>
+        <h1 style={{ fontSize: '1.75rem', fontWeight: 500, color: 'var(--color-dark-blue)', marginBottom: '0.5rem' }}>
           Account Settings & Preferences
         </h1>
         <p style={{ color: 'var(--text-secondary)' }}>
@@ -81,7 +81,7 @@ export const SettingsPage = () => {
       <Card style={{ padding: '1.75rem', display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', borderBottom: '1px solid var(--border-color)', paddingBottom: '1rem' }}>
           <User size={20} color="var(--primary-600)" />
-          <h2 style={{ fontSize: '1.125rem', fontWeight: 700, margin: 0 }}>Personal Profile</h2>
+          <h2 style={{ fontSize: '1.125rem', fontWeight: 500, margin: 0 }}>Personal Profile</h2>
         </div>
 
         <div className="grid-2" style={{ gap: '1.25rem' }}>
@@ -124,7 +124,7 @@ export const SettingsPage = () => {
       <Card style={{ padding: '1.75rem', display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', borderBottom: '1px solid var(--border-color)', paddingBottom: '1rem' }}>
           <Shield size={20} color="var(--primary-600)" />
-          <h2 style={{ fontSize: '1.125rem', fontWeight: 700, margin: 0 }}>Privacy & Notification Preferences</h2>
+          <h2 style={{ fontSize: '1.125rem', fontWeight: 500, margin: 0 }}>Privacy & Notification Preferences</h2>
         </div>
 
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '0.5rem 0' }}>
@@ -166,7 +166,7 @@ export const SettingsPage = () => {
 
       {/* Session & Account Management */}
       <Card style={{ padding: '1.75rem', border: '1px solid #ef444440', background: 'rgba(239, 68, 68, 0.02)', display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
-        <h3 style={{ fontSize: '1.125rem', fontWeight: 700, color: '#ef4444', margin: 0 }}>Session & Workspace</h3>
+        <h3 style={{ fontSize: '1.125rem', fontWeight: 500, color: 'var(--color-danger)', margin: 0 }}>Session & Workspace</h3>
 
         <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '1rem' }}>
           <div>

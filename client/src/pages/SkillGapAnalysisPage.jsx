@@ -163,7 +163,7 @@ export const SkillGapAnalysisPage = () => {
 
     if (newStatus === 'completed') {
       confetti({ particleCount: 40, spread: 45, origin: { y: 0.6 } });
-      addToast(`Marked ${skillName} as Completed. Coverage updated!`, 'success');
+      addToast(`Marked ${skillName} as completed`, 'success');
     } else if (newStatus === 'learning') {
       addToast(`Marked ${skillName} as In-Progress (Learning).`, 'info');
     } else {
@@ -245,7 +245,7 @@ export const SkillGapAnalysisPage = () => {
           <div>
             <h1 style={{
               fontSize: '1.5rem',
-              fontWeight: 800,
+              fontWeight: 500,
               color: 'var(--color-dark-blue)',
               margin: '0 0 0.2rem 0',
               lineHeight: 1.2
@@ -290,7 +290,7 @@ export const SkillGapAnalysisPage = () => {
                 width: '100%',
                 padding: '0.4rem 0.6rem',
                 fontSize: '0.8125rem',
-                fontWeight: 700,
+                fontWeight: 500,
                 color: 'var(--color-dark-blue)',
                 borderRadius: 'var(--radius-sm)',
                 border: '1px solid var(--border-color)',
@@ -383,14 +383,14 @@ export const SkillGapAnalysisPage = () => {
           <div style={{ fontSize: '0.75rem', fontWeight: 600, color: 'var(--text-secondary)' }}>
             Skills Matched
           </div>
-          <div style={{ fontSize: '1.375rem', fontWeight: 800, color: '#16A34A', display: 'flex', alignItems: 'baseline', gap: '0.35rem', marginTop: '0.15rem' }}>
+          <div style={{ fontSize: '1.375rem', fontWeight: 500, color: '#16A34A', display: 'flex', alignItems: 'baseline', gap: '0.35rem', marginTop: '0.15rem' }}>
             {metrics.matched}
             <span style={{ fontSize: '0.75rem', fontWeight: 600, color: 'var(--text-muted)' }}>
               of {metrics.totalSkills} skills
             </span>
           </div>
           <div style={{ fontSize: '0.6875rem', color: '#16A34A', marginTop: '0.15rem', fontWeight: 600 }}>
-            ✓ Verified in profile
+            Verified in profile
           </div>
         </div>
 
@@ -405,7 +405,7 @@ export const SkillGapAnalysisPage = () => {
           <div style={{ fontSize: '0.75rem', fontWeight: 600, color: 'var(--text-secondary)' }}>
             Skills to Improve
           </div>
-          <div style={{ fontSize: '1.375rem', fontWeight: 800, color: 'var(--color-primary)', display: 'flex', alignItems: 'baseline', gap: '0.35rem', marginTop: '0.15rem' }}>
+          <div style={{ fontSize: '1.375rem', fontWeight: 500, color: 'var(--color-primary)', display: 'flex', alignItems: 'baseline', gap: '0.35rem', marginTop: '0.15rem' }}>
             {metrics.toImprove}
             <span style={{ fontSize: '0.75rem', fontWeight: 600, color: 'var(--text-muted)' }}>
               needing depth
@@ -427,7 +427,7 @@ export const SkillGapAnalysisPage = () => {
           <div style={{ fontSize: '0.75rem', fontWeight: 600, color: 'var(--text-secondary)' }}>
             Missing Skills
           </div>
-          <div style={{ fontSize: '1.375rem', fontWeight: 800, color: '#D97706', display: 'flex', alignItems: 'baseline', gap: '0.35rem', marginTop: '0.15rem' }}>
+          <div style={{ fontSize: '1.375rem', fontWeight: 500, color: '#D97706', display: 'flex', alignItems: 'baseline', gap: '0.35rem', marginTop: '0.15rem' }}>
             {metrics.missing}
             <span style={{ fontSize: '0.75rem', fontWeight: 600, color: 'var(--text-muted)' }}>
               not detected
@@ -450,7 +450,7 @@ export const SkillGapAnalysisPage = () => {
             <span style={{ fontSize: '0.75rem', fontWeight: 600, color: 'var(--text-secondary)' }}>
               Overall Skill Coverage
             </span>
-            <span style={{ fontSize: '1.125rem', fontWeight: 800, color: 'var(--color-dark-blue)' }}>
+            <span style={{ fontSize: '1.125rem', fontWeight: 500, color: 'var(--color-dark-blue)' }}>
               {metrics.coveragePercent}%
             </span>
           </div>
@@ -492,9 +492,9 @@ export const SkillGapAnalysisPage = () => {
             background: activeTab === 'matrix' ? 'var(--color-primary)' : 'transparent',
             color: activeTab === 'matrix' ? '#FFFFFF' : 'var(--text-secondary)',
             fontSize: '0.8125rem',
-            fontWeight: 700,
+            fontWeight: 500,
             cursor: 'pointer',
-            transition: 'all 0.15s ease'
+            transition: 'border-color var(--transition-fast), background-color var(--transition-fast), color var(--transition-fast)'
           }}
         >
           <Table size={14} />
@@ -522,9 +522,9 @@ export const SkillGapAnalysisPage = () => {
             background: activeTab === 'roadmap' ? 'var(--color-primary)' : 'transparent',
             color: activeTab === 'roadmap' ? '#FFFFFF' : 'var(--text-secondary)',
             fontSize: '0.8125rem',
-            fontWeight: 700,
+            fontWeight: 500,
             cursor: 'pointer',
-            transition: 'all 0.15s ease'
+            transition: 'border-color var(--transition-fast), background-color var(--transition-fast), color var(--transition-fast)'
           }}
         >
           <ListTodo size={14} />
@@ -552,9 +552,9 @@ export const SkillGapAnalysisPage = () => {
             background: activeTab === 'projects' ? 'var(--color-primary)' : 'transparent',
             color: activeTab === 'projects' ? '#FFFFFF' : 'var(--text-secondary)',
             fontSize: '0.8125rem',
-            fontWeight: 700,
+            fontWeight: 500,
             cursor: 'pointer',
-            transition: 'all 0.15s ease'
+            transition: 'border-color var(--transition-fast), background-color var(--transition-fast), color var(--transition-fast)'
           }}
         >
           <Rocket size={14} />
@@ -606,7 +606,7 @@ export const SkillGapAnalysisPage = () => {
                       fontSize: '0.6875rem',
                       color: 'var(--color-primary)',
                       textDecoration: 'none',
-                      fontWeight: 700,
+                      fontWeight: 500,
                       display: 'inline-flex',
                       alignItems: 'center',
                       gap: '0.2rem'
@@ -619,7 +619,7 @@ export const SkillGapAnalysisPage = () => {
                   onClick={() => handleSetSkillStatus(nextAction.skill, 'completed')}
                   style={{
                     fontSize: '0.6875rem',
-                    fontWeight: 700,
+                    fontWeight: 500,
                     padding: '0.2rem 0.55rem',
                     borderRadius: '4px',
                     border: '1px solid var(--color-primary)',
@@ -652,7 +652,7 @@ export const SkillGapAnalysisPage = () => {
                   style={{
                     padding: '0.35rem 0.65rem',
                     fontSize: '0.75rem',
-                    fontWeight: 700,
+                    fontWeight: 500,
                     borderRadius: 'var(--radius-sm)',
                     border: `1px solid ${statusFilter === 'gaps' ? 'var(--color-primary)' : 'var(--border-color)'}`,
                     background: statusFilter === 'gaps' ? 'var(--primary-50)' : 'transparent',
@@ -668,7 +668,7 @@ export const SkillGapAnalysisPage = () => {
                   style={{
                     padding: '0.35rem 0.65rem',
                     fontSize: '0.75rem',
-                    fontWeight: 700,
+                    fontWeight: 500,
                     borderRadius: 'var(--radius-sm)',
                     border: `1px solid ${statusFilter === 'high' ? '#DC2626' : 'var(--border-color)'}`,
                     background: statusFilter === 'high' ? '#FEF2F2' : 'transparent',
@@ -684,7 +684,7 @@ export const SkillGapAnalysisPage = () => {
                   style={{
                     padding: '0.35rem 0.65rem',
                     fontSize: '0.75rem',
-                    fontWeight: 700,
+                    fontWeight: 500,
                     borderRadius: 'var(--radius-sm)',
                     border: `1px solid ${statusFilter === 'matched' ? '#16A34A' : 'var(--border-color)'}`,
                     background: statusFilter === 'matched' ? '#F0FDF4' : 'transparent',
@@ -700,7 +700,7 @@ export const SkillGapAnalysisPage = () => {
                   style={{
                     padding: '0.35rem 0.65rem',
                     fontSize: '0.75rem',
-                    fontWeight: 700,
+                    fontWeight: 500,
                     borderRadius: 'var(--radius-sm)',
                     border: `1px solid ${statusFilter === 'all' ? 'var(--color-dark-blue)' : 'var(--border-color)'}`,
                     background: statusFilter === 'all' ? '#F1F5F9' : 'transparent',
@@ -758,12 +758,12 @@ export const SkillGapAnalysisPage = () => {
               <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.8125rem' }}>
                 <thead>
                   <tr style={{ background: 'var(--bg-surface-subtle)', borderBottom: '1px solid var(--border-color)' }}>
-                    <th style={{ padding: '0.65rem 0.85rem', textAlign: 'left', fontWeight: 700, color: 'var(--color-dark-blue)' }}>Skill & Category</th>
-                    <th style={{ padding: '0.65rem 0.85rem', textAlign: 'left', fontWeight: 700, color: 'var(--color-dark-blue)' }}>Your Level</th>
-                    <th style={{ padding: '0.65rem 0.85rem', textAlign: 'left', fontWeight: 700, color: 'var(--color-dark-blue)' }}>Required</th>
-                    <th style={{ padding: '0.65rem 0.85rem', textAlign: 'left', fontWeight: 700, color: 'var(--color-dark-blue)' }}>Skill Gap</th>
-                    <th style={{ padding: '0.65rem 0.85rem', textAlign: 'left', fontWeight: 700, color: 'var(--color-dark-blue)' }}>Priority</th>
-                    <th style={{ padding: '0.65rem 0.85rem', textAlign: 'right', fontWeight: 700, color: 'var(--color-dark-blue)' }}>Action / Details</th>
+                    <th style={{ padding: '0.65rem 0.85rem', textAlign: 'left', fontWeight: 500, color: 'var(--color-dark-blue)' }}>Skill & Category</th>
+                    <th style={{ padding: '0.65rem 0.85rem', textAlign: 'left', fontWeight: 500, color: 'var(--color-dark-blue)' }}>Your Level</th>
+                    <th style={{ padding: '0.65rem 0.85rem', textAlign: 'left', fontWeight: 500, color: 'var(--color-dark-blue)' }}>Required</th>
+                    <th style={{ padding: '0.65rem 0.85rem', textAlign: 'left', fontWeight: 500, color: 'var(--color-dark-blue)' }}>Skill Gap</th>
+                    <th style={{ padding: '0.65rem 0.85rem', textAlign: 'left', fontWeight: 500, color: 'var(--color-dark-blue)' }}>Priority</th>
+                    <th style={{ padding: '0.65rem 0.85rem', textAlign: 'right', fontWeight: 500, color: 'var(--color-dark-blue)' }}>Action / Details</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -801,7 +801,7 @@ export const SkillGapAnalysisPage = () => {
                                   <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#CBD5E1', display: 'inline-block' }} />
                                 )}
                                 <div>
-                                  <span style={{ fontWeight: 700 }}>{row.skill}</span>
+                                  <span style={{ fontWeight: 500 }}>{row.skill}</span>
                                   {row.category && (
                                     <span style={{
                                       marginLeft: '0.4rem',
@@ -832,7 +832,7 @@ export const SkillGapAnalysisPage = () => {
                             {/* Gap */}
                             <td style={{ padding: '0.65rem 0.85rem' }}>
                               <span style={{
-                                fontWeight: 700,
+                                fontWeight: 500,
                                 fontSize: '0.75rem',
                                 padding: '0.15rem 0.45rem',
                                 borderRadius: '4px',
@@ -846,7 +846,7 @@ export const SkillGapAnalysisPage = () => {
                             {/* Priority */}
                             <td style={{ padding: '0.65rem 0.85rem' }}>
                               <span style={{
-                                fontWeight: 700,
+                                fontWeight: 500,
                                 fontSize: '0.75rem',
                                 color: row.priority === 'High' ? '#DC2626' : row.priority === 'Medium' ? '#D97706' : 'var(--text-secondary)'
                               }}>
@@ -883,7 +883,7 @@ export const SkillGapAnalysisPage = () => {
                                   }}
                                   style={{
                                     fontSize: '0.6875rem',
-                                    fontWeight: 700,
+                                    fontWeight: 500,
                                     padding: '0.2rem 0.5rem',
                                     borderRadius: '4px',
                                     border: `1px solid ${isCompleted ? '#16A34A' : 'var(--color-primary)'}`,
@@ -959,7 +959,7 @@ export const SkillGapAnalysisPage = () => {
                                         }}
                                         style={{
                                           fontSize: '0.6875rem',
-                                          fontWeight: 700,
+                                          fontWeight: 500,
                                           padding: '0.2rem 0.5rem',
                                           borderRadius: '4px',
                                           border: '1px solid #16A34A',
@@ -968,7 +968,7 @@ export const SkillGapAnalysisPage = () => {
                                           cursor: 'pointer'
                                         }}
                                       >
-                                        {isCompleted ? '✓ Completed' : 'Mark Completed'}
+                                        {isCompleted ? 'Completed' : 'Mark Completed'}
                                       </button>
                                     </div>
                                   </div>
@@ -1005,14 +1005,14 @@ export const SkillGapAnalysisPage = () => {
           }}>
             <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem' }}>
               <div>
-                <h2 style={{ fontSize: '1.05rem', fontWeight: 800, color: 'var(--color-dark-blue)', margin: 0 }}>
+                <h2 style={{ fontSize: '1.05rem', fontWeight: 500, color: 'var(--color-dark-blue)', margin: 0 }}>
                   4-Phase Actionable Learning Roadmap for {currentRole?.title}
                 </h2>
                 <span style={{ fontSize: '0.75rem', color: 'var(--text-secondary)' }}>
                   Complete milestone tasks sequentially to close your identified skill gaps.
                 </span>
               </div>
-              <div style={{ fontSize: '0.8125rem', fontWeight: 700, color: 'var(--color-dark-blue)' }}>
+              <div style={{ fontSize: '0.8125rem', fontWeight: 500, color: 'var(--color-dark-blue)' }}>
                 {analysisData?.completedTasksCount || 0} / {analysisData?.totalTasksCount || 0} Tasks Completed ({analysisData?.roadmapPercent || 0}%)
               </div>
             </div>
@@ -1042,7 +1042,7 @@ export const SkillGapAnalysisPage = () => {
                   }}
                 >
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: '0.25rem' }}>
-                    <h3 style={{ fontSize: '0.875rem', fontWeight: 800, color: 'var(--color-dark-blue)', margin: 0 }}>
+                    <h3 style={{ fontSize: '0.875rem', fontWeight: 500, color: 'var(--color-dark-blue)', margin: 0 }}>
                       {phase.name}
                     </h3>
                     <span style={{ fontSize: '0.6875rem', color: 'var(--text-muted)' }}>
@@ -1124,7 +1124,7 @@ export const SkillGapAnalysisPage = () => {
             <div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', marginBottom: '0.5rem' }}>
                 <BookOpen size={15} color="var(--color-primary)" />
-                <h3 style={{ fontSize: '0.875rem', fontWeight: 800, color: 'var(--color-dark-blue)', margin: 0 }}>
+                <h3 style={{ fontSize: '0.875rem', fontWeight: 500, color: 'var(--color-dark-blue)', margin: 0 }}>
                   Recommended Courses & Tutorials
                 </h3>
               </div>
@@ -1143,7 +1143,7 @@ export const SkillGapAnalysisPage = () => {
                     }}
                   >
                     <div>
-                      <div style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--color-dark-blue)' }}>
+                      <div style={{ fontSize: '0.75rem', fontWeight: 500, color: 'var(--color-dark-blue)' }}>
                         {crs.title}
                       </div>
                       <div style={{ fontSize: '0.6875rem', color: 'var(--text-muted)' }}>
@@ -1169,7 +1169,7 @@ export const SkillGapAnalysisPage = () => {
             <div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', marginBottom: '0.5rem' }}>
                 <Award size={15} color="#16A34A" />
-                <h3 style={{ fontSize: '0.875rem', fontWeight: 800, color: 'var(--color-dark-blue)', margin: 0 }}>
+                <h3 style={{ fontSize: '0.875rem', fontWeight: 500, color: 'var(--color-dark-blue)', margin: 0 }}>
                   Industry Certifications for {currentRole?.title}
                 </h3>
               </div>
@@ -1188,7 +1188,7 @@ export const SkillGapAnalysisPage = () => {
                     }}
                   >
                     <CheckCircle2 size={13} color="#16A34A" style={{ flexShrink: 0 }} />
-                    <span style={{ fontSize: '0.75rem', fontWeight: 700, color: '#166534' }}>
+                    <span style={{ fontSize: '0.75rem', fontWeight: 500, color: '#166534' }}>
                       {cert}
                     </span>
                   </div>
@@ -1213,7 +1213,7 @@ export const SkillGapAnalysisPage = () => {
           gap: '0.85rem'
         }}>
           <div>
-            <h2 style={{ fontSize: '1.05rem', fontWeight: 800, color: 'var(--color-dark-blue)', margin: 0 }}>
+            <h2 style={{ fontSize: '1.05rem', fontWeight: 500, color: 'var(--color-dark-blue)', margin: 0 }}>
               Role-Specific Project Deliverables
             </h2>
             <span style={{ fontSize: '0.75rem', color: 'var(--text-secondary)' }}>
@@ -1243,7 +1243,7 @@ export const SkillGapAnalysisPage = () => {
                       <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', marginBottom: '0.2rem' }}>
                         <span style={{
                           fontSize: '0.6875rem',
-                          fontWeight: 700,
+                          fontWeight: 500,
                           color: 'var(--color-primary)',
                           background: 'var(--primary-100)',
                           padding: '0.1rem 0.4rem',
@@ -1255,7 +1255,7 @@ export const SkillGapAnalysisPage = () => {
                           {proj.duration}
                         </span>
                       </div>
-                      <h3 style={{ fontSize: '0.9375rem', fontWeight: 800, color: 'var(--color-dark-blue)', margin: 0 }}>
+                      <h3 style={{ fontSize: '0.9375rem', fontWeight: 500, color: 'var(--color-dark-blue)', margin: 0 }}>
                         {proj.title}
                       </h3>
                     </div>
@@ -1282,7 +1282,7 @@ export const SkillGapAnalysisPage = () => {
                   </p>
 
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.3rem', alignItems: 'center' }}>
-                    <span style={{ fontSize: '0.6875rem', fontWeight: 700, color: 'var(--text-muted)' }}>
+                    <span style={{ fontSize: '0.6875rem', fontWeight: 500, color: 'var(--text-muted)' }}>
                       Skills Demonstrated:
                     </span>
                     {proj.skills.map((sk, idx) => (
@@ -1315,7 +1315,7 @@ export const SkillGapAnalysisPage = () => {
                       flexDirection: 'column',
                       gap: '0.35rem'
                     }}>
-                      <div style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--color-dark-blue)' }}>
+                      <div style={{ fontSize: '0.75rem', fontWeight: 500, color: 'var(--color-dark-blue)' }}>
                         Step-by-Step Deliverable Plan:
                       </div>
                       <ol style={{ margin: 0, paddingLeft: '1.25rem', fontSize: '0.75rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>

@@ -5,8 +5,8 @@ export const Button = ({
   children,
   to,
   href,
-  variant = 'primary', // 'primary' | 'secondary' | 'outline' | 'danger' | 'ghost'
-  size = 'md', // 'sm' | 'md' | 'lg'
+  variant = 'primary',
+  size = 'md',
   icon: Icon,
   loading = false,
   disabled = false,
@@ -21,19 +21,30 @@ export const Button = ({
     lg: 'btn-lg'
   };
 
-  const combinedClassName = `btn btn-${variant} ${sizeClasses[size] || ''} ${className}`;
+  const combinedClassName = `btn btn-${variant} ${sizeClasses[size] || ''} ${className}`.trim();
 
   const renderIcon = () => {
     if (loading) {
       return (
-        <span className="spinner-border animate-spin inline-block w-4 h-4 border-2 border-current border-t-transparent rounded-full" />
+        <span
+          aria-hidden="true"
+          style={{
+            display: 'inline-block',
+            width: size === 'sm' ? '14px' : '16px',
+            height: size === 'sm' ? '14px' : '16px',
+            border: '1.5px solid currentColor',
+            borderTopColor: 'transparent',
+            borderRadius: '50%',
+            animation: 'spinSlow 0.8s linear infinite'
+          }}
+        />
       );
     }
     if (!Icon) return null;
     if (React.isValidElement(Icon)) {
       return Icon;
     }
-    return <Icon size={size === 'sm' ? 14 : size === 'lg' ? 20 : 16} />;
+    return <Icon size={16} strokeWidth={1.5} />;
   };
 
   const content = (

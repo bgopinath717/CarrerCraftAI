@@ -37,7 +37,7 @@ export const ProfilePage = () => {
 
   const handleSave = () => {
     updateProfile(formData);
-    addToast('Profile saved successfully!', 'success');
+    addToast('Profile saved', 'success');
   };
 
   const handleReset = () => {
@@ -66,7 +66,7 @@ export const ProfilePage = () => {
       {/* Top Header */}
       <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '1rem' }}>
         <div>
-          <h1 style={{ fontSize: '1.75rem', fontWeight: 800 }}>Profile Management</h1>
+          <h1 style={{ fontSize: '1.75rem', fontWeight: 500 }}>Profile Management</h1>
           <p style={{ fontSize: '0.875rem', color: 'var(--text-secondary)' }}>
             Manage your credentials, tech stack, and career information across all generated documents.
           </p>
@@ -84,7 +84,7 @@ export const ProfilePage = () => {
 
       {/* Profile Completion Bar */}
       <Card elevated style={{ padding: '1.25rem 1.5rem', display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.875rem', fontWeight: 700 }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.875rem', fontWeight: 500 }}>
           <span>Career Profile Completion: {completionPercentage}%</span>
           <span className="badge badge-primary">{completionPercentage === 100 ? 'All Set' : 'In Progress'}</span>
         </div>
@@ -115,7 +115,7 @@ export const ProfilePage = () => {
         {activeTab === 'personal' && (
           <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
             <div>
-              <h3 style={{ fontSize: '1.125rem', fontWeight: 700, marginBottom: '1.25rem' }}>Personal Information</h3>
+              <h3 style={{ fontSize: '1.125rem', fontWeight: 500, marginBottom: '1.25rem' }}>Personal Information</h3>
               <div className="grid-2">
                 <div>
                   <label className="input-label">Full Name</label>
@@ -193,7 +193,7 @@ export const ProfilePage = () => {
             </div>
 
             <div style={{ borderTop: '1px solid var(--border-color)', paddingTop: '1.5rem' }}>
-              <h3 style={{ fontSize: '1.125rem', fontWeight: 700, marginBottom: '1.25rem' }}>Career Positioning</h3>
+              <h3 style={{ fontSize: '1.125rem', fontWeight: 500, marginBottom: '1.25rem' }}>Career Positioning</h3>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
                 <div>
                   <label className="input-label">Target Job Role</label>
@@ -231,7 +231,7 @@ export const ProfilePage = () => {
         {/* 2. SKILLS */}
         {activeTab === 'skills' && (
           <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
-            <h3 style={{ fontSize: '1.125rem', fontWeight: 700 }}>Technical & Soft Skills Categorization</h3>
+            <h3 style={{ fontSize: '1.125rem', fontWeight: 500 }}>Technical & Soft Skills Categorization</h3>
             
             <div>
               <label className="input-label">Core Technical Skills (Comma separated)</label>
@@ -304,7 +304,7 @@ export const ProfilePage = () => {
         {activeTab === 'experience' && (
           <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <h3 style={{ fontSize: '1.125rem', fontWeight: 700 }}>Work Experience & Internships</h3>
+              <h3 style={{ fontSize: '1.125rem', fontWeight: 500 }}>Work Experience & Internships</h3>
               <Button
                 variant="secondary"
                 size="sm"
@@ -329,7 +329,7 @@ export const ProfilePage = () => {
             {(formData.experience || []).map((exp, idx) => (
               <div key={exp.id || idx} style={{ padding: '1.25rem', background: 'var(--bg-surface-subtle)', borderRadius: 'var(--radius-md)', display: 'flex', flexDirection: 'column', gap: '0.875rem' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                  <span style={{ fontWeight: 700 }}>Experience #{idx + 1}</span>
+                  <span style={{ fontWeight: 500 }}>Experience #{idx + 1}</span>
                   <button
                     onClick={() => {
                       const updated = formData.experience.filter((_, i) => i !== idx);
@@ -418,7 +418,7 @@ export const ProfilePage = () => {
         {activeTab === 'projects' && (
           <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <h3 style={{ fontSize: '1.125rem', fontWeight: 700 }}>Featured Projects</h3>
+              <h3 style={{ fontSize: '1.125rem', fontWeight: 500 }}>Featured Projects</h3>
               <Button
                 variant="secondary"
                 size="sm"
@@ -442,7 +442,7 @@ export const ProfilePage = () => {
             {(formData.projects || []).map((proj, idx) => (
               <div key={proj.id || idx} style={{ padding: '1.25rem', background: 'var(--bg-surface-subtle)', borderRadius: 'var(--radius-md)', display: 'flex', flexDirection: 'column', gap: '0.875rem' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                  <span style={{ fontWeight: 700 }}>Project #{idx + 1}</span>
+                  <span style={{ fontWeight: 500 }}>Project #{idx + 1}</span>
                   <button
                     onClick={() => {
                       const updated = formData.projects.filter((_, i) => i !== idx);
@@ -531,7 +531,7 @@ export const ProfilePage = () => {
         {activeTab === 'education' && (
           <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <h3 style={{ fontSize: '1.125rem', fontWeight: 700 }}>Education</h3>
+              <h3 style={{ fontSize: '1.125rem', fontWeight: 500 }}>Education</h3>
               <Button
                 variant="secondary"
                 size="sm"
@@ -556,7 +556,7 @@ export const ProfilePage = () => {
             {(formData.education || []).map((edu, idx) => (
               <div key={edu.id || idx} style={{ padding: '1.25rem', background: 'var(--bg-surface-subtle)', borderRadius: 'var(--radius-md)', display: 'flex', flexDirection: 'column', gap: '0.875rem' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                  <span style={{ fontWeight: 700 }}>Education #{idx + 1}</span>
+                  <span style={{ fontWeight: 500 }}>Education #{idx + 1}</span>
                   <button
                     onClick={() => {
                       const updated = formData.education.filter((_, i) => i !== idx);
@@ -644,7 +644,7 @@ export const ProfilePage = () => {
         {/* 6. CERTIFICATIONS & HONORS */}
         {activeTab === 'certifications' && (
           <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
-            <h3 style={{ fontSize: '1.125rem', fontWeight: 700 }}>Certifications & Honors</h3>
+            <h3 style={{ fontSize: '1.125rem', fontWeight: 500 }}>Certifications & Honors</h3>
             {(formData.certifications || []).map((cert, idx) => (
               <div key={cert.id || idx} className="grid-2" style={{ padding: '1rem', background: 'var(--bg-surface-subtle)', borderRadius: 'var(--radius-md)' }}>
                 <div>

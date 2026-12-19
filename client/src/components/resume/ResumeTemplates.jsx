@@ -4,8 +4,8 @@ import { GithubIcon, LinkedinIcon } from '../common/SocialIcons';
 import { useAuth } from '../../context/AuthContext';
 
 export const ResumeTemplate = ({ resume, template = 'classic-ats' }) => {
-  if (!resume) return null;
   const { user } = useAuth();
+  if (!resume) return null;
 
   const {
     personalInfo = {},
@@ -272,19 +272,19 @@ export const ResumeTemplate = ({ resume, template = 'classic-ats' }) => {
       {/* Clean guide on paper for newly created empty resumes */}
       {!summary && (!experience || experience.length === 0) && (!education || education.length === 0) && (!projects || projects.length === 0) && (!skills || Object.values(skills).flat().length === 0) && (
         <div className="no-print" style={{
-          padding: '2.5rem 1.5rem',
+          padding: '40px 24px',
           textAlign: 'center',
-          color: '#64748b',
-          border: '1.5px dashed #cbd5e1',
+          color: '#5F6878',
+          border: '1px dashed rgba(17, 24, 39, 0.16)',
           borderRadius: '8px',
-          marginTop: '2.5rem',
-          backgroundColor: '#f8fafc'
+          marginTop: '40px',
+          backgroundColor: '#F5F7FA'
         }}>
-          <p style={{ fontSize: '15px', fontWeight: 700, color: '#334155', marginBottom: '0.4rem', fontFamily: 'system-ui, sans-serif' }}>
-            Your Resume Canvas is Ready
+          <p style={{ fontSize: '15px', fontWeight: 500, color: '#111827', marginBottom: '6px', fontFamily: 'Plus Jakarta Sans, sans-serif' }}>
+            Your resume canvas is ready
           </p>
-          <p style={{ fontSize: '13px', color: '#64748b', maxWidth: '480px', margin: '0 auto', lineHeight: '1.5', fontFamily: 'system-ui, sans-serif' }}>
-            Use the form on the left to enter your Professional Summary, Work Experience, Education, and Skills. The preview updates instantly in real time.
+          <p style={{ fontSize: '13px', color: '#4B5565', maxWidth: '460px', margin: '0 auto', lineHeight: '1.5', fontFamily: 'Plus Jakarta Sans, sans-serif' }}>
+            Use the form on the left to enter your summary, experience, education, and skills. Changes preview live here.
           </p>
         </div>
       )}

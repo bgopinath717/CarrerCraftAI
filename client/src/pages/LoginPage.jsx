@@ -19,7 +19,6 @@ export const LoginPage = () => {
   const navigate = useNavigate();
   const { addToast } = useToast();
 
-  // Redirect to dashboard if already authenticated
   useEffect(() => {
     if (isAuthenticated) {
       navigate('/dashboard', { replace: true });
@@ -38,7 +37,7 @@ export const LoginPage = () => {
     setLoading(false);
 
     if (res.success) {
-      addToast(`Welcome back, ${res.user?.name || 'User'}!`, 'success');
+      addToast(`Signed in as ${res.user?.name || 'User'}`, 'success');
       navigate('/dashboard');
     } else {
       addToast(res.message || 'Invalid email or password', 'danger');
@@ -68,52 +67,51 @@ export const LoginPage = () => {
   return (
     <div
       style={{
-        minHeight: '80vh',
+        minHeight: 'calc(100vh - 64px)',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        padding: '2rem 1rem',
+        padding: '48px 16px',
+        backgroundColor: 'var(--bg-main)'
       }}
     >
-      <div style={{ width: '100%', maxWidth: '440px' }}>
-        {/* Header */}
-        <div style={{ textAlign: 'center', marginBottom: '2rem' }}>
+      <div style={{ width: '100%', maxWidth: '420px' }}>
+        <div style={{ textAlign: 'center', marginBottom: '24px' }}>
           <img
             src="/logo.png"
-            alt="CareerCraft AI Logo"
+            alt="CareerCraft AI"
             style={{
-              width: '3.5rem',
-              height: '3.5rem',
+              width: '44px',
+              height: '44px',
               objectFit: 'contain',
-              marginBottom: '1rem',
+              marginBottom: '16px'
             }}
           />
           <h1
             style={{
-              fontSize: '1.75rem',
-              fontWeight: 800,
-              marginBottom: '0.5rem',
-              color: 'var(--color-dark-blue)',
+              fontSize: '28px',
+              fontWeight: 500,
+              marginBottom: '8px',
+              color: 'var(--color-dark-blue)'
             }}
           >
             Welcome Back
           </h1>
-          <p style={{ fontSize: '0.875rem', color: 'var(--text-secondary)' }}>
+          <p style={{ fontSize: '14px', color: 'var(--text-secondary)', margin: 0 }}>
             Log in to manage your resumes, portfolio, and career plans.
           </p>
         </div>
 
-        {/* Form Card */}
-        <Card elevated style={{ padding: '2rem' }}>
-          <form onSubmit={handleLogin} style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
+        <Card elevated style={{ padding: '28px', borderRadius: 'var(--radius-xl)' }}>
+          <form onSubmit={handleLogin} style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
             <div>
               <label className="input-label">Email Address</label>
               <div style={{ position: 'relative', display: 'flex', alignItems: 'center' }}>
-                <Mail size={16} color="var(--text-muted)" style={{ position: 'absolute', left: '0.875rem' }} />
+                <Mail size={16} strokeWidth={1.5} color="var(--text-muted)" style={{ position: 'absolute', left: '12px', pointerEvents: 'none' }} />
                 <input
                   type="email"
                   className="input-field"
-                  style={{ paddingLeft: '2.5rem' }}
+                  style={{ paddingLeft: '36px' }}
                   placeholder="name@example.com"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
@@ -129,7 +127,7 @@ export const LoginPage = () => {
                   display: 'flex',
                   justifyContent: 'space-between',
                   alignItems: 'center',
-                  marginBottom: '0.375rem',
+                  marginBottom: '6px'
                 }}
               >
                 <label className="input-label" style={{ margin: 0 }}>
@@ -142,25 +140,25 @@ export const LoginPage = () => {
                     setShowForgotModal(true);
                   }}
                   style={{
-                    fontSize: '0.75rem',
-                    color: 'var(--primary-600)',
-                    fontWeight: 600,
+                    fontSize: '13px',
+                    color: 'var(--color-primary)',
+                    fontWeight: 500,
                     background: 'none',
                     border: 'none',
                     cursor: 'pointer',
-                    padding: 0,
+                    padding: 0
                   }}
                 >
-                  Forgot password?
+                  Forgot Password?
                 </button>
               </div>
               <div style={{ position: 'relative', display: 'flex', alignItems: 'center' }}>
-                <Lock size={16} color="var(--text-muted)" style={{ position: 'absolute', left: '0.875rem' }} />
+                <Lock size={16} strokeWidth={1.5} color="var(--text-muted)" style={{ position: 'absolute', left: '12px', pointerEvents: 'none' }} />
                 <input
                   type="password"
                   className="input-field"
-                  style={{ paddingLeft: '2.5rem' }}
-                  placeholder="••••••••"
+                  style={{ paddingLeft: '36px' }}
+                  placeholder="Enter password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   autoComplete="current-password"
@@ -169,16 +167,16 @@ export const LoginPage = () => {
               </div>
             </div>
 
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.8125rem' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '13px' }}>
               <input
                 type="checkbox"
                 id="remember"
                 checked={rememberMe}
                 onChange={(e) => setRememberMe(e.target.checked)}
-                style={{ cursor: 'pointer' }}
+                style={{ cursor: 'pointer', accentColor: 'var(--color-primary)' }}
               />
               <label htmlFor="remember" style={{ cursor: 'pointer', color: 'var(--text-secondary)' }}>
-                Remember me
+                Remember Me
               </label>
             </div>
 
@@ -188,7 +186,7 @@ export const LoginPage = () => {
               size="lg"
               loading={loading}
               icon={ArrowRight}
-              style={{ width: '100%', marginTop: '0.5rem' }}
+              style={{ width: '100%', marginTop: '8px' }}
             >
               Sign In to Dashboard
             </Button>
@@ -197,13 +195,15 @@ export const LoginPage = () => {
           <div
             style={{
               textAlign: 'center',
-              marginTop: '1.5rem',
-              fontSize: '0.875rem',
-              color: 'var(--text-secondary)',
+              marginTop: '20px',
+              paddingTop: '16px',
+              borderTop: '1px solid var(--border-subtle)',
+              fontSize: '14px',
+              color: 'var(--text-secondary)'
             }}
           >
             Don't have an account?{' '}
-            <Link to="/register" style={{ color: 'var(--primary-600)', fontWeight: 700 }}>
+            <Link to="/register" style={{ color: 'var(--color-primary)', fontWeight: 500 }}>
               Create Account
             </Link>
           </div>
@@ -213,59 +213,55 @@ export const LoginPage = () => {
       {/* Forgot Password Modal */}
       {showForgotModal && (
         <div
-          style={{
-            position: 'fixed',
-            inset: 0,
-            backgroundColor: 'rgba(0, 0, 0, 0.5)',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            padding: '1rem',
-            zIndex: 100,
-          }}
+          className="modal-overlay"
+          onClick={() => setShowForgotModal(false)}
         >
           <div
-            style={{
-              backgroundColor: '#FFFFFF',
-              borderRadius: '16px',
-              padding: '2rem',
-              maxWidth: '420px',
-              width: '100%',
-              boxShadow: 'var(--shadow-xl)',
-            }}
+            className="modal-content"
+            style={{ maxWidth: '420px', padding: '24px' }}
+            onClick={(e) => e.stopPropagation()}
           >
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
-              <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--color-dark-blue)', margin: 0 }}>
-                Reset Your Password
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px' }}>
+              <h3 style={{ fontSize: '18px', fontWeight: 500, color: 'var(--text-primary)', margin: 0 }}>
+                Reset your password
               </h3>
               <button
                 onClick={() => setShowForgotModal(false)}
-                style={{ border: 'none', background: 'none', cursor: 'pointer', color: 'var(--text-muted)' }}
+                aria-label="Close modal"
+                className="btn-ghost"
+                style={{
+                  border: 'none',
+                  cursor: 'pointer',
+                  color: 'var(--text-muted)',
+                  padding: '6px',
+                  borderRadius: 'var(--radius-sm)',
+                  display: 'inline-flex'
+                }}
               >
-                <X size={20} />
+                <X size={18} strokeWidth={1.5} />
               </button>
             </div>
-            <p style={{ fontSize: '0.875rem', color: 'var(--text-secondary)', marginBottom: '1.25rem' }}>
-              Enter your registered email address and we will send you instructions to reset your password.
+            <p style={{ fontSize: '14px', color: 'var(--text-secondary)', marginBottom: '20px', lineHeight: 1.5 }}>
+              Enter your registered email address and we will send instructions to reset your password.
             </p>
-            <form onSubmit={handleForgotPassword} style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+            <form onSubmit={handleForgotPassword} style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
               <div>
                 <label className="input-label">Email Address</label>
                 <input
                   type="email"
                   className="input-field"
-                  placeholder="your.email@example.com"
+                  placeholder="name@example.com"
                   value={forgotEmail}
                   onChange={(e) => setForgotEmail(e.target.value)}
                   required
                 />
               </div>
-              <div style={{ display: 'flex', gap: '0.75rem', justifyContent: 'flex-end', marginTop: '0.5rem' }}>
-                <Button variant="ghost" type="button" onClick={() => setShowForgotModal(false)}>
+              <div style={{ display: 'flex', gap: '8px', justifyContent: 'flex-end', marginTop: '4px' }}>
+                <Button variant="secondary" type="button" onClick={() => setShowForgotModal(false)}>
                   Cancel
                 </Button>
                 <Button variant="primary" type="submit" loading={forgotLoading}>
-                  Send Reset Link
+                  Send reset link
                 </Button>
               </div>
             </form>

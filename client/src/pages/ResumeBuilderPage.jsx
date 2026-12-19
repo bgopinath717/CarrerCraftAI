@@ -4,7 +4,7 @@ import { useProfile } from '../context/ProfileContext';
 import ResumeEditor from '../components/resume/ResumeEditor';
 import ResumePreview from '../components/resume/ResumePreview';
 import { useToast } from '../components/common/Toast';
-import { Eye, Edit3, Sparkles } from 'lucide-react';
+import { Eye, Edit3 } from 'lucide-react';
 
 export const ResumeBuilderPage = () => {
   const { resumes, saveResume, createNewResume } = useResume();
@@ -48,7 +48,7 @@ export const ResumeBuilderPage = () => {
     if (activeResume) {
       const saved = saveResume(activeResume);
       setActiveResume(saved);
-      addToast('Resume saved successfully with updated ATS score!', 'success');
+      addToast('Resume saved', 'success');
     }
   };
 

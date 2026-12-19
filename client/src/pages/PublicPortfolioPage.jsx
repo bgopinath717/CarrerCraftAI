@@ -3,7 +3,7 @@ import { useParams, Link } from 'react-router-dom';
 import {
   Mail,
   ExternalLink,
-  Sparkles,
+  Globe,
   Briefcase,
   GraduationCap,
   Award,
@@ -56,59 +56,59 @@ export const PublicPortfolioPage = () => {
 
   const THEME_PALETTES = {
     'tech-blue': {
-      bg: '#F0F9FF',
+      bg: '#F5F7FA',
       surface: '#FFFFFF',
-      border: '#DCEAF5',
-      text: '#1E293B',
-      textMuted: '#64748B',
-      accent: '#079FE8',
-      darkBlue: '#073B68',
-      heroGrad: 'linear-gradient(135deg, #073B68 0%, #079FE8 100%)',
-      cardSubtle: '#F8FAFC'
+      border: 'rgba(17, 24, 39, 0.08)',
+      text: '#111827',
+      textMuted: '#5F6878',
+      accent: '#146CA0',
+      darkBlue: '#0B3A5B',
+      heroGrad: '#0B3A5B',
+      cardSubtle: '#ECEFF4'
     },
     'minimal-light': {
       bg: '#FAFAFA',
       surface: '#FFFFFF',
-      border: '#E2E8F0',
-      text: '#0F172A',
-      textMuted: '#64748B',
-      accent: '#2563EB',
-      darkBlue: '#1E293B',
-      heroGrad: 'linear-gradient(135deg, #1E293B 0%, #475569 100%)',
-      cardSubtle: '#F1F5F9'
+      border: 'rgba(23, 23, 23, 0.08)',
+      text: '#171717',
+      textMuted: '#525252',
+      accent: '#171717',
+      darkBlue: '#171717',
+      heroGrad: '#171717',
+      cardSubtle: '#F4F4F5'
     },
     'navy-pro': {
-      bg: '#051329',
-      surface: '#0B1E38',
-      border: '#163156',
-      text: '#F8FAFC',
-      textMuted: '#94A3B8',
-      accent: '#38C5F5',
-      darkBlue: '#F1F5F9',
-      heroGrad: 'linear-gradient(135deg, #079FE8 0%, #38C5F5 100%)',
-      cardSubtle: '#08172E'
+      bg: '#0B0D14',
+      surface: '#11141C',
+      border: 'rgba(238, 240, 245, 0.08)',
+      text: '#EEF0F5',
+      textMuted: '#A3A9B8',
+      accent: '#4A94BE',
+      darkBlue: '#EEF0F5',
+      heroGrad: '#1A1E28',
+      cardSubtle: '#1A1E28'
     },
     'royal-azure': {
       bg: '#071F38',
       surface: '#0B2D52',
-      border: '#13467B',
+      border: 'rgba(240, 249, 255, 0.1)',
       text: '#F0F9FF',
-      textMuted: '#93C5FD',
+      textMuted: '#A9C8E4',
       accent: '#38BDF8',
       darkBlue: '#FFFFFF',
-      heroGrad: 'linear-gradient(135deg, #0284C7 0%, #38BDF8 100%)',
+      heroGrad: '#13467B',
       cardSubtle: '#092442'
     },
     'tech-dark': {
-      bg: '#0B0F19',
-      surface: '#111827',
-      border: '#1F2937',
-      text: '#F9FAFB',
-      textMuted: '#9CA3AF',
-      accent: '#6366F1',
-      darkBlue: '#F3F4F6',
-      heroGrad: 'linear-gradient(135deg, #4F46E5 0%, #818CF8 100%)',
-      cardSubtle: '#0F172A'
+      bg: '#141415',
+      surface: '#19191B',
+      border: 'rgba(237, 237, 237, 0.08)',
+      text: '#EDEDED',
+      textMuted: '#A1A1A6',
+      accent: '#EDEDED',
+      darkBlue: '#EDEDED',
+      heroGrad: '#232325',
+      cardSubtle: '#232325'
     }
   };
 
@@ -144,7 +144,7 @@ export const PublicPortfolioPage = () => {
           backgroundColor: '#F8FAFC',
         }}
       >
-        <h1 style={{ fontSize: '2rem', fontWeight: 800, color: '#0B3A5B', marginBottom: '0.75rem' }}>
+        <h1 style={{ fontSize: '2rem', fontWeight: 500, color: '#0B3A5B', marginBottom: '0.75rem' }}>
           Portfolio Not Found
         </h1>
         <p style={{ color: '#64748B', maxWidth: '440px', marginBottom: '1.5rem' }}>
@@ -202,8 +202,7 @@ export const PublicPortfolioPage = () => {
         position: 'sticky',
         top: 0,
         zIndex: 50,
-        backgroundColor: `${themeStyles.surface}dd`,
-        backdropFilter: 'blur(12px)',
+        backgroundColor: themeStyles.surface,
         borderBottom: `1px solid ${themeStyles.border}`,
         padding: '1rem 2rem',
         display: 'flex',
@@ -215,17 +214,17 @@ export const PublicPortfolioPage = () => {
             width: '2.25rem',
             height: '2.25rem',
             borderRadius: '50%',
-            background: themeStyles.heroGrad || 'linear-gradient(135deg, #073B68, #079FE8)',
+            background: themeStyles.heroGrad || '#0B3A5B',
             color: '#fff',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            fontWeight: 800,
+            fontWeight: 500,
             fontSize: '0.9375rem'
           }}>
             {getInitials(displayName)}
           </div>
-          <span style={{ fontWeight: 800, fontSize: '1.125rem' }}>
+          <span style={{ fontWeight: 500, fontSize: '1.125rem' }}>
             {displayName}
           </span>
         </div>
@@ -240,7 +239,7 @@ export const PublicPortfolioPage = () => {
         </div>
 
         <Link to="/dashboard">
-          <Button variant="primary" size="sm" icon={Sparkles}>
+          <Button variant="primary" size="sm" icon={Globe}>
             Built on CareerCraft AI
           </Button>
         </Link>
@@ -252,25 +251,24 @@ export const PublicPortfolioPage = () => {
           width: '6.5rem',
           height: '6.5rem',
           borderRadius: '50%',
-          background: themeStyles.heroGrad || 'linear-gradient(135deg, #073B68 0%, #079FE8 100%)',
+          background: themeStyles.heroGrad || '#0B3A5B',
           color: '#fff',
           display: 'inline-flex',
           alignItems: 'center',
           justifyContent: 'center',
-          fontSize: '2.25rem',
-          fontWeight: 800,
-          marginBottom: '1.5rem',
-          boxShadow: '0 12px 24px rgba(7, 159, 232, 0.25)'
+          fontSize: '32px',
+          fontWeight: 500,
+          marginBottom: '24px'
         }}>
           {getInitials(displayName)}
         </div>
 
-        <h1 style={{ fontSize: 'clamp(2.5rem, 5vw, 3.5rem)', fontWeight: 800, marginBottom: '0.5rem', letterSpacing: '-0.02em', color: themeStyles.darkBlue }}>
-          Hi, I'm <span className="gradient-text">{displayName}</span>
+        <h1 style={{ fontSize: 'clamp(2.5rem, 5vw, 3.5rem)', fontWeight: 500, marginBottom: '0.5rem', letterSpacing: '-0.02em', color: themeStyles.darkBlue }}>
+          Hi, I'm <span style={{ color: themeStyles.accent }}>{displayName}</span>
         </h1>
 
         {displayTitle && (
-          <div style={{ fontSize: '1.25rem', fontWeight: 700, color: 'var(--color-primary, #079FE8)', marginBottom: '1.25rem' }}>
+          <div style={{ fontSize: '1.25rem', fontWeight: 500, color: 'var(--color-primary, #079FE8)', marginBottom: '1.25rem' }}>
             {displayTitle}
           </div>
         )}
@@ -316,8 +314,8 @@ export const PublicPortfolioPage = () => {
       {hasAbout && (
         <section id="about" style={{ padding: '4rem 1.5rem', maxWidth: '1080px', margin: '0 auto' }}>
           <div style={{ padding: '2.5rem', borderRadius: 'var(--radius-xl)', backgroundColor: themeStyles.surface, border: `1px solid ${themeStyles.border}` }}>
-            <h2 style={{ fontSize: '1.5rem', fontWeight: 800, marginBottom: '1rem', display: 'flex', alignItems: 'center', gap: '0.5rem', color: themeStyles.darkBlue }}>
-              <Sparkles size={20} color="var(--color-primary)" />
+            <h2 style={{ fontSize: '1.5rem', fontWeight: 500, marginBottom: '1rem', display: 'flex', alignItems: 'center', gap: '0.5rem', color: themeStyles.darkBlue }}>
+              <Globe size={18} strokeWidth={1.5} color="var(--color-primary)" />
               About Me
             </h2>
             {displayBio && (
@@ -330,18 +328,18 @@ export const PublicPortfolioPage = () => {
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', marginTop: '2rem', gap: '1rem' }}>
                 {personalInfo.location && (
                   <div style={{ padding: '1rem', background: 'var(--color-bg-light)', border: '1px solid var(--color-border)', borderRadius: 'var(--radius-md)' }}>
-                    <div style={{ fontSize: '0.75rem', color: themeStyles.textMuted, textTransform: 'uppercase', fontWeight: 700 }}>Location</div>
+                    <div style={{ fontSize: '12px', color: themeStyles.textMuted, fontWeight: 500 }}>Location</div>
                     <div style={{ fontSize: '0.9375rem', fontWeight: 600, marginTop: '0.25rem', color: themeStyles.darkBlue }}>{personalInfo.location}</div>
                   </div>
                 )}
                 {(careerInfo.targetRole || personalInfo.title) && (
                   <div style={{ padding: '1rem', background: 'var(--color-bg-light)', border: '1px solid var(--color-border)', borderRadius: 'var(--radius-md)' }}>
-                    <div style={{ fontSize: '0.75rem', color: themeStyles.textMuted, textTransform: 'uppercase', fontWeight: 700 }}>Target Role</div>
+                    <div style={{ fontSize: '12px', color: themeStyles.textMuted, fontWeight: 500 }}>Target role</div>
                     <div style={{ fontSize: '0.9375rem', fontWeight: 600, marginTop: '0.25rem', color: themeStyles.darkBlue }}>{careerInfo.targetRole || personalInfo.title}</div>
                   </div>
                 )}
                 <div style={{ padding: '1rem', background: 'var(--color-bg-success)', border: '1px solid rgba(22, 163, 74, 0.25)', borderRadius: 'var(--radius-md)' }}>
-                  <div style={{ fontSize: '0.75rem', color: 'var(--color-success)', textTransform: 'uppercase', fontWeight: 700 }}>Availability</div>
+                  <div style={{ fontSize: '12px', color: 'var(--color-success)', fontWeight: 500 }}>Availability</div>
                   <div style={{ fontSize: '0.9375rem', fontWeight: 600, marginTop: '0.25rem', color: 'var(--color-success)' }}>Open for Opportunities</div>
                 </div>
               </div>
@@ -353,7 +351,7 @@ export const PublicPortfolioPage = () => {
       {/* 3. SKILLS SECTION */}
       {hasSkills && (
         <section id="skills" style={{ padding: '4rem 1.5rem', maxWidth: '1080px', margin: '0 auto' }}>
-          <h2 style={{ fontSize: '1.75rem', fontWeight: 800, marginBottom: '2rem', textAlign: 'center', color: themeStyles.darkBlue }}>
+          <h2 style={{ fontSize: '1.75rem', fontWeight: 500, marginBottom: '2rem', textAlign: 'center', color: themeStyles.darkBlue }}>
             Technical Arsenal & Core Stack
           </h2>
 
@@ -361,7 +359,7 @@ export const PublicPortfolioPage = () => {
             {/* Frontend */}
             {hasTechSkills && (
               <div style={{ padding: '1.75rem', borderRadius: 'var(--radius-lg)', backgroundColor: themeStyles.surface, border: `1px solid ${themeStyles.border}` }}>
-                <h3 style={{ fontSize: '1.125rem', fontWeight: 700, marginBottom: '1rem', color: themeStyles.darkBlue }}>Frontend & UI</h3>
+                <h3 style={{ fontSize: '1.125rem', fontWeight: 500, marginBottom: '1rem', color: themeStyles.darkBlue }}>Frontend & UI</h3>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
                   {skills.technical.map((s, i) => (
                     <span key={i} className="badge badge-primary">{s}</span>
@@ -373,7 +371,7 @@ export const PublicPortfolioPage = () => {
             {/* Backend */}
             {hasFrameworks && (
               <div style={{ padding: '1.75rem', borderRadius: 'var(--radius-lg)', backgroundColor: themeStyles.surface, border: `1px solid ${themeStyles.border}` }}>
-                <h3 style={{ fontSize: '1.125rem', fontWeight: 700, marginBottom: '1rem', color: '#06b6d4' }}>Backend & APIs</h3>
+                <h3 style={{ fontSize: '1.125rem', fontWeight: 500, marginBottom: '1rem', color: '#06b6d4' }}>Backend & APIs</h3>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
                   {skills.frameworks.map((s, i) => (
                     <span key={i} className="badge badge-success">{s}</span>
@@ -385,7 +383,7 @@ export const PublicPortfolioPage = () => {
             {/* Databases */}
             {hasDatabases && (
               <div style={{ padding: '1.75rem', borderRadius: 'var(--radius-lg)', backgroundColor: themeStyles.surface, border: `1px solid ${themeStyles.border}` }}>
-                <h3 style={{ fontSize: '1.125rem', fontWeight: 700, marginBottom: '1rem', color: '#f59e0b' }}>Databases & Storage</h3>
+                <h3 style={{ fontSize: '1.125rem', fontWeight: 500, marginBottom: '1rem', color: '#f59e0b' }}>Databases & Storage</h3>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
                   {skills.databases.map((s, i) => (
                     <span key={i} className="badge badge-warning">{s}</span>
@@ -397,7 +395,7 @@ export const PublicPortfolioPage = () => {
             {/* Tools & DevOps */}
             {hasTools && (
               <div style={{ padding: '1.75rem', borderRadius: 'var(--radius-lg)', backgroundColor: themeStyles.surface, border: `1px solid ${themeStyles.border}` }}>
-                <h3 style={{ fontSize: '1.125rem', fontWeight: 700, marginBottom: '1rem', color: '#8b5cf6' }}>DevOps & Tools</h3>
+                <h3 style={{ fontSize: '1.125rem', fontWeight: 500, marginBottom: '1rem', color: '#8b5cf6' }}>DevOps & Tools</h3>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
                   {skills.tools.map((s, i) => (
                     <span key={i} className="badge" style={{ background: 'rgba(139, 92, 246, 0.1)', color: '#8b5cf6', border: '1px solid rgba(139, 92, 246, 0.2)' }}>{s}</span>
@@ -409,7 +407,7 @@ export const PublicPortfolioPage = () => {
             {/* Languages & Core */}
             {hasLanguages && (
               <div style={{ padding: '1.75rem', borderRadius: 'var(--radius-lg)', backgroundColor: themeStyles.surface, border: `1px solid ${themeStyles.border}` }}>
-                <h3 style={{ fontSize: '1.125rem', fontWeight: 700, marginBottom: '1rem', color: '#ec4899' }}>Programming Languages</h3>
+                <h3 style={{ fontSize: '1.125rem', fontWeight: 500, marginBottom: '1rem', color: '#ec4899' }}>Programming Languages</h3>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
                   {skills.languages.map((s, i) => (
                     <span key={i} className="badge" style={{ background: 'rgba(236, 72, 153, 0.1)', color: '#ec4899', border: '1px solid rgba(236, 72, 153, 0.2)' }}>{s}</span>
@@ -421,7 +419,7 @@ export const PublicPortfolioPage = () => {
             {/* Soft / Competencies */}
             {hasSoft && (
               <div style={{ padding: '1.75rem', borderRadius: 'var(--radius-lg)', backgroundColor: themeStyles.surface, border: `1px solid ${themeStyles.border}` }}>
-                <h3 style={{ fontSize: '1.125rem', fontWeight: 700, marginBottom: '1rem', color: '#10b981' }}>Core Competencies</h3>
+                <h3 style={{ fontSize: '1.125rem', fontWeight: 500, marginBottom: '1rem', color: '#10b981' }}>Core Competencies</h3>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
                   {skills.soft.map((s, i) => (
                     <span key={i} className="badge" style={{ background: 'rgba(16, 185, 129, 0.1)', color: '#10b981', border: '1px solid rgba(16, 185, 129, 0.2)' }}>{s}</span>
@@ -436,7 +434,7 @@ export const PublicPortfolioPage = () => {
       {/* 4. FEATURED PROJECTS SECTION */}
       {hasProjects && (
         <section id="projects" style={{ padding: '4rem 1.5rem', maxWidth: '1080px', margin: '0 auto' }}>
-          <h2 style={{ fontSize: '1.75rem', fontWeight: 800, marginBottom: '2rem', textAlign: 'center', color: themeStyles.darkBlue }}>
+          <h2 style={{ fontSize: '1.75rem', fontWeight: 500, marginBottom: '2rem', textAlign: 'center', color: themeStyles.darkBlue }}>
             Featured Projects
           </h2>
 
@@ -463,7 +461,7 @@ export const PublicPortfolioPage = () => {
                   />
                 )}
                 <div style={{ padding: '1.5rem', display: 'flex', flexDirection: 'column', flex: 1, gap: '0.75rem' }}>
-                  <h3 style={{ fontSize: '1.125rem', fontWeight: 700, color: themeStyles.darkBlue }}>{proj.name}</h3>
+                  <h3 style={{ fontSize: '1.125rem', fontWeight: 500, color: themeStyles.darkBlue }}>{proj.name}</h3>
                   {proj.description && (
                     <p style={{ fontSize: '0.875rem', color: themeStyles.textMuted, flex: 1, lineHeight: 1.5 }}>
                       {proj.description.replace(/^[•\-*]\s*/, '')}
@@ -509,14 +507,14 @@ export const PublicPortfolioPage = () => {
             {/* Experience */}
             {hasExperience && (
               <div style={{ padding: '2rem', borderRadius: 'var(--radius-xl)', backgroundColor: themeStyles.surface, border: `1px solid ${themeStyles.border}` }}>
-                <h2 style={{ fontSize: '1.25rem', fontWeight: 800, marginBottom: '1.5rem', display: 'flex', alignItems: 'center', gap: '0.5rem', color: 'var(--color-dark-blue)' }}>
+                <h2 style={{ fontSize: '1.25rem', fontWeight: 500, marginBottom: '1.5rem', display: 'flex', alignItems: 'center', gap: '0.5rem', color: 'var(--color-dark-blue)' }}>
                   <Briefcase size={20} color="var(--color-primary)" />
                   Work Experience
                 </h2>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
                   {experience.map((exp, idx) => (
                     <div key={idx} style={{ borderLeft: '2px solid var(--color-primary)', paddingLeft: '1rem' }}>
-                      <h3 style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--color-dark-blue)' }}>{exp.position}</h3>
+                      <h3 style={{ fontSize: '1rem', fontWeight: 500, color: 'var(--color-dark-blue)' }}>{exp.position}</h3>
                       {exp.company && <div style={{ fontSize: '0.8125rem', color: 'var(--color-primary)', fontWeight: 600 }}>{exp.company}</div>}
                       {(exp.startDate || exp.endDate) && (
                         <div style={{ fontSize: '0.75rem', color: themeStyles.textMuted, marginBottom: '0.5rem' }}>
@@ -537,14 +535,14 @@ export const PublicPortfolioPage = () => {
             {/* Education */}
             {hasEducation && (
               <div style={{ padding: '2rem', borderRadius: 'var(--radius-xl)', backgroundColor: themeStyles.surface, border: `1px solid ${themeStyles.border}` }}>
-                <h2 style={{ fontSize: '1.25rem', fontWeight: 800, marginBottom: '1.5rem', display: 'flex', alignItems: 'center', gap: '0.5rem', color: 'var(--color-dark-blue)' }}>
+                <h2 style={{ fontSize: '1.25rem', fontWeight: 500, marginBottom: '1.5rem', display: 'flex', alignItems: 'center', gap: '0.5rem', color: 'var(--color-dark-blue)' }}>
                   <GraduationCap size={20} color="var(--color-light-blue)" />
                   Education
                 </h2>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
                   {education.map((edu, idx) => (
                     <div key={idx} style={{ borderLeft: '2px solid var(--color-light-blue)', paddingLeft: '1rem' }}>
-                      <h3 style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--color-dark-blue)' }}>{edu.degree}</h3>
+                      <h3 style={{ fontSize: '1rem', fontWeight: 500, color: 'var(--color-dark-blue)' }}>{edu.degree}</h3>
                       {edu.institution && <div style={{ fontSize: '0.8125rem', color: 'var(--color-dark-blue)', fontWeight: 600 }}>{edu.institution}</div>}
                       {(edu.startYear || edu.endYear || edu.grade) && (
                         <div style={{ fontSize: '0.75rem', color: themeStyles.textMuted, marginBottom: '0.25rem' }}>
@@ -571,14 +569,14 @@ export const PublicPortfolioPage = () => {
             {/* Certifications */}
             {hasCerts && (
               <div style={{ padding: '2rem', borderRadius: 'var(--radius-xl)', backgroundColor: themeStyles.surface, border: `1px solid ${themeStyles.border}` }}>
-                <h2 style={{ fontSize: '1.25rem', fontWeight: 800, marginBottom: '1.5rem', display: 'flex', alignItems: 'center', gap: '0.5rem', color: themeStyles.darkBlue }}>
+                <h2 style={{ fontSize: '1.25rem', fontWeight: 500, marginBottom: '1.5rem', display: 'flex', alignItems: 'center', gap: '0.5rem', color: themeStyles.darkBlue }}>
                   <Award size={20} color={themeStyles.accent} />
                   Licenses & Certifications
                 </h2>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
                   {certifications.map((c, idx) => (
                     <div key={idx} style={{ padding: '1rem', background: themeStyles.cardSubtle, borderRadius: 'var(--radius-md)', border: `1px solid ${themeStyles.border}` }}>
-                      <div style={{ fontSize: '0.9375rem', fontWeight: 700, color: themeStyles.darkBlue }}>
+                      <div style={{ fontSize: '0.9375rem', fontWeight: 500, color: themeStyles.darkBlue }}>
                         {typeof c === 'string' ? c : c.name}
                       </div>
                       {typeof c === 'object' && (c.issuer || c.issueDate) && (
@@ -595,14 +593,14 @@ export const PublicPortfolioPage = () => {
             {/* Achievements */}
             {hasAch && (
               <div style={{ padding: '2rem', borderRadius: 'var(--radius-xl)', backgroundColor: themeStyles.surface, border: `1px solid ${themeStyles.border}` }}>
-                <h2 style={{ fontSize: '1.25rem', fontWeight: 800, marginBottom: '1.5rem', display: 'flex', alignItems: 'center', gap: '0.5rem', color: themeStyles.darkBlue }}>
-                  <Sparkles size={20} color={themeStyles.accent} />
+                <h2 style={{ fontSize: '1.25rem', fontWeight: 500, marginBottom: '1.5rem', display: 'flex', alignItems: 'center', gap: '0.5rem', color: themeStyles.darkBlue }}>
+                  <Globe size={18} strokeWidth={1.5} color={themeStyles.accent} />
                   Honors & Key Achievements
                 </h2>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
                   {achievements.map((a, idx) => (
                     <div key={idx} style={{ padding: '1rem', background: themeStyles.cardSubtle, borderRadius: 'var(--radius-md)', border: `1px solid ${themeStyles.border}` }}>
-                      <div style={{ fontSize: '0.9375rem', fontWeight: 700, color: themeStyles.darkBlue }}>
+                      <div style={{ fontSize: '0.9375rem', fontWeight: 500, color: themeStyles.darkBlue }}>
                         {typeof a === 'string' ? a : a.title}
                       </div>
                       {typeof a === 'object' && a.description && (
@@ -622,8 +620,8 @@ export const PublicPortfolioPage = () => {
       {/* 6. CONTACT SECTION */}
       {hasSocial && (
         <section id="contact" style={{ padding: '4rem 1.5rem 6rem 1.5rem', maxWidth: '800px', margin: '0 auto', textAlign: 'center' }}>
-          <div style={{ padding: '3rem 2rem', borderRadius: 'var(--radius-xl)', background: 'linear-gradient(135deg, rgba(7, 159, 232, 0.12) 0%, rgba(56, 197, 245, 0.08) 100%)', border: `1px solid ${themeStyles.border}` }}>
-            <h2 style={{ fontSize: '2rem', fontWeight: 800, marginBottom: '0.75rem', color: themeStyles.darkBlue }}>Let's Connect</h2>
+          <div style={{ padding: '48px 32px', borderRadius: 'var(--radius-xl)', backgroundColor: themeStyles.surface, border: `1px solid ${themeStyles.border}` }}>
+            <h2 style={{ fontSize: '2rem', fontWeight: 500, marginBottom: '0.75rem', color: themeStyles.darkBlue }}>Let's Connect</h2>
             <p style={{ fontSize: '1rem', color: themeStyles.textMuted, marginBottom: '2rem' }}>
               Feel free to reach out directly for technical collaborations, career opportunities, or engineering discussions.
             </p>

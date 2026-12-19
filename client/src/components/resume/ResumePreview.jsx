@@ -1,18 +1,10 @@
 import React, { useState } from 'react';
 import {
   Download,
-  Printer,
-  Sparkles,
   ZoomIn,
   ZoomOut,
   Search,
-  CheckCircle2,
-  AlertTriangle,
-  FileText,
-  Info,
-  ArrowRight,
-  RefreshCw,
-  X
+  Check
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import ResumeTemplate from './ResumeTemplates';
@@ -46,7 +38,7 @@ export const ResumePreview = ({ resume, onTemplateChange }) => {
     try {
       const activeTemplate = resume.template || 'classic-ats';
       const filename = pdfService.generateResumePDF(resume, activeTemplate);
-      addToast(`Downloaded ${filename} successfully!`, 'success');
+      addToast(`Downloaded ${filename}`, 'success');
     } catch (err) {
       console.error('[PDF Download Error]:', err);
       addToast('Failed to generate PDF. Please try again.', 'error');
@@ -101,7 +93,7 @@ export const ResumePreview = ({ resume, onTemplateChange }) => {
           spread: 60,
           origin: { y: 0.6 }
         });
-        addToast(`Strong ATS Optimization: ${analysis.score}/100!`, 'success');
+        addToast(`Strong ATS score: ${analysis.score}/100`, 'success');
       } else {
         addToast(`ATS Score: ${analysis.score}/100. Review recommendations.`, 'info');
       }
@@ -136,7 +128,7 @@ export const ResumePreview = ({ resume, onTemplateChange }) => {
         
         {/* Template Switcher */}
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
-          <span style={{ fontSize: '0.8125rem', fontWeight: 700, color: 'var(--text-secondary)' }}>Template:</span>
+          <span style={{ fontSize: '0.8125rem', fontWeight: 500, color: 'var(--text-secondary)' }}>Template:</span>
           <div style={{ display: 'flex', gap: '0.25rem', background: 'var(--bg-surface-subtle)', padding: '0.2rem', borderRadius: 'var(--radius-md)', flexWrap: 'wrap' }}>
             {templates.map(t => (
               <button
@@ -145,13 +137,13 @@ export const ResumePreview = ({ resume, onTemplateChange }) => {
                 style={{
                   padding: '0.35rem 0.65rem',
                   fontSize: '0.75rem',
-                  fontWeight: 600,
+                  fontWeight: 500,
                   borderRadius: 'var(--radius-sm)',
                   border: 'none',
                   cursor: 'pointer',
-                  backgroundColor: (resume.template || 'classic-ats') === t.id ? 'var(--primary-600)' : 'transparent',
+                  backgroundColor: (resume.template || 'classic-ats') === t.id ? 'var(--color-primary)' : 'transparent',
                   color: (resume.template || 'classic-ats') === t.id ? '#fff' : 'var(--text-secondary)',
-                  transition: 'all 0.15s ease'
+                  transition: 'background-color var(--transition-fast), color var(--transition-fast)'
                 }}
               >
                 {t.name}
@@ -265,7 +257,7 @@ export const ResumePreview = ({ resume, onTemplateChange }) => {
             
             {/* Target Role Selector inside Modal */}
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0.75rem 1rem', backgroundColor: 'var(--bg-surface-subtle)', borderRadius: 'var(--radius-md)' }}>
-              <span style={{ fontSize: '0.8125rem', fontWeight: 700, color: 'var(--text-secondary)' }}>
+              <span style={{ fontSize: '0.8125rem', fontWeight: 500, color: 'var(--text-secondary)' }}>
                 Target IT Role:
               </span>
               <select
@@ -296,18 +288,18 @@ export const ResumePreview = ({ resume, onTemplateChange }) => {
               <div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.25rem' }}>
                   <span style={{
-                    fontSize: '0.6875rem',
-                    fontWeight: 700,
-                    padding: '0.15rem 0.5rem',
-                    borderRadius: 'var(--radius-full)',
-                    backgroundColor: atsAnalysis.score >= 80 ? '#F0FDF4' : atsAnalysis.score >= 60 ? '#FFFBEB' : '#FEF2F2',
-                    color: atsAnalysis.score >= 80 ? '#16A34A' : atsAnalysis.score >= 60 ? '#D97706' : '#DC2626'
+                    fontSize: '12px',
+                    fontWeight: 500,
+                    padding: '4px 8px',
+                    borderRadius: 'var(--radius-sm)',
+                    backgroundColor: atsAnalysis.score >= 80 ? 'var(--color-bg-success)' : atsAnalysis.score >= 60 ? 'var(--color-bg-warning)' : 'var(--color-bg-danger)',
+                    color: atsAnalysis.score >= 80 ? 'var(--color-success)' : atsAnalysis.score >= 60 ? 'var(--color-warning)' : 'var(--color-danger)'
                   }}>
-                    {atsAnalysis.score >= 80 ? 'ATS Optimized' : atsAnalysis.score >= 60 ? 'Moderate Alignment' : 'Needs Optimization'}
+                    {atsAnalysis.score >= 80 ? 'ATS ready' : atsAnalysis.score >= 60 ? 'Moderate match' : 'Needs revision'}
                   </span>
                 </div>
-                <h4 style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--text-primary)' }}>
-                  Overall ATS Score: {atsAnalysis.score} / 100
+                <h4 className="mono-num" style={{ fontSize: '20px', fontWeight: 500, color: 'var(--text-primary)' }}>
+                  ATS score: {atsAnalysis.score} / 100
                 </h4>
                 <p style={{ fontSize: '0.8125rem', color: 'var(--text-secondary)', marginTop: '0.25rem' }}>
                   {atsAnalysis.interpretation}
@@ -317,20 +309,20 @@ export const ResumePreview = ({ resume, onTemplateChange }) => {
 
             {/* 6 Categories Breakdown */}
             <div>
-              <h5 style={{ fontSize: '0.875rem', fontWeight: 700, color: 'var(--text-primary)', marginBottom: '0.6rem' }}>
-                Category Breakdown (100 Points Total)
+              <h5 style={{ fontSize: '14px', fontWeight: 500, color: 'var(--text-primary)', marginBottom: '8px' }}>
+                Category breakdown (100 points)
               </h5>
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '0.75rem' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '12px' }}>
                 {(atsAnalysis.categories || []).map(c => {
                   const pct = Math.round((c.earned / c.max) * 100);
-                  const color = pct >= 80 ? '#16A34A' : pct >= 60 ? '#D97706' : '#DC2626';
+                  const color = pct >= 80 ? 'var(--color-success)' : pct >= 60 ? 'var(--color-warning)' : 'var(--color-danger)';
                   return (
-                    <div key={c.id || c.name} style={{ padding: '0.75rem', backgroundColor: '#fff', border: '1px solid var(--border-color)', borderRadius: 'var(--radius-md)' }}>
-                      <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.75rem', fontWeight: 700, marginBottom: '0.35rem' }}>
+                    <div key={c.id || c.name} style={{ padding: '12px', backgroundColor: '#fff', border: '1px solid var(--border-color)', borderRadius: 'var(--radius-md)' }}>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '12px', fontWeight: 500, marginBottom: '6px' }}>
                         <span style={{ color: 'var(--text-secondary)' }}>{c.name}</span>
-                        <span style={{ color }}>{c.earned}/{c.max}</span>
+                        <span className="mono-num" style={{ color }}>{c.earned}/{c.max}</span>
                       </div>
-                      <div style={{ height: '5px', backgroundColor: 'var(--border-color)', borderRadius: 'var(--radius-full)', overflow: 'hidden' }}>
+                      <div style={{ height: '4px', backgroundColor: 'var(--bg-surface-subtle)', borderRadius: 'var(--radius-xs)', overflow: 'hidden' }}>
                         <div style={{ width: `${pct}%`, height: '100%', backgroundColor: color }} />
                       </div>
                     </div>
@@ -341,20 +333,21 @@ export const ResumePreview = ({ resume, onTemplateChange }) => {
 
             {/* Matched Keywords */}
             <div>
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.5rem' }}>
-                <h5 style={{ fontSize: '0.875rem', fontWeight: 700, color: 'var(--text-primary)' }}>
-                  Detected Keywords ({atsAnalysis.matchedKeywords?.length || 0})
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '8px' }}>
+                <h5 style={{ fontSize: '14px', fontWeight: 500, color: 'var(--text-primary)' }}>
+                  Detected keywords ({atsAnalysis.matchedKeywords?.length || 0})
                 </h5>
                 {atsAnalysis.matchPercentage !== undefined && (
-                  <span style={{ fontSize: '0.75rem', fontWeight: 600, color: 'var(--primary-600)' }}>
-                    Match Rate: {atsAnalysis.matchPercentage}%
+                  <span className="mono-num" style={{ fontSize: '12px', fontWeight: 500, color: 'var(--color-primary)' }}>
+                    {atsAnalysis.matchPercentage}% match
                   </span>
                 )}
               </div>
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.35rem' }}>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
                 {(atsAnalysis.matchedKeywords || []).slice(0, 15).map((kw, idx) => (
-                  <span key={idx} style={{ fontSize: '0.75rem', padding: '0.15rem 0.5rem', borderRadius: 'var(--radius-full)', backgroundColor: '#F0FDF4', color: '#16A34A', border: '1px solid #BBF7D0', fontWeight: 600 }}>
-                    ✓ {kw}
+                  <span key={idx} style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', fontSize: '12px', padding: '4px 8px', borderRadius: 'var(--radius-sm)', backgroundColor: 'var(--color-bg-success)', color: 'var(--color-success)', border: '1px solid rgba(21, 128, 61, 0.18)', fontWeight: 500 }}>
+                    <Check size={12} strokeWidth={1.5} />
+                    <span>{kw}</span>
                   </span>
                 ))}
               </div>
@@ -363,12 +356,12 @@ export const ResumePreview = ({ resume, onTemplateChange }) => {
             {/* Missing Keywords */}
             {atsAnalysis.missingKeywords && atsAnalysis.missingKeywords.length > 0 && (
               <div>
-                <h5 style={{ fontSize: '0.875rem', fontWeight: 700, color: '#D97706', marginBottom: '0.5rem' }}>
-                  Missing Keywords for {atsAnalysis.targetRole} ({atsAnalysis.missingKeywords.length})
+                <h5 style={{ fontSize: '14px', fontWeight: 500, color: 'var(--color-warning)', marginBottom: '8px' }}>
+                  Missing keywords for {atsAnalysis.targetRole} ({atsAnalysis.missingKeywords.length})
                 </h5>
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.35rem' }}>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
                   {atsAnalysis.missingKeywords.slice(0, 10).map((kw, idx) => (
-                    <span key={idx} style={{ fontSize: '0.75rem', padding: '0.15rem 0.5rem', borderRadius: 'var(--radius-full)', backgroundColor: '#FFFBEB', color: '#B45309', border: '1px solid #FDE68A', fontWeight: 600 }}>
+                    <span key={idx} style={{ fontSize: '12px', padding: '4px 8px', borderRadius: 'var(--radius-sm)', backgroundColor: 'var(--color-bg-warning)', color: 'var(--color-warning)', border: '1px solid rgba(180, 83, 9, 0.18)', fontWeight: 500 }}>
                       + {kw}
                     </span>
                   ))}
@@ -379,13 +372,13 @@ export const ResumePreview = ({ resume, onTemplateChange }) => {
             {/* Top Actionable Recommendations */}
             {atsAnalysis.recommendations && atsAnalysis.recommendations.length > 0 && (
               <div>
-                <h5 style={{ fontSize: '0.875rem', fontWeight: 700, color: 'var(--text-primary)', marginBottom: '0.5rem' }}>
-                  Actionable Recommendations:
+                <h5 style={{ fontSize: '14px', fontWeight: 500, color: 'var(--text-primary)', marginBottom: '8px' }}>
+                  Recommended edits
                 </h5>
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', maxHeight: '200px', overflowY: 'auto' }}>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', maxHeight: '200px', overflowY: 'auto' }}>
                   {atsAnalysis.recommendations.map((r, idx) => (
-                    <div key={idx} style={{ padding: '0.625rem 0.875rem', borderRadius: 'var(--radius-sm)', background: 'var(--bg-surface-subtle)', fontSize: '0.8125rem', borderLeft: '3px solid var(--primary-500)' }}>
-                      <div style={{ fontWeight: 700, color: 'var(--text-primary)', marginBottom: '0.15rem' }}>
+                    <div key={idx} style={{ padding: '12px', borderRadius: 'var(--radius-sm)', background: 'var(--bg-main)', fontSize: '13px', borderLeft: '2px solid var(--color-primary)' }}>
+                      <div style={{ fontWeight: 500, color: 'var(--text-primary)', marginBottom: '2px' }}>
                         {r.issue}
                       </div>
                       <div style={{ color: 'var(--text-secondary)' }}>

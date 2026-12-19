@@ -11,7 +11,7 @@ import {
   Languages,
   Plus,
   Trash2,
-  Sparkles,
+  PenLine,
   ChevronDown,
   ChevronUp,
   Save,
@@ -58,7 +58,7 @@ export const ResumeEditor = ({ resume, onChange, onSave }) => {
 
         onChange(restored);
         onSave(restored);
-        addToast('Resume JSON imported and restored successfully!', 'success');
+        addToast('Resume JSON imported', 'success');
       } catch (err) {
         console.error('[JSON Import Error]:', err);
         addToast('Failed to import JSON file. Please ensure it is a valid CareerCraft resume JSON.', 'error');
@@ -105,7 +105,7 @@ export const ResumeEditor = ({ resume, onChange, onSave }) => {
         resume.targetRole || "MERN Stack Developer"
       );
       updateField('summary', polished.replace(/^•\s*/, ''));
-      addToast('Professional summary polished by AI!', 'success');
+      addToast('Summary rewritten', 'success');
     } catch {
       addToast('AI service currently busy, try again shortly', 'warning');
     } finally {
@@ -122,7 +122,7 @@ export const ResumeEditor = ({ resume, onChange, onSave }) => {
       const updatedExp = [...resume.experience];
       updatedExp[expIndex] = { ...exp, description: polished };
       updateField('experience', updatedExp);
-      addToast('Experience bullet point optimized with action verbs!', 'success');
+      addToast('Bullet point updated', 'success');
     } catch {
       addToast('AI optimization failed', 'warning');
     } finally {
@@ -141,7 +141,7 @@ export const ResumeEditor = ({ resume, onChange, onSave }) => {
             value={resume.title || ''}
             onChange={(e) => updateField('title', e.target.value)}
             className="input-field"
-            style={{ fontWeight: 700, fontSize: '1.0625rem', border: 'none', background: 'transparent', padding: '0.25rem 0' }}
+            style={{ fontWeight: 500, fontSize: '1.0625rem', border: 'none', background: 'transparent', padding: '0.25rem 0' }}
             placeholder="Resume Document Title"
           />
         </div>
@@ -192,7 +192,7 @@ export const ResumeEditor = ({ resume, onChange, onSave }) => {
                 color: isActive ? 'var(--primary-600)' : 'var(--text-secondary)',
                 cursor: 'pointer',
                 whiteSpace: 'nowrap',
-                transition: 'all var(--transition-fast)'
+                transition: 'background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast)'
               }}
             >
               <Icon size={14} />
@@ -208,7 +208,7 @@ export const ResumeEditor = ({ resume, onChange, onSave }) => {
         {/* 1. PERSONAL DETAILS */}
         {activeTab === 'personal' && (
           <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
-            <h3 style={{ fontSize: '1.125rem', fontWeight: 700 }}>Personal Information</h3>
+            <h3 style={{ fontSize: '1.125rem', fontWeight: 500 }}>Personal Information</h3>
             <div className="grid-2">
               <div>
                 <label className="input-label">Full Name</label>
@@ -299,13 +299,13 @@ export const ResumeEditor = ({ resume, onChange, onSave }) => {
           <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <div>
-                <h3 style={{ fontSize: '1.125rem', fontWeight: 700 }}>Professional Summary</h3>
+                <h3 style={{ fontSize: '1.125rem', fontWeight: 500 }}>Professional Summary</h3>
                 <p style={{ fontSize: '0.8125rem' }}>Write a concise 2-4 sentence summary highlighting your core tech stack and passion.</p>
               </div>
               <Button
                 variant="outline"
                 size="sm"
-                icon={Sparkles}
+                icon={PenLine}
                 loading={polishingSummary}
                 onClick={handlePolishSummary}
               >
@@ -326,7 +326,7 @@ export const ResumeEditor = ({ resume, onChange, onSave }) => {
         {activeTab === 'skills' && (
           <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
             <div>
-              <h3 style={{ fontSize: '1.125rem', fontWeight: 700 }}>Technical Skills & Categorized Competencies</h3>
+              <h3 style={{ fontSize: '1.125rem', fontWeight: 500 }}>Technical Skills & Categorized Competencies</h3>
               <p style={{ fontSize: '0.8125rem', color: 'var(--text-secondary)' }}>
                 Organize your technical competencies into ATS-parseable categories. Each category maps to standard recruiter ATS searches.
               </p>
@@ -422,7 +422,7 @@ export const ResumeEditor = ({ resume, onChange, onSave }) => {
         {activeTab === 'experience' && (
           <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <h3 style={{ fontSize: '1.125rem', fontWeight: 700 }}>Work Experience & Internships</h3>
+              <h3 style={{ fontSize: '1.125rem', fontWeight: 500 }}>Work Experience & Internships</h3>
               <Button
                 variant="secondary"
                 size="sm"
@@ -447,12 +447,12 @@ export const ResumeEditor = ({ resume, onChange, onSave }) => {
             {(resume.experience || []).map((exp, idx) => (
               <div key={exp.id || idx} style={{ padding: '1rem', border: '1px solid var(--border-color)', borderRadius: 'var(--radius-md)', background: 'var(--bg-surface-subtle)', display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <span style={{ fontWeight: 700, fontSize: '0.875rem' }}>Experience #{idx + 1}</span>
+                  <span style={{ fontWeight: 500, fontSize: '0.875rem' }}>Experience #{idx + 1}</span>
                   <div style={{ display: 'flex', gap: '0.5rem' }}>
                     <Button
                       variant="outline"
                       size="sm"
-                      icon={Sparkles}
+                      icon={PenLine}
                       loading={polishingIndex === `exp-${idx}`}
                       onClick={() => handlePolishExperienceBullet(idx)}
                     >
@@ -552,7 +552,7 @@ export const ResumeEditor = ({ resume, onChange, onSave }) => {
         {activeTab === 'projects' && (
           <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <h3 style={{ fontSize: '1.125rem', fontWeight: 700 }}>Featured Projects</h3>
+              <h3 style={{ fontSize: '1.125rem', fontWeight: 500 }}>Featured Projects</h3>
               <Button
                 variant="secondary"
                 size="sm"
@@ -576,7 +576,7 @@ export const ResumeEditor = ({ resume, onChange, onSave }) => {
             {(resume.projects || []).map((proj, idx) => (
               <div key={proj.id || idx} style={{ padding: '1rem', border: '1px solid var(--border-color)', borderRadius: 'var(--radius-md)', background: 'var(--bg-surface-subtle)', display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <span style={{ fontWeight: 700, fontSize: '0.875rem' }}>Project #{idx + 1}</span>
+                  <span style={{ fontWeight: 500, fontSize: '0.875rem' }}>Project #{idx + 1}</span>
                   <button
                     onClick={() => {
                       const updated = resume.projects.filter((_, i) => i !== idx);
@@ -670,7 +670,7 @@ export const ResumeEditor = ({ resume, onChange, onSave }) => {
         {activeTab === 'education' && (
           <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <h3 style={{ fontSize: '1.125rem', fontWeight: 700 }}>Education</h3>
+              <h3 style={{ fontSize: '1.125rem', fontWeight: 500 }}>Education</h3>
               <Button
                 variant="secondary"
                 size="sm"
@@ -695,7 +695,7 @@ export const ResumeEditor = ({ resume, onChange, onSave }) => {
             {(resume.education || []).map((edu, idx) => (
               <div key={edu.id || idx} style={{ padding: '1rem', border: '1px solid var(--border-color)', borderRadius: 'var(--radius-md)', background: 'var(--bg-surface-subtle)', display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <span style={{ fontWeight: 700, fontSize: '0.875rem' }}>Education #{idx + 1}</span>
+                  <span style={{ fontWeight: 500, fontSize: '0.875rem' }}>Education #{idx + 1}</span>
                   <button
                     onClick={() => {
                       const updated = resume.education.filter((_, i) => i !== idx);
@@ -789,7 +789,7 @@ export const ResumeEditor = ({ resume, onChange, onSave }) => {
         {activeTab === 'certifications' && (
           <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <h3 style={{ fontSize: '1.125rem', fontWeight: 700 }}>Certifications</h3>
+              <h3 style={{ fontSize: '1.125rem', fontWeight: 500 }}>Certifications</h3>
               <Button
                 variant="secondary"
                 size="sm"
@@ -847,7 +847,7 @@ export const ResumeEditor = ({ resume, onChange, onSave }) => {
         {/* 8. ACHIEVEMENTS */}
         {activeTab === 'achievements' && (
           <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
-            <h3 style={{ fontSize: '1.125rem', fontWeight: 700 }}>Achievements & Honors</h3>
+            <h3 style={{ fontSize: '1.125rem', fontWeight: 500 }}>Achievements & Honors</h3>
             {(resume.achievements || []).map((ach, idx) => (
               <div key={ach.id || idx} style={{ padding: '0.75rem', background: 'var(--bg-surface-subtle)', borderRadius: 'var(--radius-md)', display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
                 <input
@@ -880,7 +880,7 @@ export const ResumeEditor = ({ resume, onChange, onSave }) => {
         {/* 9. LANGUAGES & INTERESTS */}
         {activeTab === 'languages' && (
           <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
-            <h3 style={{ fontSize: '1.125rem', fontWeight: 700 }}>Languages & Interests</h3>
+            <h3 style={{ fontSize: '1.125rem', fontWeight: 500 }}>Languages & Interests</h3>
             <div>
               <label className="input-label">Languages (Comma separated)</label>
               <input

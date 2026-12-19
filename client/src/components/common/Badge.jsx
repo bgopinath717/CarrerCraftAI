@@ -2,13 +2,13 @@ import React from 'react';
 
 export const Badge = ({
   children,
-  variant = 'primary', // 'primary' | 'success' | 'warning' | 'danger' | 'neutral'
+  variant = 'primary',
   icon: Icon,
   className = ''
 }) => {
   return (
-    <span className={`badge badge-${variant} ${className}`}>
-      {Icon && <Icon size={12} />}
+    <span className={`badge badge-${variant} ${className}`.trim()}>
+      {Icon && <Icon size={12} strokeWidth={1.5} />}
       <span>{children}</span>
     </span>
   );
@@ -17,41 +17,42 @@ export const Badge = ({
 export const ProgressBar = ({
   value = 0,
   max = 100,
-  variant = 'primary', // 'primary' | 'success' | 'warning' | 'danger'
+  variant = 'primary',
   showLabel = false,
-  height = '8px',
+  height = '6px',
   className = ''
 }) => {
   const percentage = Math.min(100, Math.max(0, Math.round((value / max) * 100)));
 
-  const getVariantGradient = () => {
+  const getVariantColor = () => {
     switch (variant) {
       case 'success':
-        return 'linear-gradient(90deg, #16A34A 0%, #15803d 100%)';
+        return 'var(--color-success)';
       case 'warning':
-        return 'linear-gradient(90deg, #f59e0b 0%, #d97706 100%)';
+        return 'var(--color-warning)';
       case 'danger':
-        return 'linear-gradient(90deg, #ef4444 0%, #dc2626 100%)';
+        return 'var(--color-danger)';
       case 'primary':
       default:
-        return 'linear-gradient(90deg, #073B68 0%, #079FE8 100%)';
+        return 'var(--color-primary)';
     }
   };
 
   return (
-    <div className={`w-full ${className}`}>
+    <div className={className} style={{ width: '100%' }}>
       {showLabel && (
-        <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.8125rem', marginBottom: '0.35rem', fontWeight: 600 }}>
-          <span>Progress</span>
-          <span>{percentage}%</span>
+        <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '13px', marginBottom: '8px', fontWeight: 500 }}>
+          <span style={{ color: 'var(--text-secondary)' }}>Progress</span>
+          <span className="mono-num" style={{ color: 'var(--text-primary)' }}>{percentage}%</span>
         </div>
       )}
       <div className="progress-bar-container" style={{ height }}>
         <div
           className="progress-bar-fill"
           style={{
-            width: `${percentage}%`,
-            background: getVariantGradient()
+            width: '100%',
+            transform: `scaleX(${percentage / 100})`,
+            backgroundColor: getVariantColor()
           }}
         />
       </div>

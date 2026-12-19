@@ -4,7 +4,7 @@ import {
   ExternalLink,
   Copy,
   CheckCircle2,
-  Sparkles,
+  Wand2,
   Eye,
   Save,
   Check,
@@ -191,7 +191,7 @@ export const PortfolioBuilderPage = () => {
   const handleSave = () => {
     storageService.savePortfolioSettings(portfolioSettings);
     apiService.updatePortfolioSettings(portfolioSettings).catch(() => {});
-    addToast('Portfolio configuration updated and published!', 'success');
+    addToast('Portfolio updated and published', 'success');
   };
 
   const handleCopyLink = () => {
@@ -199,7 +199,7 @@ export const PortfolioBuilderPage = () => {
     const url = `${window.location.origin}/portfolio/${slug}`;
     navigator.clipboard.writeText(url);
     setCopied(true);
-    addToast('Shareable portfolio link copied to clipboard!', 'success');
+    addToast('Portfolio link copied', 'success');
     setTimeout(() => setCopied(false), 2000);
   };
 
@@ -210,7 +210,7 @@ export const PortfolioBuilderPage = () => {
       addToast('Packaging your portfolio website source code...', 'info');
       const res = await portfolioZipService.downloadPortfolioZip(profile, portfolioSettings);
       if (res && res.success) {
-        addToast(`Downloaded ${res.fileName} successfully!`, 'success');
+        addToast(`Downloaded ${res.fileName}`, 'success');
       }
     } catch (err) {
       console.error('Error packaging portfolio ZIP:', err);
@@ -270,7 +270,7 @@ export const PortfolioBuilderPage = () => {
       achievementsCount: manualData.achievements.length
     });
 
-    addToast(`Portfolio generated for ${manualData.personalInfo.fullName}! Ready to preview & download.`, 'success');
+    addToast(`Portfolio generated for ${manualData.personalInfo.fullName}`, 'success');
   };
 
   // Manual editing helper methods
@@ -453,7 +453,7 @@ export const PortfolioBuilderPage = () => {
     setUploadedFile(file);
     setIsSampleResume(true);
     setGeneratedStats(null);
-    addToast('Loaded sample developer resume! Click "Generate Website Now" below.', 'success');
+    addToast('Loaded sample resume', 'success');
   };
 
   const handleRemoveFile = () => {
@@ -590,7 +590,7 @@ export const PortfolioBuilderPage = () => {
 
         setGenerationProgress(100);
 
-        addToast(`Website generated for ${newProfile.personalInfo?.fullName || 'Developer'}!`, 'success');
+        addToast(`Website generated for ${newProfile.personalInfo?.fullName || 'Developer'}`, 'success');
       } else {
         throw new Error(result?.message || 'Could not parse resume document.');
       }
@@ -612,7 +612,7 @@ export const PortfolioBuilderPage = () => {
             <span className="badge badge-primary">AI Website Generator</span>
             <span className="badge badge-success">MERN Live</span>
           </div>
-          <h1 style={{ fontSize: '1.875rem', fontWeight: 800 }}>Portfolio Builder</h1>
+          <h1 style={{ fontSize: '1.875rem', fontWeight: 500 }}>Portfolio Builder</h1>
           <p style={{ fontSize: '0.9375rem', color: 'var(--text-secondary)' }}>
             Upload your resume to analyze its ATS score, receive actionable improvement tips, and generate a live developer website displaying your real experience.
           </p>
@@ -644,24 +644,13 @@ export const PortfolioBuilderPage = () => {
       </div>
 
       {/* 1. RESUME UPLOAD TO WEBSITE GENERATOR (HERO CARD) */}
-      <Card elevated style={{
-        padding: '2rem',
+      <Card style={{
+        padding: '28px',
         borderRadius: 'var(--radius-xl)',
-        background: 'linear-gradient(135deg, rgba(7, 159, 232, 0.08) 0%, rgba(99, 102, 241, 0.05) 50%, var(--bg-surface) 100%)',
-        border: '2px solid rgba(7, 159, 232, 0.25)',
-        position: 'relative',
-        overflow: 'hidden'
+        backgroundColor: 'var(--bg-surface)',
+        border: '1px solid var(--border-color)',
+        position: 'relative'
       }}>
-        <div style={{
-          position: 'absolute',
-          top: '-60px',
-          right: '-60px',
-          width: '180px',
-          height: '180px',
-          borderRadius: '50%',
-          background: 'radial-gradient(circle, rgba(7, 159, 232, 0.25) 0%, transparent 70%)',
-          pointerEvents: 'none'
-        }} />
 
         {/* Mode Switcher: Resume Upload vs Manual Entry */}
         <div style={{
@@ -681,7 +670,7 @@ export const PortfolioBuilderPage = () => {
               padding: '0.45rem 1rem',
               borderRadius: 'var(--radius-sm)',
               fontSize: '0.875rem',
-              fontWeight: 700,
+              fontWeight: 500,
               border: 'none',
               cursor: 'pointer',
               background: inputMode === 'upload' ? 'var(--primary-600, #079FE8)' : 'transparent',
@@ -689,7 +678,7 @@ export const PortfolioBuilderPage = () => {
               display: 'flex',
               alignItems: 'center',
               gap: '0.45rem',
-              transition: 'all 0.15s ease'
+              transition: 'border-color var(--transition-fast), background-color var(--transition-fast), color var(--transition-fast)'
             }}
           >
             <Upload size={16} />
@@ -702,7 +691,7 @@ export const PortfolioBuilderPage = () => {
               padding: '0.45rem 1rem',
               borderRadius: 'var(--radius-sm)',
               fontSize: '0.875rem',
-              fontWeight: 700,
+              fontWeight: 500,
               border: 'none',
               cursor: 'pointer',
               background: inputMode === 'manual' ? 'var(--primary-600, #079FE8)' : 'transparent',
@@ -710,7 +699,7 @@ export const PortfolioBuilderPage = () => {
               display: 'flex',
               alignItems: 'center',
               gap: '0.45rem',
-              transition: 'all 0.15s ease'
+              transition: 'border-color var(--transition-fast), background-color var(--transition-fast), color var(--transition-fast)'
             }}
           >
             <Edit3 size={16} />
@@ -728,15 +717,15 @@ export const PortfolioBuilderPage = () => {
                     width: '32px',
                     height: '32px',
                     borderRadius: '8px',
-                    background: 'linear-gradient(135deg, #073B68, #079FE8)',
-                    color: '#fff',
+                    backgroundColor: 'var(--color-primary-soft)',
+                    color: 'var(--color-primary)',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center'
                   }}>
-                    <Sparkles size={18} />
+                    <Wand2 size={16} strokeWidth={1.5} />
                   </div>
-                  <h2 style={{ fontSize: '1.35rem', fontWeight: 800 }}>Auto-Generate Website from Resume</h2>
+                  <h2 style={{ fontSize: '20px', fontWeight: 500 }}>Auto-generate website from resume</h2>
                 </div>
                 <p style={{ fontSize: '0.875rem', color: 'var(--text-secondary)', maxWidth: '650px', lineHeight: 1.5 }}>
                   Upload your resume (PDF, Word DOCX, or TXT). Our parser extracts your real experience, skills, and projects to generate a live portfolio website and source code ZIP.
@@ -747,7 +736,7 @@ export const PortfolioBuilderPage = () => {
                 <Button
                   variant="outline"
                   size="sm"
-                  icon={Sparkles}
+                  icon={Wand2}
                   onClick={handleUseSampleResume}
                   disabled={isGenerating}
                 >
@@ -769,7 +758,7 @@ export const PortfolioBuilderPage = () => {
                 textAlign: 'center',
                 backgroundColor: isDragging ? 'rgba(7, 159, 232, 0.05)' : uploadedFile ? 'rgba(22, 163, 74, 0.03)' : 'var(--bg-surface-subtle)',
                 cursor: uploadedFile ? 'default' : 'pointer',
-                transition: 'all 0.2s ease',
+                transition: 'border-color var(--transition-fast), background-color var(--transition-fast)',
                 display: 'flex',
                 flexDirection: 'column',
                 alignItems: 'center',
@@ -801,7 +790,7 @@ export const PortfolioBuilderPage = () => {
                   </div>
 
                   <div>
-                    <div style={{ fontSize: '1rem', fontWeight: 700, marginBottom: '0.25rem' }}>
+                    <div style={{ fontSize: '1rem', fontWeight: 500, marginBottom: '0.25rem' }}>
                       Drag & drop your resume file here, or <span style={{ color: '#079FE8', textDecoration: 'underline' }}>browse</span>
                     </div>
                     <div style={{ fontSize: '0.8125rem', color: 'var(--text-muted)' }}>
@@ -831,7 +820,7 @@ export const PortfolioBuilderPage = () => {
                       <FileCheck size={24} />
                     </div>
                     <div style={{ textAlign: 'left' }}>
-                      <div style={{ fontSize: '0.9375rem', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                      <div style={{ fontSize: '0.9375rem', fontWeight: 500, display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                         {uploadedFile.name}
                         {isSampleResume && <span className="badge badge-primary">Sample Resume</span>}
                       </div>
@@ -857,7 +846,7 @@ export const PortfolioBuilderPage = () => {
                     <Button
                       variant="primary"
                       size="md"
-                      icon={Sparkles}
+                      icon={Wand2}
                       onClick={(e) => {
                         e.stopPropagation();
                         handleAnalyzeAndGenerate();
@@ -878,7 +867,7 @@ export const PortfolioBuilderPage = () => {
           <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '1rem' }}>
               <div>
-                <h2 style={{ fontSize: '1.35rem', fontWeight: 800, display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                <h2 style={{ fontSize: '1.35rem', fontWeight: 500, display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                   <Edit3 size={20} color="#079FE8" />
                   Manual Portfolio Information Editor
                 </h2>
@@ -887,7 +876,7 @@ export const PortfolioBuilderPage = () => {
                 </p>
               </div>
 
-              <Button variant="primary" size="md" icon={Sparkles} onClick={handleGenerateFromManual}>
+              <Button variant="primary" size="md" icon={Wand2} onClick={handleGenerateFromManual}>
                 Generate Portfolio Website
               </Button>
             </div>
@@ -919,7 +908,7 @@ export const PortfolioBuilderPage = () => {
                       padding: '0.5rem 1rem',
                       borderRadius: 'var(--radius-md)',
                       fontSize: '0.8125rem',
-                      fontWeight: 700,
+                      fontWeight: 500,
                       border: `1px solid ${isActive ? 'var(--primary-600, #079FE8)' : 'var(--border-color)'}`,
                       background: isActive ? 'rgba(7, 159, 232, 0.12)' : 'var(--bg-surface)',
                       color: isActive ? 'var(--primary-600, #079FE8)' : 'var(--text-secondary)',
@@ -928,7 +917,7 @@ export const PortfolioBuilderPage = () => {
                       alignItems: 'center',
                       gap: '0.45rem',
                       whiteSpace: 'nowrap',
-                      transition: 'all 0.15s ease'
+                      transition: 'border-color var(--transition-fast), background-color var(--transition-fast), color var(--transition-fast)'
                     }}
                   >
                     <IconComponent size={15} />
@@ -1122,7 +1111,7 @@ export const PortfolioBuilderPage = () => {
 
                   return (
                     <div key={cat} style={{ padding: '1rem', background: 'var(--bg-surface-subtle)', borderRadius: 'var(--radius-md)', border: '1px solid var(--border-color)' }}>
-                      <div style={{ fontSize: '0.875rem', fontWeight: 700, marginBottom: '0.625rem', color: 'var(--color-dark-blue)' }}>
+                      <div style={{ fontSize: '0.875rem', fontWeight: 500, marginBottom: '0.625rem', color: 'var(--color-dark-blue)' }}>
                         {catLabels[cat]} ({skillsList.length})
                       </div>
 
@@ -1457,7 +1446,7 @@ export const PortfolioBuilderPage = () => {
                 {/* Certifications */}
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                    <h3 style={{ fontSize: '1rem', fontWeight: 700 }}>Certifications</h3>
+                    <h3 style={{ fontSize: '1rem', fontWeight: 500 }}>Certifications</h3>
                     <Button variant="outline" size="sm" icon={Plus} onClick={handleAddCertification}>
                       Add Certification
                     </Button>
@@ -1509,7 +1498,7 @@ export const PortfolioBuilderPage = () => {
                 {/* Achievements */}
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                    <h3 style={{ fontSize: '1rem', fontWeight: 700 }}>Honors & Achievements</h3>
+                    <h3 style={{ fontSize: '1rem', fontWeight: 500 }}>Honors & Achievements</h3>
                     <Button variant="outline" size="sm" icon={Plus} onClick={handleAddAchievement}>
                       Add Honor
                     </Button>
@@ -1544,7 +1533,7 @@ export const PortfolioBuilderPage = () => {
 
             {/* Bottom Generate Action Button for Manual Entry */}
             <div style={{ marginTop: '0.5rem', display: 'flex', justifyContent: 'flex-end', gap: '0.75rem' }}>
-              <Button variant="primary" size="lg" icon={Sparkles} onClick={handleGenerateFromManual}>
+              <Button variant="primary" size="lg" icon={Wand2} onClick={handleGenerateFromManual}>
                 Generate Portfolio Website
               </Button>
             </div>
@@ -1555,17 +1544,17 @@ export const PortfolioBuilderPage = () => {
         {isGenerating && (
           <div style={{ marginTop: '1.25rem', padding: '1.25rem', background: 'var(--bg-surface-subtle)', borderRadius: 'var(--radius-md)' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.5rem' }}>
-              <span style={{ fontSize: '0.875rem', fontWeight: 700, color: '#079FE8', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+              <span style={{ fontSize: '0.875rem', fontWeight: 500, color: '#079FE8', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                 <RefreshCw size={16} className="spin-animation" style={{ animation: 'spin 1s linear infinite' }} />
                 {generationStage}
               </span>
-              <span style={{ fontSize: '0.8125rem', fontWeight: 700 }}>{generationProgress}%</span>
+              <span style={{ fontSize: '0.8125rem', fontWeight: 500 }}>{generationProgress}%</span>
             </div>
             <div style={{ width: '100%', height: '8px', background: 'var(--border-color)', borderRadius: '4px', overflow: 'hidden' }}>
               <div style={{
                 width: `${generationProgress}%`,
                 height: '100%',
-                background: 'linear-gradient(90deg, #079FE8, #6366f1)',
+                backgroundColor: 'var(--color-primary)',
                 transition: 'width 0.3s ease',
                 borderRadius: '4px'
               }} />
@@ -1579,8 +1568,8 @@ export const PortfolioBuilderPage = () => {
             marginTop: '1.25rem',
             padding: '1.25rem 1.5rem',
             borderRadius: 'var(--radius-md)',
-            background: 'linear-gradient(135deg, rgba(22, 163, 74, 0.12) 0%, rgba(7, 159, 232, 0.08) 100%)',
-            border: '1px solid rgba(22, 163, 74, 0.3)',
+            backgroundColor: 'var(--color-bg-success)',
+            border: '1px solid rgba(21, 128, 61, 0.2)',
             display: 'flex',
             flexWrap: 'wrap',
             alignItems: 'center',
@@ -1601,16 +1590,16 @@ export const PortfolioBuilderPage = () => {
                 <CheckCircle2 size={22} />
               </div>
               <div>
-                <div style={{ fontSize: '1rem', fontWeight: 800, color: 'var(--text-primary)' }}>
-                  Developer Website Generated Successfully!
+                <div style={{ fontSize: '15px', fontWeight: 500, color: 'var(--text-primary)' }}>
+                  Developer website generated
                 </div>
-                <div style={{ fontSize: '0.8125rem', color: 'var(--text-secondary)', display: 'flex', flexWrap: 'wrap', gap: '0.75rem', marginTop: '0.25rem' }}>
-                  <span>✓ <strong>{generatedStats.skillsCount}</strong> Skills Extracted</span>
-                  {generatedStats.projectsCount > 0 && <span>✓ <strong>{generatedStats.projectsCount}</strong> Projects Built</span>}
-                  {generatedStats.experienceCount > 0 && <span>✓ <strong>{generatedStats.experienceCount}</strong> Work Experiences</span>}
-                  {generatedStats.educationCount > 0 && <span>✓ <strong>{generatedStats.educationCount}</strong> Education</span>}
-                  {generatedStats.certificationsCount > 0 && <span>✓ <strong>{generatedStats.certificationsCount}</strong> Certifications</span>}
-                  <span>✓ Published at <strong>/portfolio/{portfolioSettings.slug}</strong></span>
+                <div className="tabular" style={{ fontSize: '13px', color: 'var(--text-secondary)', display: 'flex', flexWrap: 'wrap', gap: '12px', marginTop: '4px' }}>
+                  <span>{generatedStats.skillsCount} skills</span>
+                  {generatedStats.projectsCount > 0 && <span>{generatedStats.projectsCount} projects</span>}
+                  {generatedStats.experienceCount > 0 && <span>{generatedStats.experienceCount} experience entries</span>}
+                  {generatedStats.educationCount > 0 && <span>{generatedStats.educationCount} education</span>}
+                  {generatedStats.certificationsCount > 0 && <span>{generatedStats.certificationsCount} certifications</span>}
+                  <span className="mono-num">Published at /portfolio/{portfolioSettings.slug}</span>
                 </div>
               </div>
             </div>
@@ -1643,7 +1632,7 @@ export const PortfolioBuilderPage = () => {
         <Card elevated style={{
           padding: '2rem',
           borderRadius: 'var(--radius-xl)',
-          border: '1px solid rgba(7, 159, 232, 0.25)',
+          border: '1px solid var(--border-color)',
           background: 'var(--bg-surface)',
           display: 'flex',
           flexDirection: 'column',
@@ -1667,13 +1656,12 @@ export const PortfolioBuilderPage = () => {
               </div>
               <div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
-                  <h2 style={{ fontSize: '1.25rem', fontWeight: 800 }}>ATS Resume Score & Improvement Advisory</h2>
+                  <h2 style={{ fontSize: '1.25rem', fontWeight: 500 }}>ATS Resume Score & Improvement Advisory</h2>
                   <span className={`badge ${atsAnalysis.score >= 80 ? 'badge-success' : atsAnalysis.score >= 60 ? 'badge-warning' : 'badge-danger'}`}>
                     {atsAnalysis.score >= 80 ? 'Strong ATS Match' : atsAnalysis.score >= 60 ? 'Needs Optimization' : 'Low Compatibility'}
                   </span>
-                  <span className="badge badge-primary" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', fontSize: '0.75rem' }}>
-                    <Sparkles size={12} />
-                    Powered by Gemini AI
+                  <span className="badge badge-neutral" style={{ fontSize: '12px' }}>
+                    Automated review
                   </span>
                 </div>
                 <p style={{ fontSize: '0.8125rem', color: 'var(--text-secondary)', marginTop: '0.2rem' }}>
@@ -1693,14 +1681,14 @@ export const PortfolioBuilderPage = () => {
               border: `1px solid ${atsAnalysis.score >= 80 ? 'rgba(22, 163, 74, 0.3)' : atsAnalysis.score >= 60 ? 'rgba(245, 158, 11, 0.3)' : 'rgba(239, 68, 68, 0.3)'}`
             }}>
               <div style={{ textAlign: 'right' }}>
-                <div style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--text-secondary)', textTransform: 'uppercase' }}>ATS Score</div>
-                <div style={{ fontSize: '0.8125rem', color: atsAnalysis.score >= 80 ? '#16a34a' : atsAnalysis.score >= 60 ? '#f59e0b' : '#ef4444', fontWeight: 700 }}>
+                <div style={{ fontSize: '12px', fontWeight: 500, color: 'var(--text-muted)' }}>ATS score</div>
+                <div style={{ fontSize: '0.8125rem', color: atsAnalysis.score >= 80 ? '#16a34a' : atsAnalysis.score >= 60 ? '#f59e0b' : '#ef4444', fontWeight: 500 }}>
                   {atsAnalysis.score >= 80 ? 'Top Tier Match' : 'Optimization Needed'}
                 </div>
               </div>
               <div style={{
                 fontSize: '2rem',
-                fontWeight: 900,
+                fontWeight: 500,
                 color: atsAnalysis.score >= 80 ? '#16a34a' : atsAnalysis.score >= 60 ? '#f59e0b' : '#ef4444',
                 lineHeight: 1
               }}>
@@ -1732,7 +1720,7 @@ export const PortfolioBuilderPage = () => {
                 padding: '0.5rem 1rem',
                 borderRadius: 'var(--radius-md)',
                 fontSize: '0.875rem',
-                fontWeight: 700,
+                fontWeight: 500,
                 cursor: 'pointer',
                 border: 'none',
                 background: activeAtsTab === 'recommendations' ? 'var(--primary-600, #079FE8)' : 'transparent',
@@ -1740,7 +1728,7 @@ export const PortfolioBuilderPage = () => {
                 display: 'flex',
                 alignItems: 'center',
                 gap: '0.5rem',
-                transition: 'all 0.15s ease'
+                transition: 'border-color var(--transition-fast), background-color var(--transition-fast), color var(--transition-fast)'
               }}
             >
               <Lightbulb size={16} />
@@ -1753,7 +1741,7 @@ export const PortfolioBuilderPage = () => {
                 padding: '0.5rem 1rem',
                 borderRadius: 'var(--radius-md)',
                 fontSize: '0.875rem',
-                fontWeight: 700,
+                fontWeight: 500,
                 cursor: 'pointer',
                 border: 'none',
                 background: activeAtsTab === 'breakdown' ? 'var(--primary-600, #079FE8)' : 'transparent',
@@ -1761,7 +1749,7 @@ export const PortfolioBuilderPage = () => {
                 display: 'flex',
                 alignItems: 'center',
                 gap: '0.5rem',
-                transition: 'all 0.15s ease'
+                transition: 'border-color var(--transition-fast), background-color var(--transition-fast), color var(--transition-fast)'
               }}
             >
               <Target size={16} />
@@ -1775,7 +1763,7 @@ export const PortfolioBuilderPage = () => {
                   padding: '0.5rem 1rem',
                   borderRadius: 'var(--radius-md)',
                   fontSize: '0.875rem',
-                  fontWeight: 700,
+                  fontWeight: 500,
                   cursor: 'pointer',
                   border: 'none',
                   background: activeAtsTab === 'keywords' ? 'var(--primary-600, #079FE8)' : 'transparent',
@@ -1783,7 +1771,7 @@ export const PortfolioBuilderPage = () => {
                   display: 'flex',
                   alignItems: 'center',
                   gap: '0.5rem',
-                  transition: 'all 0.15s ease'
+                  transition: 'border-color var(--transition-fast), background-color var(--transition-fast), color var(--transition-fast)'
                 }}
               >
                 <AlertTriangle size={16} />
@@ -1798,7 +1786,7 @@ export const PortfolioBuilderPage = () => {
                   padding: '0.5rem 1rem',
                   borderRadius: 'var(--radius-md)',
                   fontSize: '0.875rem',
-                  fontWeight: 700,
+                  fontWeight: 500,
                   cursor: 'pointer',
                   border: 'none',
                   background: activeAtsTab === 'strengths' ? 'var(--primary-600, #079FE8)' : 'transparent',
@@ -1806,7 +1794,7 @@ export const PortfolioBuilderPage = () => {
                   display: 'flex',
                   alignItems: 'center',
                   gap: '0.5rem',
-                  transition: 'all 0.15s ease'
+                  transition: 'border-color var(--transition-fast), background-color var(--transition-fast), color var(--transition-fast)'
                 }}
               >
                 <CheckCircle2 size={16} />
@@ -1825,7 +1813,7 @@ export const PortfolioBuilderPage = () => {
               {(!atsAnalysis.recommendations || atsAnalysis.recommendations.length === 0) ? (
                 <div style={{ padding: '1.5rem', textAlign: 'center', background: 'var(--bg-surface-subtle)', borderRadius: 'var(--radius-md)' }}>
                   <CheckCircle2 size={32} color="#16a34a" style={{ margin: '0 auto 0.5rem auto' }} />
-                  <div style={{ fontWeight: 700 }}>No critical ATS issues detected!</div>
+                  <div style={{ fontWeight: 500 }}>No critical ATS issues detected!</div>
                   <div style={{ fontSize: '0.8125rem', color: 'var(--text-secondary)' }}>Your resume follows standard ATS structure and has high keyword alignment.</div>
                 </div>
               ) : (
@@ -1849,7 +1837,7 @@ export const PortfolioBuilderPage = () => {
                       <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)', fontWeight: 600 }}>Action Item #{idx + 1}</span>
                     </div>
 
-                    <h4 style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--text-primary)', margin: 0 }}>
+                    <h4 style={{ fontSize: '1rem', fontWeight: 500, color: 'var(--text-primary)', margin: 0 }}>
                       {rec.issue}
                     </h4>
 
@@ -1911,8 +1899,8 @@ export const PortfolioBuilderPage = () => {
                     }}
                   >
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                      <span style={{ fontSize: '0.9375rem', fontWeight: 700 }}>{cat.name}</span>
-                      <span style={{ fontSize: '0.875rem', fontWeight: 800, color: barColor }}>
+                      <span style={{ fontSize: '0.9375rem', fontWeight: 500 }}>{cat.name}</span>
+                      <span style={{ fontSize: '0.875rem', fontWeight: 500, color: barColor }}>
                         {cat.earned} / {cat.max} pts
                       </span>
                     </div>
@@ -1934,7 +1922,7 @@ export const PortfolioBuilderPage = () => {
 
                     {cat.issues && cat.issues.length > 0 && (
                       <div style={{ marginTop: 'auto', paddingTop: '0.5rem', borderTop: '1px dashed var(--border-color)' }}>
-                        <div style={{ fontSize: '0.75rem', fontWeight: 700, color: '#ef4444', marginBottom: '0.25rem' }}>Issues to Address:</div>
+                        <div style={{ fontSize: '0.75rem', fontWeight: 500, color: '#ef4444', marginBottom: '0.25rem' }}>Issues to Address:</div>
                         <ul style={{ margin: 0, paddingLeft: '1.2rem', fontSize: '0.78125rem', color: 'var(--text-secondary)' }}>
                           {cat.issues.map((iss, iIdx) => (
                             <li key={iIdx}>{iss}</li>
@@ -1963,7 +1951,7 @@ export const PortfolioBuilderPage = () => {
               </div>
 
               <div>
-                <h4 style={{ fontSize: '0.9375rem', fontWeight: 700, marginBottom: '0.75rem' }}>
+                <h4 style={{ fontSize: '0.9375rem', fontWeight: 500, marginBottom: '0.75rem' }}>
                   Missing Target Role Keywords ({atsAnalysis.missingKeywords?.length || 0}):
                 </h4>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
@@ -2020,7 +2008,7 @@ export const PortfolioBuilderPage = () => {
         {/* Left: Customization Panel */}
         <Card elevated style={{ padding: '1.75rem', display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-            <h3 style={{ fontSize: '1.125rem', fontWeight: 700 }}>Customization Settings</h3>
+            <h3 style={{ fontSize: '1.125rem', fontWeight: 500 }}>Customization Settings</h3>
             <span className="badge badge-primary">Auto-Populated</span>
           </div>
           
@@ -2055,7 +2043,7 @@ export const PortfolioBuilderPage = () => {
                     alignItems: 'center',
                     gap: '0.75rem',
                     background: 'var(--bg-surface-subtle)',
-                    transition: 'all 0.15s ease'
+                    transition: 'border-color var(--transition-fast), background-color var(--transition-fast), color var(--transition-fast)'
                   }}
                 >
                   <div style={{ width: '20px', height: '20px', borderRadius: '50%', background: t.bg, border: `2px solid ${t.color}` }} />
@@ -2110,7 +2098,7 @@ export const PortfolioBuilderPage = () => {
         {/* Right: Live Interactive Visual Card Preview */}
         <Card elevated style={{ padding: '1.75rem', display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-            <h3 style={{ fontSize: '1.125rem', fontWeight: 700 }}>Interactive Site Preview</h3>
+            <h3 style={{ fontSize: '1.125rem', fontWeight: 500 }}>Interactive Site Preview</h3>
             <div style={{ display: 'flex', gap: '0.5rem' }}>
               <Link to={`/portfolio/${portfolioSettings.slug || ''}`} target="_blank">
                 <Button variant="outline" size="sm" icon={Eye}>Full Page Preview</Button>
@@ -2162,23 +2150,22 @@ export const PortfolioBuilderPage = () => {
                 width: '60px',
                 height: '60px',
                 borderRadius: '50%',
-                background: 'linear-gradient(135deg, #073B68, #079FE8)',
+                backgroundColor: 'var(--color-dark-blue)',
                 color: '#fff',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                fontSize: '1.25rem',
-                fontWeight: 800,
-                boxShadow: '0 8px 16px rgba(7, 159, 232, 0.25)'
+                fontSize: '20px',
+                fontWeight: 500
               }}>
                 {getInitials(profile?.personalInfo?.fullName || user?.name || 'Dev')}
               </div>
               <div>
-                <h4 style={{ fontSize: '1.125rem', fontWeight: 800 }}>
+                <h4 style={{ fontSize: '1.125rem', fontWeight: 500 }}>
                   Hi, I'm {profile?.personalInfo?.fullName || 'Developer'}
                 </h4>
                 {profile?.personalInfo?.title && (
-                  <div style={{ fontSize: '0.8125rem', color: '#079FE8', fontWeight: 700 }}>
+                  <div style={{ fontSize: '0.8125rem', color: '#079FE8', fontWeight: 500 }}>
                     {profile.personalInfo.title}
                   </div>
                 )}
@@ -2210,7 +2197,7 @@ export const PortfolioBuilderPage = () => {
               {/* Mini Projects Showcase (only if projects exist in resume) */}
               {profile?.projects && profile.projects.length > 0 && (
                 <div style={{ width: '100%', borderTop: '1px solid rgba(120,120,120,0.15)', paddingTop: '0.875rem', marginTop: '0.25rem', textAlign: 'left' }}>
-                  <div style={{ fontSize: '0.75rem', fontWeight: 700, marginBottom: '0.5rem', display: 'flex', justifyContent: 'space-between' }}>
+                  <div style={{ fontSize: '0.75rem', fontWeight: 500, marginBottom: '0.5rem', display: 'flex', justifyContent: 'space-between' }}>
                     <span>Featured Projects</span>
                     <span style={{ fontSize: '0.6875rem', color: 'var(--text-muted)' }}>{profile.projects.length} Total</span>
                   </div>

@@ -44,7 +44,7 @@ const REGIONS = [
   { code: 'US', label: 'United States ($ USD)', flag: '🇺🇸' },
   { code: 'UK', label: 'United Kingdom (£ GBP)', flag: '🇬🇧' },
   { code: 'EU', label: 'European Union (€ EUR)', flag: '🇪🇺' },
-  { code: 'REMOTE', label: 'Global Remote ($ USD)', flag: '🌐' }
+  { code: 'REMOTE', label: 'Global Remote ($ USD)', flag: '' }
 ];
 
 export const CareerRecommendationPage = () => {
@@ -244,7 +244,7 @@ export const CareerRecommendationPage = () => {
         spread: 60,
         origin: { y: 0.6 }
       });
-      addToast('Career match scores dynamically recalculated with your completed milestone skills!', 'success');
+      addToast('Career match scores updated with completed skills', 'success');
     } catch {
       addToast('Failed to recalculate match score.', 'danger');
     } finally {
@@ -331,7 +331,7 @@ export const CareerRecommendationPage = () => {
           <div>
             <h1 style={{
               fontSize: '1.625rem',
-              fontWeight: 800,
+              fontWeight: 500,
               color: 'var(--color-dark-blue)',
               margin: '0 0 0.35rem 0',
               lineHeight: 1.2
@@ -368,7 +368,7 @@ export const CareerRecommendationPage = () => {
                   border: 'none',
                   background: 'transparent',
                   fontSize: '0.75rem',
-                  fontWeight: 700,
+                  fontWeight: 500,
                   color: 'var(--color-dark-blue)',
                   cursor: 'pointer',
                   outline: 'none'
@@ -618,7 +618,7 @@ export const CareerRecommendationPage = () => {
           gap: '0.85rem'
         }}>
           <Filter size={36} color="var(--primary-400)" />
-          <h3 style={{ fontSize: '1.125rem', fontWeight: 700, color: 'var(--color-dark-blue)', margin: 0 }}>
+          <h3 style={{ fontSize: '1.125rem', fontWeight: 500, color: 'var(--color-dark-blue)', margin: 0 }}>
             No Matching Career Roles Found
           </h3>
           <p style={{ fontSize: '0.875rem', color: 'var(--text-secondary)', maxWidth: '420px', margin: 0 }}>
@@ -641,7 +641,7 @@ export const CareerRecommendationPage = () => {
           {/* 4. LEFT COLUMN (APPROX. 40%): RANKED CAREER RECOMMENDATIONS */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '0 0.25rem' }}>
-              <div style={{ fontSize: '0.8125rem', fontWeight: 700, color: 'var(--color-dark-blue)' }}>
+              <div style={{ fontSize: '0.8125rem', fontWeight: 500, color: 'var(--color-dark-blue)' }}>
                 {recommendations.length} {recommendations.length === 1 ? 'Career Path' : 'Career Paths'} Recommended
               </div>
               <span style={{ fontSize: '0.75rem', color: 'var(--text-secondary)' }}>
@@ -673,7 +673,7 @@ export const CareerRecommendationPage = () => {
                       display: 'flex',
                       flexDirection: 'column',
                       gap: '0.5rem',
-                      transition: 'all 0.15s ease',
+                      transition: 'border-color var(--transition-fast), background-color var(--transition-fast), color var(--transition-fast)',
                       boxShadow: isSelected ? 'var(--shadow-sm)' : 'none'
                     }}
                   >
@@ -682,7 +682,7 @@ export const CareerRecommendationPage = () => {
                       <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
                         <span style={{
                           fontSize: '0.6875rem',
-                          fontWeight: 800,
+                          fontWeight: 500,
                           color: isSelected ? 'var(--color-primary)' : 'var(--color-dark-blue)',
                           background: isSelected ? 'var(--primary-100)' : 'var(--bg-surface-subtle)',
                           padding: '0.15rem 0.4rem',
@@ -705,7 +705,7 @@ export const CareerRecommendationPage = () => {
                       {/* Match Score Badge */}
                       <span style={{
                         fontSize: '0.75rem',
-                        fontWeight: 800,
+                        fontWeight: 500,
                         color: role.matchPercentage >= 75 ? '#16A34A' : role.matchPercentage >= 50 ? '#0B3A5B' : '#D97706',
                         background: role.matchPercentage >= 75 ? '#F0FDF4' : '#F3FAFE',
                         border: `1px solid ${role.matchPercentage >= 75 ? '#BBF7D0' : '#BAE6FD'}`,
@@ -720,7 +720,7 @@ export const CareerRecommendationPage = () => {
                     <div>
                       <h3 style={{
                         fontSize: '0.9375rem',
-                        fontWeight: 700,
+                        fontWeight: 500,
                         color: isSelected ? 'var(--color-primary)' : 'var(--color-dark-blue)',
                         margin: '0 0 0.15rem 0',
                         lineHeight: 1.3
@@ -797,7 +797,7 @@ export const CareerRecommendationPage = () => {
                         <span
                           style={{
                             fontSize: '0.6875rem',
-                            fontWeight: 700,
+                            fontWeight: 500,
                             color: 'var(--color-primary)',
                             display: 'inline-flex',
                             alignItems: 'center',
@@ -842,7 +842,7 @@ export const CareerRecommendationPage = () => {
                     border: 'none',
                     background: 'transparent',
                     fontSize: '0.8125rem',
-                    fontWeight: 700,
+                    fontWeight: 500,
                     color: activeTab === 'details' ? 'var(--color-primary)' : 'var(--text-secondary)',
                     borderBottom: activeTab === 'details' ? '2.5px solid var(--color-primary)' : '2.5px solid transparent',
                     cursor: 'pointer',
@@ -863,7 +863,7 @@ export const CareerRecommendationPage = () => {
                     border: 'none',
                     background: 'transparent',
                     fontSize: '0.8125rem',
-                    fontWeight: 700,
+                    fontWeight: 500,
                     color: activeTab === 'roadmap' ? 'var(--color-primary)' : 'var(--text-secondary)',
                     borderBottom: activeTab === 'roadmap' ? '2.5px solid var(--color-primary)' : '2.5px solid transparent',
                     cursor: 'pointer',
@@ -882,7 +882,7 @@ export const CareerRecommendationPage = () => {
                       color: 'var(--primary-800)',
                       padding: '0.1rem 0.35rem',
                       borderRadius: '9999px',
-                      fontWeight: 800
+                      fontWeight: 500
                     }}>
                       {roadmapProgress.progressPercent}%
                     </span>
@@ -897,7 +897,7 @@ export const CareerRecommendationPage = () => {
                       border: 'none',
                       background: 'transparent',
                       fontSize: '0.8125rem',
-                      fontWeight: 700,
+                      fontWeight: 500,
                       color: activeTab === 'compare' ? 'var(--color-primary)' : 'var(--text-secondary)',
                       borderBottom: activeTab === 'compare' ? '2.5px solid var(--color-primary)' : '2.5px solid transparent',
                       cursor: 'pointer',
@@ -938,7 +938,7 @@ export const CareerRecommendationPage = () => {
                       <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', marginBottom: '0.3rem' }}>
                         <span style={{
                           fontSize: '0.6875rem',
-                          fontWeight: 700,
+                          fontWeight: 500,
                           color: 'var(--color-primary)',
                           background: 'var(--primary-50)',
                           border: '1px solid var(--primary-200)',
@@ -974,7 +974,7 @@ export const CareerRecommendationPage = () => {
 
                       <h2 style={{
                         fontSize: '1.5rem',
-                        fontWeight: 800,
+                        fontWeight: 500,
                         color: 'var(--color-dark-blue)',
                         margin: 0,
                         lineHeight: 1.25
@@ -1041,7 +1041,7 @@ export const CareerRecommendationPage = () => {
                         </span>
                         <span style={{
                           fontSize: '0.875rem',
-                          fontWeight: 800,
+                          fontWeight: 500,
                           color: selectedRole.matchPercentage >= 75 ? '#16A34A' : 'var(--color-primary)'
                         }}>
                           {selectedRole.matchPercentage}%
@@ -1068,7 +1068,7 @@ export const CareerRecommendationPage = () => {
                       <div style={{ fontSize: '0.75rem', fontWeight: 600, color: 'var(--text-secondary)', marginBottom: '0.2rem' }}>
                         Estimated Salary Range ({selectedRegion})
                       </div>
-                      <div style={{ fontSize: '0.9375rem', fontWeight: 800, color: 'var(--color-dark-blue)' }}>
+                      <div style={{ fontSize: '0.9375rem', fontWeight: 500, color: 'var(--color-dark-blue)' }}>
                         {selectedRole.activeSalary.formatted}
                       </div>
                     </div>
@@ -1078,7 +1078,7 @@ export const CareerRecommendationPage = () => {
                       <div style={{ fontSize: '0.75rem', fontWeight: 600, color: 'var(--text-secondary)', marginBottom: '0.2rem' }}>
                         Experience Requirement
                       </div>
-                      <div style={{ fontSize: '0.875rem', fontWeight: 700, color: 'var(--text-primary)' }}>
+                      <div style={{ fontSize: '0.875rem', fontWeight: 500, color: 'var(--text-primary)' }}>
                         {selectedRole.experienceLevel}
                       </div>
                     </div>
@@ -1099,7 +1099,7 @@ export const CareerRecommendationPage = () => {
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '0.65rem' }}>
                   <h3 style={{
                     fontSize: '0.9375rem',
-                    fontWeight: 800,
+                    fontWeight: 500,
                     color: 'var(--color-dark-blue)',
                     margin: 0
                   }}>
@@ -1121,7 +1121,7 @@ export const CareerRecommendationPage = () => {
                       flexDirection: 'column',
                       gap: '0.3rem'
                     }}>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.8125rem', fontWeight: 700, color: '#16A34A' }}>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.8125rem', fontWeight: 500, color: '#16A34A' }}>
                         <CheckCircle2 size={15} color="#16A34A" />
                         Matching Skills ({selectedRole.matchedSkills.length})
                       </div>
@@ -1144,7 +1144,7 @@ export const CareerRecommendationPage = () => {
                       flexDirection: 'column',
                       gap: '0.3rem'
                     }}>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.8125rem', fontWeight: 700, color: 'var(--color-primary)' }}>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.8125rem', fontWeight: 500, color: 'var(--color-primary)' }}>
                         <Code2 size={15} color="var(--color-primary)" />
                         Relevant Projects ({selectedRole.evidence.projects.length})
                       </div>
@@ -1167,7 +1167,7 @@ export const CareerRecommendationPage = () => {
                       flexDirection: 'column',
                       gap: '0.3rem'
                     }}>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.8125rem', fontWeight: 700, color: 'var(--color-dark-blue)' }}>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.8125rem', fontWeight: 500, color: 'var(--color-dark-blue)' }}>
                         <GraduationCap size={15} color="var(--color-dark-blue)" />
                         Education & Credentials
                       </div>
@@ -1186,7 +1186,7 @@ export const CareerRecommendationPage = () => {
                       flexDirection: 'column',
                       gap: '0.3rem'
                     }}>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.8125rem', fontWeight: 700, color: 'var(--color-dark-blue)' }}>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.8125rem', fontWeight: 500, color: 'var(--color-dark-blue)' }}>
                         <Briefcase size={15} color="var(--color-dark-blue)" />
                         Relevant Experience
                       </div>
@@ -1202,7 +1202,7 @@ export const CareerRecommendationPage = () => {
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                     <h3 style={{
                       fontSize: '0.9375rem',
-                      fontWeight: 800,
+                      fontWeight: 500,
                       color: 'var(--color-dark-blue)',
                       margin: 0
                     }}>
@@ -1226,10 +1226,10 @@ export const CareerRecommendationPage = () => {
                       borderRadius: 'var(--radius-sm)'
                     }}>
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.35rem' }}>
-                        <span style={{ fontSize: '0.8125rem', fontWeight: 700, color: 'var(--color-dark-blue)' }}>
+                        <span style={{ fontSize: '0.8125rem', fontWeight: 500, color: 'var(--color-dark-blue)' }}>
                           Core & Secondary Skills
                         </span>
-                        <span style={{ fontSize: '0.8125rem', fontWeight: 800, color: 'var(--color-primary)' }}>
+                        <span style={{ fontSize: '0.8125rem', fontWeight: 500, color: 'var(--color-primary)' }}>
                           {selectedRole.scoreBreakdown.skills.earned} / {selectedRole.scoreBreakdown.skills.max} pts
                         </span>
                       </div>
@@ -1249,10 +1249,10 @@ export const CareerRecommendationPage = () => {
                       borderRadius: 'var(--radius-sm)'
                     }}>
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.35rem' }}>
-                        <span style={{ fontSize: '0.8125rem', fontWeight: 700, color: 'var(--color-dark-blue)' }}>
+                        <span style={{ fontSize: '0.8125rem', fontWeight: 500, color: 'var(--color-dark-blue)' }}>
                           Experience & Seniority
                         </span>
-                        <span style={{ fontSize: '0.8125rem', fontWeight: 800, color: '#16A34A' }}>
+                        <span style={{ fontSize: '0.8125rem', fontWeight: 500, color: '#16A34A' }}>
                           {selectedRole.scoreBreakdown.experience.earned} / {selectedRole.scoreBreakdown.experience.max} pts
                         </span>
                       </div>
@@ -1272,10 +1272,10 @@ export const CareerRecommendationPage = () => {
                       borderRadius: 'var(--radius-sm)'
                     }}>
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.35rem' }}>
-                        <span style={{ fontSize: '0.8125rem', fontWeight: 700, color: 'var(--color-dark-blue)' }}>
+                        <span style={{ fontSize: '0.8125rem', fontWeight: 500, color: 'var(--color-dark-blue)' }}>
                           Project Evidence
                         </span>
-                        <span style={{ fontSize: '0.8125rem', fontWeight: 800, color: 'var(--color-primary)' }}>
+                        <span style={{ fontSize: '0.8125rem', fontWeight: 500, color: 'var(--color-primary)' }}>
                           {selectedRole.scoreBreakdown.projects.earned} / {selectedRole.scoreBreakdown.projects.max} pts
                         </span>
                       </div>
@@ -1295,10 +1295,10 @@ export const CareerRecommendationPage = () => {
                       borderRadius: 'var(--radius-sm)'
                     }}>
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.35rem' }}>
-                        <span style={{ fontSize: '0.8125rem', fontWeight: 700, color: 'var(--color-dark-blue)' }}>
+                        <span style={{ fontSize: '0.8125rem', fontWeight: 500, color: 'var(--color-dark-blue)' }}>
                           Education & Credentials
                         </span>
-                        <span style={{ fontSize: '0.8125rem', fontWeight: 800, color: '#D97706' }}>
+                        <span style={{ fontSize: '0.8125rem', fontWeight: 500, color: '#D97706' }}>
                           {selectedRole.scoreBreakdown.education.earned} / {selectedRole.scoreBreakdown.education.max} pts
                         </span>
                       </div>
@@ -1316,7 +1316,7 @@ export const CareerRecommendationPage = () => {
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
                   <h3 style={{
                     fontSize: '0.9375rem',
-                    fontWeight: 800,
+                    fontWeight: 500,
                     color: 'var(--color-dark-blue)',
                     margin: 0
                   }}>
@@ -1326,7 +1326,7 @@ export const CareerRecommendationPage = () => {
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '0.65rem' }}>
                     {/* Group 1: Skills You Already Have (Matched) */}
                     <div>
-                      <div style={{ fontSize: '0.75rem', fontWeight: 700, color: '#16A34A', marginBottom: '0.35rem', display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
+                      <div style={{ fontSize: '0.75rem', fontWeight: 500, color: '#16A34A', marginBottom: '0.35rem', display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
                         <Check size={13} color="#16A34A" />
                         Skills you already have (Matched)
                       </div>
@@ -1345,7 +1345,7 @@ export const CareerRecommendationPage = () => {
                                 fontWeight: 500
                               }}
                             >
-                              ✓ {sk}
+                              {sk}
                             </span>
                           ))
                         ) : (
@@ -1357,7 +1357,7 @@ export const CareerRecommendationPage = () => {
                     {/* Group 2: Skills that Need Improvement */}
                     {categorizedSkills.needsImprovement.length > 0 && (
                       <div>
-                        <div style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--color-primary)', marginBottom: '0.35rem', display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
+                        <div style={{ fontSize: '0.75rem', fontWeight: 500, color: 'var(--color-primary)', marginBottom: '0.35rem', display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
                           <TrendingUp size={13} color="var(--color-primary)" />
                           Skills that need improvement (Needs Improvement)
                         </div>
@@ -1385,7 +1385,7 @@ export const CareerRecommendationPage = () => {
                     {/* Group 3: Skills You Are Missing */}
                     {categorizedSkills.missing.length > 0 && (
                       <div>
-                        <div style={{ fontSize: '0.75rem', fontWeight: 700, color: '#D97706', marginBottom: '0.35rem', display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
+                        <div style={{ fontSize: '0.75rem', fontWeight: 500, color: '#D97706', marginBottom: '0.35rem', display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
                           <AlertCircle size={13} color="#D97706" />
                           Skills you are missing (Missing)
                         </div>
@@ -1425,7 +1425,7 @@ export const CareerRecommendationPage = () => {
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                     <h3 style={{
                       fontSize: '0.9375rem',
-                      fontWeight: 800,
+                      fontWeight: 500,
                       color: 'var(--color-dark-blue)',
                       margin: 0
                     }}>
@@ -1452,7 +1452,7 @@ export const CareerRecommendationPage = () => {
                       >
                         <span style={{
                           fontSize: '0.6875rem',
-                          fontWeight: 800,
+                          fontWeight: 500,
                           color: '#FFFFFF',
                           background: 'var(--color-primary)',
                           width: '18px',
@@ -1467,7 +1467,7 @@ export const CareerRecommendationPage = () => {
                           {step.num}
                         </span>
                         <div>
-                          <div style={{ fontSize: '0.8125rem', fontWeight: 700, color: 'var(--color-dark-blue)' }}>
+                          <div style={{ fontSize: '0.8125rem', fontWeight: 500, color: 'var(--color-dark-blue)' }}>
                             {step.title}
                           </div>
                           <div style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', marginTop: '0.15rem' }}>
@@ -1530,7 +1530,7 @@ export const CareerRecommendationPage = () => {
                     <div style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', fontWeight: 600 }}>
                       Roadmap Milestone Progress for {selectedRole.title}:
                     </div>
-                    <div style={{ fontSize: '1.125rem', fontWeight: 800, color: 'var(--color-dark-blue)', marginTop: '0.15rem' }}>
+                    <div style={{ fontSize: '1.125rem', fontWeight: 500, color: 'var(--color-dark-blue)', marginTop: '0.15rem' }}>
                       {roadmapProgress?.completedTasks || 0} of {roadmapProgress?.totalTasks || 0} Tasks Completed ({roadmapProgress?.progressPercent || 0}%)
                     </div>
                     <div style={{ width: '220px', height: '6px', background: '#E2E8F0', borderRadius: '3px', overflow: 'hidden', marginTop: '0.35rem' }}>
@@ -1570,7 +1570,7 @@ export const CareerRecommendationPage = () => {
                       <div style={{ marginBottom: '0.65rem' }}>
                         <span style={{
                           fontSize: '0.6875rem',
-                          fontWeight: 700,
+                          fontWeight: 500,
                           color: msIdx === 0 ? '#16A34A' : msIdx === 1 ? 'var(--color-primary)' : '#B45309',
                           background: msIdx === 0 ? '#F0FDF4' : msIdx === 1 ? 'var(--primary-50)' : '#FFFBEB',
                           padding: '0.15rem 0.4rem',
@@ -1578,7 +1578,7 @@ export const CareerRecommendationPage = () => {
                         }}>
                           {ms.stage} • {ms.timeframe}
                         </span>
-                        <h4 style={{ fontSize: '0.9375rem', fontWeight: 700, color: 'var(--color-dark-blue)', margin: '0.3rem 0 0 0' }}>
+                        <h4 style={{ fontSize: '0.9375rem', fontWeight: 500, color: 'var(--color-dark-blue)', margin: '0.3rem 0 0 0' }}>
                           {ms.objective}
                         </h4>
                       </div>
@@ -1598,7 +1598,7 @@ export const CareerRecommendationPage = () => {
                               background: task.completed ? 'rgba(22, 163, 74, 0.05)' : 'var(--bg-surface-subtle)',
                               border: `1px solid ${task.completed ? '#BBF7D0' : 'transparent'}`,
                               cursor: 'pointer',
-                              transition: 'all 0.15s ease'
+                              transition: 'border-color var(--transition-fast), background-color var(--transition-fast), color var(--transition-fast)'
                             }}
                           >
                             {task.completed ? (
@@ -1650,7 +1650,7 @@ export const CareerRecommendationPage = () => {
                 }}>
                   {/* Curated Courses */}
                   <div style={{ padding: '0.85rem', background: 'var(--bg-surface-subtle)', borderRadius: 'var(--radius-sm)', border: '1px solid var(--border-color)' }}>
-                    <h4 style={{ fontSize: '0.8125rem', fontWeight: 700, color: 'var(--color-dark-blue)', margin: '0 0 0.45rem 0', display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
+                    <h4 style={{ fontSize: '0.8125rem', fontWeight: 500, color: 'var(--color-dark-blue)', margin: '0 0 0.45rem 0', display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
                       <BookOpen size={14} color="var(--color-primary)" />
                       Curated Learning Courses
                     </h4>
@@ -1666,7 +1666,7 @@ export const CareerRecommendationPage = () => {
 
                   {/* Certifications */}
                   <div style={{ padding: '0.85rem', background: 'var(--bg-surface-subtle)', borderRadius: 'var(--radius-sm)', border: '1px solid var(--border-color)' }}>
-                    <h4 style={{ fontSize: '0.8125rem', fontWeight: 700, color: 'var(--color-dark-blue)', margin: '0 0 0.45rem 0', display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
+                    <h4 style={{ fontSize: '0.8125rem', fontWeight: 500, color: 'var(--color-dark-blue)', margin: '0 0 0.45rem 0', display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
                       <Award size={14} color="#16A34A" />
                       Recognized Certifications
                     </h4>
@@ -1694,7 +1694,7 @@ export const CareerRecommendationPage = () => {
               <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                   <div>
-                    <h3 style={{ fontSize: '1rem', fontWeight: 800, color: 'var(--color-dark-blue)', margin: 0 }}>
+                    <h3 style={{ fontSize: '1rem', fontWeight: 500, color: 'var(--color-dark-blue)', margin: 0 }}>
                       Side-by-Side Role Comparison
                     </h3>
                     <p style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', margin: '0.2rem 0 0 0' }}>
@@ -1734,7 +1734,7 @@ export const CareerRecommendationPage = () => {
                           <th style={{ padding: '0.65rem 0.75rem', textAlign: 'left', borderBottom: '1px solid var(--border-color)', minWidth: '140px' }}>Attribute</th>
                           {rolesBeingCompared.map(r => (
                             <th key={r.id} style={{ padding: '0.65rem 0.75rem', textAlign: 'left', borderBottom: '1px solid var(--border-color)', minWidth: '180px' }}>
-                              <div style={{ fontWeight: 800, fontSize: '0.875rem', color: 'var(--color-dark-blue)' }}>{r.title}</div>
+                              <div style={{ fontWeight: 500, fontSize: '0.875rem', color: 'var(--color-dark-blue)' }}>{r.title}</div>
                               <div style={{ fontSize: '0.6875rem', color: 'var(--text-muted)' }}>{r.domain}</div>
                             </th>
                           ))}
@@ -1742,11 +1742,11 @@ export const CareerRecommendationPage = () => {
                       </thead>
                       <tbody>
                         <tr>
-                          <td style={{ padding: '0.65rem 0.75rem', fontWeight: 700, borderBottom: '1px solid var(--border-color)' }}>Overall Match</td>
+                          <td style={{ padding: '0.65rem 0.75rem', fontWeight: 500, borderBottom: '1px solid var(--border-color)' }}>Overall Match</td>
                           {rolesBeingCompared.map(r => (
                             <td key={r.id} style={{ padding: '0.65rem 0.75rem', borderBottom: '1px solid var(--border-color)' }}>
                               <span style={{
-                                fontWeight: 800,
+                                fontWeight: 500,
                                 fontSize: '0.8125rem',
                                 color: r.matchPercentage >= 75 ? '#16A34A' : 'var(--color-primary)',
                                 background: r.matchPercentage >= 75 ? '#F0FDF4' : '#F3FAFE',
@@ -1760,7 +1760,7 @@ export const CareerRecommendationPage = () => {
                         </tr>
 
                         <tr>
-                          <td style={{ padding: '0.65rem 0.75rem', fontWeight: 700, borderBottom: '1px solid var(--border-color)' }}>Skills Fit (40 pts)</td>
+                          <td style={{ padding: '0.65rem 0.75rem', fontWeight: 500, borderBottom: '1px solid var(--border-color)' }}>Skills Fit (40 pts)</td>
                           {rolesBeingCompared.map(r => (
                             <td key={r.id} style={{ padding: '0.65rem 0.75rem', borderBottom: '1px solid var(--border-color)' }}>
                               <div><strong>{r.scoreBreakdown.skills.earned} / 40</strong> ({r.scoreBreakdown.skills.percentage}%)</div>
@@ -1769,7 +1769,7 @@ export const CareerRecommendationPage = () => {
                         </tr>
 
                         <tr>
-                          <td style={{ padding: '0.65rem 0.75rem', fontWeight: 700, borderBottom: '1px solid var(--border-color)' }}>Experience (25 pts)</td>
+                          <td style={{ padding: '0.65rem 0.75rem', fontWeight: 500, borderBottom: '1px solid var(--border-color)' }}>Experience (25 pts)</td>
                           {rolesBeingCompared.map(r => (
                             <td key={r.id} style={{ padding: '0.65rem 0.75rem', borderBottom: '1px solid var(--border-color)' }}>
                               <div><strong>{r.scoreBreakdown.experience.earned} / 25</strong></div>
@@ -1778,7 +1778,7 @@ export const CareerRecommendationPage = () => {
                         </tr>
 
                         <tr>
-                          <td style={{ padding: '0.65rem 0.75rem', fontWeight: 700, borderBottom: '1px solid var(--border-color)' }}>Project Evidence (20 pts)</td>
+                          <td style={{ padding: '0.65rem 0.75rem', fontWeight: 500, borderBottom: '1px solid var(--border-color)' }}>Project Evidence (20 pts)</td>
                           {rolesBeingCompared.map(r => (
                             <td key={r.id} style={{ padding: '0.65rem 0.75rem', borderBottom: '1px solid var(--border-color)' }}>
                               <div><strong>{r.scoreBreakdown.projects.earned} / 20</strong></div>
@@ -1787,16 +1787,16 @@ export const CareerRecommendationPage = () => {
                         </tr>
 
                         <tr>
-                          <td style={{ padding: '0.65rem 0.75rem', fontWeight: 700, borderBottom: '1px solid var(--border-color)' }}>Salary ({selectedRegion})</td>
+                          <td style={{ padding: '0.65rem 0.75rem', fontWeight: 500, borderBottom: '1px solid var(--border-color)' }}>Salary ({selectedRegion})</td>
                           {rolesBeingCompared.map(r => (
                             <td key={r.id} style={{ padding: '0.65rem 0.75rem', borderBottom: '1px solid var(--border-color)' }}>
-                              <div style={{ fontWeight: 800, color: 'var(--color-dark-blue)' }}>{r.activeSalary.formatted}</div>
+                              <div style={{ fontWeight: 500, color: 'var(--color-dark-blue)' }}>{r.activeSalary.formatted}</div>
                             </td>
                           ))}
                         </tr>
 
                         <tr>
-                          <td style={{ padding: '0.65rem 0.75rem', fontWeight: 700, borderBottom: '1px solid var(--border-color)' }}>Entry-Level Eligibility</td>
+                          <td style={{ padding: '0.65rem 0.75rem', fontWeight: 500, borderBottom: '1px solid var(--border-color)' }}>Entry-Level Eligibility</td>
                           {rolesBeingCompared.map(r => (
                             <td key={r.id} style={{ padding: '0.65rem 0.75rem', borderBottom: '1px solid var(--border-color)' }}>
                               {r.entryLevelEligible ? (
@@ -1809,7 +1809,7 @@ export const CareerRecommendationPage = () => {
                         </tr>
 
                         <tr>
-                          <td style={{ padding: '0.65rem 0.75rem', fontWeight: 700 }}>Actions</td>
+                          <td style={{ padding: '0.65rem 0.75rem', fontWeight: 500 }}>Actions</td>
                           {rolesBeingCompared.map(r => (
                             <td key={r.id} style={{ padding: '0.65rem 0.75rem' }}>
                               <div style={{ display: 'flex', gap: '0.35rem' }}>
