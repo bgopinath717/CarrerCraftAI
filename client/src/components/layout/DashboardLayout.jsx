@@ -52,8 +52,27 @@ class PageErrorBoundary extends Component {
 
 export const DashboardLayout = () => {
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(() => {
+    try {
+      return localStorage.getItem('careercraft_sidebar_collapsed') === 'true';
+    } catch {
+      return false;
+    }
+  });
   const { isAuthenticated, loading } = useAuth();
   const location = useLocation();
+
+  const handleToggleCollapse = () => {
+    setSidebarCollapsed((prev) => {
+      const next = !prev;
+      try {
+        localStorage.setItem('careercraft_sidebar_collapsed', String(next));
+      } catch {
+        // ignore storage errors
+      }
+      return next;
+    });
+  };
 
   if (loading) {
     return (
@@ -69,9 +88,17 @@ export const DashboardLayout = () => {
 
   return (
     <div style={{ minHeight: '100vh', display: 'flex', backgroundColor: 'var(--bg-main)' }}>
-      <Sidebar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
+      <Sidebar
+        isOpen={sidebarOpen}
+        onClose={() => setSidebarOpen(false)}
+        collapsed={sidebarCollapsed}
+        onToggleCollapse={handleToggleCollapse}
+      />
 
-      <div style={{ flex: 1, display: 'flex', flexDirection: 'column', minWidth: 0, marginLeft: 0 }} className="dashboard-main-content">
+      <div
+        style={{ flex: 1, display: 'flex', flexDirection: 'column', minWidth: 0, marginLeft: 0 }}
+        className={`dashboard-main-content ${sidebarCollapsed ? 'sidebar-collapsed' : ''}`}
+      >
         <Topbar onOpenSidebar={() => setSidebarOpen(true)} />
         <main style={{ flex: 1, padding: '24px 32px', overflowY: 'auto' }} className="dashboard-main-pad">
           <div style={{ maxWidth: '1440px', margin: '0 auto', width: '100%' }}>
@@ -86,6 +113,9 @@ export const DashboardLayout = () => {
         @media (min-width: 1024px) {
           .dashboard-main-content {
             margin-left: 248px !important;
+          }
+          .dashboard-main-content.sidebar-collapsed {
+            margin-left: 68px !important;
           }
         }
         @media (max-width: 640px) {
