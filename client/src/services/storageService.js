@@ -368,4 +368,96 @@ export const storageService = {
     localStorage.setItem(key, JSON.stringify(settings));
     return settings;
   },
+
+  // Career Recommendations & Saved Roles (scoped per user)
+  getSavedRoles() {
+    const key = getUserKey('saved_roles');
+    try {
+      const data = localStorage.getItem(key);
+      const parsed = data ? JSON.parse(data) : [];
+      return Array.isArray(parsed) ? parsed : [];
+    } catch {
+      return [];
+    }
+  },
+
+  toggleSavedRole(roleId) {
+    const key = getUserKey('saved_roles');
+    const saved = this.getSavedRoles();
+    const updated = saved.includes(roleId)
+      ? saved.filter((id) => id !== roleId)
+      : [...saved, roleId];
+    localStorage.setItem(key, JSON.stringify(updated));
+    return updated;
+  },
+
+  isRoleSaved(roleId) {
+    return this.getSavedRoles().includes(roleId);
+  },
+
+  // Roadmap Progress (completed tasks, scoped per user)
+  getCompletedTasks(roleId) {
+    const key = getUserKey(`roadmap_${roleId}`);
+    try {
+      const data = localStorage.getItem(key);
+      const parsed = data ? JSON.parse(data) : [];
+      return Array.isArray(parsed) ? parsed : [];
+    } catch {
+      return [];
+    }
+  },
+
+  toggleCompletedTask(roleId, taskId) {
+    const key = getUserKey(`roadmap_${roleId}`);
+    const tasks = this.getCompletedTasks(roleId);
+    const updated = tasks.includes(taskId)
+      ? tasks.filter((id) => id !== taskId)
+      : [...tasks, taskId];
+    localStorage.setItem(key, JSON.stringify(updated));
+    return updated;
+  },
+
+  // Skill Progress Tracking (learning / completed, scoped per user)
+  getSkillProgress(roleId) {
+    const key = getUserKey(`skill_progress_${roleId}`);
+    try {
+      const data = localStorage.getItem(key);
+      const parsed = data ? JSON.parse(data) : {};
+      return parsed && typeof parsed === 'object' ? parsed : {};
+    } catch {
+      return {};
+    }
+  },
+
+  setSkillStatus(roleId, skillName, status) {
+    const key = getUserKey(`skill_progress_${roleId}`);
+    const current = this.getSkillProgress(roleId);
+    const updated = { ...current, [skillName]: status };
+    localStorage.setItem(key, JSON.stringify(updated));
+    return updated;
+  },
+
+  // Last Analyzed Timestamp (scoped per user)
+  getLastAnalyzed(roleId) {
+    const key = getUserKey(`last_analyzed_${roleId}`);
+    return localStorage.getItem(key) || null;
+  },
+
+  setLastAnalyzed(roleId, timestamp = new Date().toISOString()) {
+    const key = getUserKey(`last_analyzed_${roleId}`);
+    localStorage.setItem(key, timestamp);
+    return timestamp;
+  },
+
+  // Region Preference (scoped per user)
+  getRegionPreference() {
+    const key = getUserKey('region_pref');
+    return localStorage.getItem(key) || 'IN';
+  },
+
+  setRegionPreference(region) {
+    const key = getUserKey('region_pref');
+    localStorage.setItem(key, region);
+    return region;
+  },
 };
